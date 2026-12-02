@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bump Kitchen">
+<meta name="theme-color" content="#FBF6F0">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Bump Kitchen</title>
+<style>
+:root{--bg:#FBF6F0;--card:#fff;--ink:#2E2A26;--muted:#8A8178;--line:#EDE4DA;--sage:#6F9A7E;--sage2:#E4EFE7;--peach:#E8835E;--peach2:#FCE9DF;--rose:#D9726B;--amber:#E2A73A;--radius:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:rgba(251,246,240,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0;flex:1;letter-spacing:-.2px}
+header h1 span{color:var(--peach)}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
+.pill.lang{min-width:46px}
+main{padding:14px 16px calc(96px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:var(--muted);padding:4px 8px;border-radius:12px;min-width:60px}
+nav button b{font-size:22px;line-height:1.2;font-weight:400}
+nav button.on{color:var(--peach);background:var(--peach2)}
+h2{font-size:22px;margin:6px 0 4px;letter-spacing:-.3px}
+h3{font-size:17px;margin:18px 0 8px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.daynav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.daynav button{font-size:22px;padding:4px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.daynav .d{text-align:center}
+.daynav .d strong{display:block;font-size:18px}
+.daynav .d small{color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}
+.btn{border-radius:14px;padding:12px 10px;font-weight:600;font-size:15px;background:var(--card);border:1px solid var(--line);text-align:center}
+.btn.primary{background:var(--peach);color:#fff;border-color:var(--peach)}
+.btn.sage{background:var(--sage);color:#fff;border-color:var(--sage)}
+.btn.full{grid-column:1/-1}
+.tl{position:relative;margin-left:8px;padding-left:22px;border-left:2px dashed var(--line)}
+.ev{position:relative;margin-bottom:12px}
+.ev:before{content:"";position:absolute;left:-29px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--peach);border:2px solid var(--bg)}
+.ev.k-test:before{background:var(--rose)}
+.ev.k-snack:before{background:var(--amber)}
+.ev.past{opacity:.5}
+.ev .when{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.ev .when input{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:2px 6px;font-size:14px;font-weight:600;color:var(--ink);width:108px}
+.ev .when .t{font-weight:700;color:var(--ink);font-size:14px}
+.testcard{background:#FBEDEC;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.testcard small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.meal{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px;overflow:hidden}
+.meal .art{width:66px;height:66px;border-radius:14px;flex:none}
+.meal .info{flex:1;min-width:0;text-align:left}
+.meal .info .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700}
+.meal .info .n{font-weight:650;font-size:15.5px;line-height:1.25}
+.meal .info .m{font-size:12.5px;color:var(--muted)}
+.btns{display:flex;flex-direction:column;gap:6px;flex:none}
+.swap{flex:none;width:40px;height:34px;border-radius:10px;background:var(--bg);font-size:17px}
+.art{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background-size:cover;background-position:center}
+.art .e{font-size:34px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15));position:relative;z-index:1}
+.art:before,.art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18)}
+.art:before{width:70%;height:70%;right:-18%;top:-22%}
+.art:after{width:45%;height:45%;left:-10%;bottom:-14%}
+.art.photo:before,.art.photo:after{display:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chip{flex:none;border-radius:999px;padding:7px 14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rcard{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);text-align:left;display:flex;flex-direction:column}
+.rcard .art{height:110px}
+.rcard .art .e{font-size:48px}
+.rcard .body{padding:8px 10px 10px}
+.rcard .n{font-weight:650;font-size:14.5px;line-height:1.25}
+.rcard .m{font-size:12px;color:var(--muted);margin-top:3px}
+.badge{position:absolute;z-index:2;top:8px;left:8px;background:rgba(255,255,255,.92);border-radius:999px;font-size:11.5px;font-weight:700;padding:2px 8px}
+.badge.r{left:auto;right:8px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px}
+.day .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.day .dh strong{font-size:16px}
+.day .dh small{color:var(--muted)}
+.row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #F4EEE7}
+.row:first-of-type{border-top:0}
+.row .e{width:30px;text-align:center;font-size:20px}
+.row .tx{flex:1;min-width:0;text-align:left}
+.row .tx small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.row .tx span{font-size:14.5px}
+.row .sw{font-size:16px;padding:6px 8px;border-radius:10px;background:var(--bg)}
+.shop .grp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 12px;margin-bottom:10px}
+.shop .grp h4{margin:6px 0;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.shop label{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #F4EEE7;font-size:15px}
+.shop label:first-of-type{border-top:0}
+.shop input{width:22px;height:22px;accent-color:var(--sage)}
+.shop label.done span{text-decoration:line-through;color:var(--muted)}
+.shop .x{margin-left:auto;color:var(--muted);font-size:13px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px}
+.tip h4{margin:0 0 6px;font-size:16px}
+.tip p,.tip li{font-size:14.5px;margin:4px 0}
+.tip ul{padding-left:18px;margin:4px 0}
+.tip.warn{background:var(--peach2);border-color:#F6D3C2}
+.tip a{color:var(--peach)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(46,42,38,.35);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .in{background:var(--bg);width:100%;min-height:75vh;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet .hero{height:210px;border-radius:24px 24px 0 0}
+.sheet .hero .e{font-size:92px}
+.sbar{position:sticky;top:0;z-index:3;height:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 10px}
+.sbar button{margin-top:10px;height:38px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.12);font-weight:600;font-size:14px;padding:0 12px}
+.sbar .close{width:38px;padding:0;font-size:18px}
+.sheet .pad{padding:14px 18px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.meta span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.platebox{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin:10px 0}
+.legend div{font-size:13.5px;display:flex;align-items:center;gap:6px;margin:2px 0}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+ol.steps{padding-left:20px}
+ol.steps li{margin:6px 0}
+ul.ing{list-style:none;padding:0;margin:0}
+ul.ing li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.why{background:var(--sage2);border-radius:14px;padding:10px 12px;font-size:14.5px;margin:12px 0}
+.note{background:var(--peach2);border-radius:14px;padding:10px 12px;font-size:14px;margin:10px 0}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.vote button{padding:11px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.vote button.on.up{background:var(--sage);color:#fff;border-color:var(--sage)}
+.vote button.on.down{background:var(--rose);color:#fff;border-color:var(--rose)}
+.toolbar{display:flex;gap:8px;margin:12px 0}
+.toolbar .btn{flex:1;font-size:14px;padding:10px 8px}
+.btn.fav.on{background:#FDE6E6;border-color:#F3C2C2}
+.field{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+.field label{font-size:15px}
+.field input[type=time],.field select,.field input[type=text]{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 8px;font-size:15px}
+.field input[type=text]{width:150px}
+.field input[type=checkbox]{width:22px;height:22px;accent-color:var(--peach)}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:12px 0}
+details summary{font-weight:650;cursor:pointer}
+details ol li{margin:6px 0;font-size:14.5px}
+code{background:var(--bg);border-radius:6px;padding:1px 5px;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.empty{color:var(--muted);text-align:center;padding:24px}
+.psearch{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--card);margin:6px 0 10px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.pitem{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;text-align:left;width:100%}
+.pitem .art{width:52px;height:52px;border-radius:12px;flex:none}
+.pitem .art .e{font-size:26px}
+.pitem .tx{flex:1;min-width:0}
+.pitem .tx b{display:block;font-weight:650;font-size:15px;line-height:1.25}
+.pitem .tx small{color:var(--muted);font-size:12.5px}
+.pitem.cur{border-color:var(--peach);background:var(--peach2)}
+.pitem.dim{opacity:.55}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bump <span>Kitchen</span></h1>
+  <button class="pill lang" id="langBtn" aria-label="Language"></button>
+  <button class="pill" id="setBtn" aria-label="Settings"><span id="syncDot" style="font-size:10px;vertical-align:middle">🟡</span> ⚙️</button>
+</header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="photoIn" accept="image/*" hidden>
+
+<script>
+// c: v = veg & fruit, p = fish/meat, d = dairy & eggs, g = bread & grains, s = cupboard
+const I = (en, tr, c) => ({ en, tr, c });
+const RECIPES = [
+// ---------------- BREAKFAST ----------------
+{ id:'b1', cat:'breakfast', emoji:'🍳', c1:'#F6C28B', c2:'#E8835E', time:15, tags:['egg'], plate:[40,40,20],
+  name:{en:'Menemen & seeded toast', tr:'Menemen ve tohumlu ekmek'},
+  ing:[I('2 eggs','2 yumurta','d'), I('1 large tomato','1 büyük domates','v'), I('½ green pepper','½ sivri/yeşil biber','v'), I('1 tsp olive oil','1 tatlı kaşığı zeytinyağı','s'), I('Pinch of pul biber','Bir tutam pul biber','s'), I('1 slice seeded or rye bread','1 dilim tohumlu veya çavdar ekmeği','g'), I('Optional: 20g feta','İsteğe bağlı: 20g beyaz peynir','d')],
+  steps:{en:['Soften the chopped pepper in the oil for 3 minutes.','Add the chopped tomato and cook for about 5 minutes until saucy.','Crack in the eggs and stir gently until fully set.','Sprinkle pul biber (and feta), serve with the toast.'],
+         tr:['Doğranmış biberi yağda 3 dakika yumuşatın.','Doğranmış domatesi ekleyip sos kıvamına gelene kadar 5 dakika pişirin.','Yumurtaları kırın, tamamen pişene kadar yavaşça karıştırın.','Pul biber (ve peynir) serpin, ekmekle servis edin.']},
+  why:{en:'Eggs and veg give protein and fibre; one slice of bread keeps morning carbs small — breakfast is often the trickiest meal for sugar.', tr:'Yumurta ve sebze protein ve lif sağlar; tek dilim ekmek sabah karbonhidratını düşük tutar — şeker için en zor öğün genelde kahvaltıdır.'},
+  note:{en:'Cook eggs until set unless they are British Lion eggs.', tr:'British Lion damgalı değilse yumurtayı tam pişirin.'} },
+
+{ id:'b2', cat:'breakfast', emoji:'🫐', c1:'#C9B8F0', c2:'#7E6BC9', time:5, tags:['dairy'], plate:[25,55,20],
+  name:{en:'Greek yoghurt crunch bowl', tr:'Süzme yoğurtlu çıtır kase'},
+  ing:[I('150g plain full-fat Greek yoghurt','150g sade tam yağlı süzme yoğurt','d'), I('Handful of berries','Bir avuç orman meyvesi','v'), I('1 tbsp walnuts','1 yemek kaşığı ceviz','s'), I('1 tsp chia seeds','1 tatlı kaşığı chia tohumu','s'), I('Cinnamon','Tarçın','s')],
+  steps:{en:['Spoon the yoghurt into a bowl.','Top with berries, chopped walnuts and chia.','Finish with a good pinch of cinnamon.'],
+         tr:['Yoğurdu kaseye alın.','Üzerine meyveleri, kırılmış cevizi ve chia\'yı ekleyin.','Bolca tarçın serpin.']},
+  why:{en:'Protein and fat slow down the carbs; berries are one of the lower-sugar fruits.', tr:'Protein ve yağ karbonhidratın emilimini yavaşlatır; orman meyveleri şekeri düşük meyvelerdendir.'},
+  note:{en:'Choose plain, unsweetened yoghurt.', tr:'Sade, şekersiz yoğurt seçin.'} },
+
+{ id:'b3', cat:'breakfast', emoji:'🫒', c1:'#BFD8A8', c2:'#6F9A5B', time:10, tags:['egg'], plate:[40,40,20],
+  name:{en:'Turkish breakfast plate', tr:'Türk kahvaltı tabağı'},
+  ing:[I('1 boiled egg','1 haşlanmış yumurta','d'), I('30g feta (pasteurised)','30g beyaz peynir (pastörize)','d'), I('Cucumber and tomato','Salatalık ve domates','v'), I('5 olives','5 zeytin','s'), I('A few walnuts','Birkaç ceviz','s'), I('1 slice rye bread','1 dilim çavdar ekmeği','g')],
+  steps:{en:['Boil the egg for 9–10 minutes until firm.','Slice the cucumber and tomato.','Arrange everything on a plate with the bread.'],
+         tr:['Yumurtayı 9–10 dakika katı olana kadar haşlayın.','Salatalık ve domatesi dilimleyin.','Hepsini ekmekle birlikte tabağa dizin.']},
+  why:{en:'A classic breakfast that is naturally balanced: lots of protein and veg, one controlled portion of bread.', tr:'Doğal olarak dengeli klasik kahvaltı: bol protein ve sebze, ölçülü tek porsiyon ekmek.'} },
+
+{ id:'b4', cat:'breakfast', emoji:'🥬', c1:'#A8DCC0', c2:'#3F9D74', time:10, tags:['egg'], plate:[45,45,10],
+  name:{en:'Spinach & feta omelette', tr:'Ispanaklı peynirli omlet'},
+  ing:[I('2 eggs','2 yumurta','d'), I('Large handful of spinach','Bir büyük avuç ıspanak','v'), I('30g feta','30g beyaz peynir','d'), I('1 tsp olive oil','1 tatlı kaşığı zeytinyağı','s'), I('Optional: 1 small slice seeded toast','İsteğe bağlı: 1 küçük dilim tohumlu ekmek','g')],
+  steps:{en:['Wilt the spinach in the oil for 1 minute.','Pour in the beaten eggs and crumble over the feta.','Cook until fully set, fold and serve.'],
+         tr:['Ispanağı yağda 1 dakika söndürün.','Çırpılmış yumurtayı dökün, peyniri ufalayın.','Tamamen pişince katlayıp servis edin.']},
+  why:{en:'Almost carb-free — a good choice on days when the morning reading tends to run high.', tr:'Neredeyse karbonhidratsız — sabah değerlerinin yüksek çıktığı günler için iyi bir seçim.'} },
+
+{ id:'b5', cat:'breakfast', emoji:'🥚', c1:'#F7DFA0', c2:'#D9A23B', time:15, tags:['egg','dairy'], plate:[20,60,20],
+  name:{en:'Çılbır (eggs on yoghurt)', tr:'Çılbır'},
+  ing:[I('2 eggs','2 yumurta','d'), I('150g Greek yoghurt','150g süzme yoğurt','d'), I('Optional: ½ small garlic clove','İsteğe bağlı: ½ küçük diş sarımsak','v'), I('1 tsp butter','1 tatlı kaşığı tereyağı','d'), I('½ tsp pul biber','½ tatlı kaşığı pul biber','s'), I('1 slice seeded bread','1 dilim tohumlu ekmek','g')],
+  steps:{en:['Mix the yoghurt with grated garlic (skip it if the smell bothers you) and spread on a plate.','Poach the eggs in simmering water.','Melt the butter with pul biber.','Place eggs on the yoghurt, drizzle the butter, dip in the toast.'],
+         tr:['Yoğurdu rendelenmiş sarımsakla karıştırın (kokusu rahatsız ederse koymayın), tabağa yayın.','Yumurtaları kaynar suda poşe edin.','Tereyağını pul biberle eritin.','Yumurtaları yoğurdun üstüne koyun, tereyağını gezdirin, ekmeği batırarak yiyin.']},
+  why:{en:'Yoghurt and eggs make a very high-protein breakfast that still feels like a treat.', tr:'Yoğurt ve yumurta, keyifli ama protein açısından çok zengin bir kahvaltı.'},
+  note:{en:'Runny yolks are fine only with British Lion eggs — otherwise poach until firm.', tr:'Akışkan sarı sadece British Lion yumurtada uygun — değilse katılaşana kadar pişirin.'} },
+
+{ id:'b6', cat:'breakfast', emoji:'🥑', c1:'#CFE6A3', c2:'#7DAA3E', time:10, tags:['egg'], plate:[30,40,30],
+  name:{en:'Avocado & egg toast', tr:'Avokadolu yumurtalı tost'},
+  ing:[I('1 slice seeded or rye bread','1 dilim tohumlu veya çavdar ekmeği','g'), I('½ avocado','½ avokado','v'), I('1–2 eggs','1–2 yumurta','d'), I('Lemon, pul biber, salt','Limon, pul biber, tuz','s'), I('Cherry tomatoes','Çeri domates','v')],
+  steps:{en:['Toast the bread and mash the avocado with lemon.','Boil, poach or scramble the eggs until set.','Pile everything on the toast, finish with pul biber.'],
+         tr:['Ekmeği kızartın, avokadoyu limonla ezin.','Yumurtaları haşlayın, poşe ya da çırpma yapın.','Hepsini ekmeğin üstüne koyun, pul biber serpin.']},
+  why:{en:'Healthy fats from avocado plus egg protein help keep the rise after toast gentle.', tr:'Avokadonun sağlıklı yağı ve yumurtanın proteini ekmeğin şekeri yükseltmesini yumuşatır.'} },
+
+{ id:'b7', cat:'breakfast', emoji:'🍄', c1:'#E3CBB5', c2:'#A87656', time:12, tags:['dairy'], plate:[50,30,20],
+  name:{en:'Halloumi & mushroom pan', tr:'Hellimli mantar tavası'},
+  ing:[I('60g halloumi','60g hellim peyniri','d'), I('A handful of mushrooms','Bir avuç mantar','v'), I('Cherry tomatoes','Çeri domates','v'), I('Handful of spinach','Bir avuç ıspanak','v'), I('1 tsp olive oil','1 tatlı kaşığı zeytinyağı','s'), I('1 slice rye bread','1 dilim çavdar ekmeği','g')],
+  steps:{en:['Fry the halloumi slices until golden, set aside.','Cook the mushrooms and tomatoes in the same pan for 5 minutes.','Wilt in the spinach, top with halloumi, serve with the bread.'],
+         tr:['Hellim dilimlerini kızarana kadar pişirip kenara alın.','Aynı tavada mantar ve domatesi 5 dakika pişirin.','Ispanağı ekleyin, hellimi üstüne koyun, ekmekle servis edin.']},
+  why:{en:'Salty, savoury and filling, with very few carbs apart from the bread.', tr:'Tuzlu, lezzetli ve doyurucu; ekmek dışında çok az karbonhidrat.'} },
+
+{ id:'b8', cat:'breakfast', emoji:'🧁', c1:'#F5B8A6', c2:'#D9705A', time:25, tags:['egg','batch'], plate:[45,45,10],
+  name:{en:'Make-ahead egg muffins', tr:'Önceden hazır yumurta muffin'},
+  ing:[I('6 eggs (makes 6)','6 yumurta (6 adet çıkar)','d'), I('1 red pepper','1 kırmızı biber','v'), I('Handful of spinach','Bir avuç ıspanak','v'), I('2 spring onions','2 taze soğan','v'), I('50g feta or cheddar','50g beyaz peynir veya cheddar','d')],
+  steps:{en:['Heat the oven to 180°C and oil a muffin tray.','Chop the veg finely and divide into 6 holes with the cheese.','Pour over the beaten eggs and bake for 18–20 minutes until firm.','Keep in the fridge for up to 3 days — 2–3 per breakfast.'],
+         tr:['Fırını 180°C\'ye ısıtın, muffin kalıbını yağlayın.','Sebzeleri ince doğrayıp peynirle birlikte 6 göze paylaştırın.','Çırpılmış yumurtayı dökün, 18–20 dakika sertleşene kadar pişirin.','Buzdolabında 3 gün durur — kahvaltıda 2–3 tane.']},
+  why:{en:'Cook once on Sunday, and busy mornings need zero thinking. Add a slice of toast if she likes.', tr:'Pazar günü bir kez yapılır, yoğun sabahlarda hiç düşünmeye gerek kalmaz. İsterse yanına bir dilim ekmek.'} },
+
+// ---------------- MAINS ----------------
+{ id:'m2', cat:'main', emoji:'🦐', c1:'#FFC9B0', c2:'#F08A5D', time:15, tags:['fish','quick'], plate:[50,25,25],
+  name:{en:'Prawn & veg stir-fry', tr:'Karidesli sebze sote'},
+  ing:[I('150g king prawns','150g jumbo karides','p'), I('1 pack stir-fry veg','1 paket sote sebzesi','v'), I('1 tbsp reduced-salt soy sauce','1 yemek kaşığı az tuzlu soya sosu','s'), I('Thumb of ginger','Bir parça zencefil','v'), I('4 tbsp cooked brown rice','4 yemek kaşığı pişmiş esmer pirinç','g'), I('1 tsp sesame oil','1 tatlı kaşığı susam yağı','s')],
+  steps:{en:['Heat the oil and fry the grated ginger for 30 seconds.','Add the prawns and cook until pink all the way through.','Add the veg and stir-fry for 3–4 minutes, then the soy sauce.','Serve on the rice.'],
+         tr:['Yağı ısıtıp rendelenmiş zencefili 30 saniye çevirin.','Karidesleri ekleyin, tamamen pembeleşene kadar pişirin.','Sebzeleri ekleyip 3–4 dakika soteleyin, soya sosunu ekleyin.','Pirincin üstünde servis edin.']},
+  why:{en:'Ready in 15 minutes. Lots of veg and a measured rice portion.', tr:'15 dakikada hazır. Bol sebze ve ölçülü pirinç.'},
+  note:{en:'Cook prawns until pink throughout — no raw shellfish.', tr:'Karidesi tamamen pişirin — çiğ kabuklu deniz ürünü yok.'} },
+
+{ id:'m3', cat:'main', emoji:'🍢', c1:'#F7D08A', c2:'#D98E32', time:25, tags:['chicken'], plate:[45,30,25],
+  name:{en:'Yoghurt chicken şiş & bulgur salad', tr:'Yoğurtlu tavuk şiş ve bulgur salatası'},
+  ing:[I('1 chicken breast or 2 thighs','1 tavuk göğsü veya 2 but','p'), I('2 tbsp yoghurt','2 yemek kaşığı yoğurt','d'), I('1 tsp tomato paste','1 tatlı kaşığı salça','s'), I('Paprika and cumin','Toz kırmızı biber ve kimyon','s'), I('4 tbsp cooked bulgur','4 yemek kaşığı pişmiş bulgur','g'), I('Cucumber, tomato, parsley, lemon','Salatalık, domates, maydanoz, limon','v')],
+  steps:{en:['Mix the yoghurt, paste and spices; coat the chicken cubes (even 10 minutes helps).','Grill or pan-fry for 10–12 minutes until no pink remains.','Toss the bulgur with chopped veg, parsley and lemon.','Serve the şiş on the salad.'],
+         tr:['Yoğurt, salça ve baharatları karıştırıp tavuk küplerine bulayın (10 dakika bile yeter).','Izgarada ya da tavada 10–12 dakika, pembelik kalmayana kadar pişirin.','Bulguru doğranmış sebze, maydanoz ve limonla karıştırın.','Şişleri salatanın üstünde servis edin.']},
+  why:{en:'Yoghurt marinade makes chicken juicy and mild. Bulgur is a slower carb than white rice.', tr:'Yoğurtlu marine tavuğu yumuşak ve hafif kokulu yapar. Bulgur beyaz pirinçten daha yavaş emilir.'} },
+
+{ id:'m4', cat:'main', emoji:'🧆', c1:'#E9B497', c2:'#B9673F', time:30, tags:['mince'], plate:[50,35,15],
+  name:{en:'Baked köfte, roast veg & cacık', tr:'Fırın köfte, közlenmiş sebze ve cacık'},
+  ing:[I('250g lean beef mince (2 portions)','250g yağsız dana kıyma (2 porsiyon)','p'), I('1 small onion, grated','1 küçük soğan, rendelenmiş','v'), I('1 egg + 2 tbsp oats','1 yumurta + 2 yemek kaşığı yulaf','d'), I('Cumin, parsley, salt','Kimyon, maydanoz, tuz','s'), I('Peppers, courgette, aubergine','Biber, kabak, patlıcan','v'), I('Yoghurt, cucumber, dried mint','Yoğurt, salatalık, kuru nane','d')],
+  steps:{en:['Heat the oven to 200°C. Mix mince, onion, egg, oats, cumin and parsley; shape small köfte.','Put köfte and chopped veg on a tray with a little oil.','Bake 20–25 minutes until the köfte are cooked through.','Mix yoghurt, grated cucumber and mint for cacık.'],
+         tr:['Fırını 200°C\'ye ısıtın. Kıyma, soğan, yumurta, yulaf, kimyon ve maydanozu yoğurup küçük köfteler yapın.','Köfte ve doğranmış sebzeleri biraz yağla tepsiye dizin.','Köfteler tamamen pişene kadar 20–25 dakika pişirin.','Yoğurt, rendelenmiş salatalık ve naneyle cacık yapın.']},
+  why:{en:'Oats replace breadcrumbs, and roast veg replaces rice — a full plate with few carbs.', tr:'Galeta yerine yulaf, pilav yerine sebze — az karbonhidratlı dolu bir tabak.'},
+  note:{en:'Mince must be cooked all the way through, no pink in the middle.', tr:'Kıyma tamamen pişmeli, ortası pembe kalmamalı.'} },
+
+{ id:'m5', cat:'main', emoji:'🥒', c1:'#CDE5B0', c2:'#7FA85A', time:25, tags:['mince'], plate:[55,25,20],
+  name:{en:'Kıymalı kabak (courgette with mince)', tr:'Kıymalı kabak'},
+  ing:[I('150g mince','150g kıyma','p'), I('2 courgettes','2 kabak','v'), I('1 onion','1 soğan','v'), I('1 tomato + 1 tsp tomato paste','1 domates + 1 tatlı kaşığı salça','v'), I('1 tsp olive oil','1 tatlı kaşığı zeytinyağı','s'), I('Yoghurt to serve','Yanına yoğurt','d'), I('1 slice bread or 4 tbsp bulgur','1 dilim ekmek veya 4 yemek kaşığı bulgur','g')],
+  steps:{en:['Cook the chopped onion in the oil, add the mince and brown it well.','Stir in paste and chopped tomato.','Add the courgette cubes, a splash of water, cover and cook for 12–15 minutes.','Serve with yoghurt and the bread or bulgur.'],
+         tr:['Soğanı yağda kavurun, kıymayı ekleyip iyice kavurun.','Salça ve doğranmış domatesi ekleyin.','Kabak küplerini ve biraz su ekleyin, kapağı kapalı 12–15 dakika pişirin.','Yoğurt ve ekmek ya da bulgurla servis edin.']},
+  why:{en:'Home-style and comforting; mostly veg, with the carb portion on the side so she controls it.', tr:'Ev yemeği tadında; çoğu sebze, karbonhidrat ayrı olduğu için miktarı kontrol edilebilir.'} },
+
+{ id:'m6', cat:'main', emoji:'🥣', c1:'#F6B47A', c2:'#D9733A', time:30, tags:['veg','batch'], plate:[40,20,40],
+  name:{en:'Red lentil soup & feta salad', tr:'Mercimek çorbası ve peynirli salata'},
+  ing:[I('1 cup red lentils (makes 4 bowls)','1 su bardağı kırmızı mercimek (4 kase)','s'), I('1 onion and 1 carrot','1 soğan ve 1 havuç','v'), I('1 tsp tomato paste, cumin','1 tatlı kaşığı salça, kimyon','s'), I('Lemon','Limon','v'), I('Salad leaves, cucumber','Yeşillik, salatalık','v'), I('40g feta + 1 boiled egg','40g beyaz peynir + 1 haşlanmış yumurta','d')],
+  steps:{en:['Soften the onion and carrot, add paste and cumin.','Add the rinsed lentils and 1.2 litres of water; simmer 20 minutes.','Blend, add lemon.','Serve one bowl with a salad topped with feta and the egg.'],
+         tr:['Soğan ve havucu yumuşatın, salça ve kimyonu ekleyin.','Yıkanmış mercimeği ve 1,2 litre suyu ekleyip 20 dakika pişirin.','Blenderdan geçirip limon ekleyin.','Bir kase çorbayı peynirli, yumurtalı salatayla servis edin.']},
+  why:{en:'Lentils contain carbs but also fibre and protein. One bowl plus a protein salad balances it.', tr:'Mercimekte karbonhidrat var ama lif ve protein de var. Bir kase ve proteinli salata dengeler.'} },
+
+{ id:'m7', cat:'main', emoji:'🍗', c1:'#F4C27F', c2:'#C9833A', time:35, tags:['chicken','tray'], plate:[45,35,20],
+  name:{en:'Chicken & chickpea traybake', tr:'Fırında tavuk ve nohut'},
+  ing:[I('2 boneless chicken thighs','2 kemiksiz tavuk but','p'), I('½ tin chickpeas','½ kutu nohut','s'), I('Red onion, peppers','Kırmızı soğan, biber','v'), I('Cherry tomatoes','Çeri domates','v'), I('Smoked paprika, oregano','Tütsülenmiş toz biber, kekik','s'), I('1 tbsp olive oil','1 yemek kaşığı zeytinyağı','s')],
+  steps:{en:['Heat the oven to 200°C.','Toss everything with the oil and spices on one tray.','Roast 30 minutes until the chicken is cooked through and golden.'],
+         tr:['Fırını 200°C\'ye ısıtın.','Hepsini yağ ve baharatla tek tepside karıştırın.','Tavuk tamamen pişip kızarana kadar 30 dakika pişirin.']},
+  why:{en:'One tray, little washing up. Chickpeas are the carb — slow and full of fibre.', tr:'Tek tepsi, az bulaşık. Karbonhidrat kaynağı nohut — yavaş emilir, lif dolu.'} },
+
+{ id:'m8', cat:'main', emoji:'🍅', c1:'#F7A89A', c2:'#D9564A', time:25, tags:['fish'], plate:[50,30,20],
+  name:{en:'Cod plaki (Turkish baked cod)', tr:'Morina balığı pilakisi'},
+  ing:[I('1 cod fillet','1 morina fileto','p'), I('1 onion, 1 carrot','1 soğan, 1 havuç','v'), I('2 tomatoes','2 domates','v'), I('1 tbsp olive oil','1 yemek kaşığı zeytinyağı','s'), I('Parsley, lemon','Maydanoz, limon','v'), I('Green beans','Yeşil fasulye','v'), I('1 slice bread','1 dilim ekmek','g')],
+  steps:{en:['Soften sliced onion and carrot in the oil, add chopped tomatoes and cook 5 minutes.','Pour into a small dish, sit the cod on top.','Bake at 190°C for 15 minutes until the fish flakes. Finish with parsley and lemon.','Serve with steamed green beans and the bread for the sauce.'],
+         tr:['Soğan ve havucu yağda yumuşatın, domatesi ekleyip 5 dakika pişirin.','Küçük bir kaba alın, balığı üstüne yerleştirin.','190°C\'de 15 dakika, balık ayrılana kadar pişirin. Maydanoz ve limonla bitirin.','Buharda yeşil fasulye ve sosu için ekmekle servis edin.']},
+  why:{en:'White fish baked in tomato sauce is mild in smell and very light.', tr:'Domates sosunda pişen beyaz balık hafif kokulu ve çok hafif.'} },
+
+{ id:'m9', cat:'main', emoji:'🍝', c1:'#F2B48C', c2:'#C7633C', time:30, tags:['mince'], plate:[45,30,25],
+  name:{en:'Half & half bolognese', tr:'Yarım yarım bolonez'},
+  ing:[I('125g mince','125g kıyma','p'), I('40g dry wholewheat pasta','40g kuru tam buğday makarna','g'), I('1 courgette, spiralised','1 kabak, spiral kesilmiş','v'), I('½ tin chopped tomatoes','½ kutu doğranmış domates','v'), I('Onion, carrot, oregano','Soğan, havuç, kekik','v'), I('Grated parmesan','Rendelenmiş parmesan','d')],
+  steps:{en:['Brown the mince with chopped onion and carrot.','Add tomatoes and oregano; simmer 15 minutes.','Cook the pasta; add the courgette for the last minute.','Toss together and top with parmesan.'],
+         tr:['Kıymayı doğranmış soğan ve havuçla kavurun.','Domates ve kekiği ekleyip 15 dakika pişirin.','Makarnayı haşlayın, son dakikada kabağı ekleyin.','Karıştırın, üstüne parmesan serpin.']},
+  why:{en:'Half pasta, half courgette: still feels like a proper bowl of pasta but with far fewer carbs.', tr:'Yarısı makarna, yarısı kabak: tam bir makarna tabağı gibi ama çok daha az karbonhidrat.'},
+  note:{en:'Hard cheeses like parmesan are fine in pregnancy.', tr:'Parmesan gibi sert peynirler hamilelikte uygundur.'} },
+
+{ id:'m10', cat:'main', emoji:'🥗', c1:'#B8DDE0', c2:'#4F9AA2', time:10, tags:['fish','tuna','quick'], plate:[50,30,20],
+  name:{en:'Tuna & white bean salad', tr:'Ton balıklı kuru fasulye salatası'},
+  ing:[I('1 small tin tuna','1 küçük kutu ton balığı','p'), I('½ tin cannellini beans','½ kutu beyaz fasulye','s'), I('Cherry tomatoes, cucumber','Çeri domates, salatalık','v'), I('¼ red onion','¼ kırmızı soğan','v'), I('Olive oil, lemon, parsley','Zeytinyağı, limon, maydanoz','s')],
+  steps:{en:['Drain the tuna and beans.','Chop the veg and onion finely.','Toss everything with oil, lemon and parsley.'],
+         tr:['Ton balığını ve fasulyeyi süzün.','Sebze ve soğanı ince doğrayın.','Hepsini yağ, limon ve maydanozla karıştırın.']},
+  why:{en:'No cooking at all — a quick lunch. Beans are a slow, fibre-rich carb.', tr:'Hiç pişirme yok — hızlı öğle yemeği. Fasulye yavaş emilen, lifli bir karbonhidrat.'},
+  note:{en:'Tuna: no more than 4 tins a week in pregnancy.', tr:'Ton balığı: hamilelikte haftada en fazla 4 kutu.'} },
+
+{ id:'m11', cat:'main', emoji:'🌯', c1:'#F9D38C', c2:'#E0913A', time:20, tags:['chicken','quick'], plate:[45,35,20],
+  name:{en:'Chicken fajita bowl', tr:'Tavuklu fajita kasesi'},
+  ing:[I('1 chicken breast, in strips','1 tavuk göğsü, şerit','p'), I('Peppers and onion','Biber ve soğan','v'), I('Fajita spice (no coriander)','Fajita baharatı (kişnişsiz)','s'), I('3 tbsp black beans','3 yemek kaşığı siyah fasulye','s'), I('Lettuce, tomato, ½ avocado','Marul, domates, ½ avokado','v'), I('Greek yoghurt instead of sour cream','Ekşi krema yerine süzme yoğurt','d')],
+  steps:{en:['Fry the chicken strips with the spice until cooked through.','Add the sliced peppers and onion, cook 5 minutes.','Build a bowl: lettuce, beans, chicken & peppers, tomato, avocado, a spoon of yoghurt.'],
+         tr:['Tavuk şeritlerini baharatla tamamen pişene kadar kızartın.','Dilimlenmiş biber ve soğanı ekleyip 5 dakika pişirin.','Kaseyi kurun: marul, fasulye, tavuk ve biber, domates, avokado, bir kaşık yoğurt.']},
+  why:{en:'All the fajita flavour without the tortillas. Check the spice mix label for coriander.', tr:'Tortilla olmadan tüm fajita lezzeti. Baharat karışımının etiketinde kişniş olup olmadığına bakın.'} },
+
+{ id:'m12', cat:'main', emoji:'🫑', c1:'#F7A27F', c2:'#CF4F33', time:45, tags:['mince','batch'], plate:[45,30,25],
+  name:{en:'Stuffed peppers with mince', tr:'Kıymalı biber dolması'},
+  ing:[I('4 peppers (2 portions)','4 biber (2 porsiyon)','v'), I('200g mince','200g kıyma','p'), I('3 tbsp uncooked bulgur','3 yemek kaşığı çiğ bulgur','g'), I('1 onion, grated','1 soğan, rendelenmiş','v'), I('1 tbsp tomato paste','1 yemek kaşığı salça','s'), I('Dried mint, parsley','Kuru nane, maydanoz','s'), I('Yoghurt to serve','Yanına yoğurt','d')],
+  steps:{en:['Mix mince, bulgur, onion, half the paste, mint and parsley.','Fill the hollowed peppers, stand them in a pot.','Add hot water mixed with the rest of the paste to halfway; cover.','Simmer 35 minutes until the filling is cooked through. Serve with yoghurt.'],
+         tr:['Kıyma, bulgur, soğan, salçanın yarısı, nane ve maydanozu karıştırın.','Oyulmuş biberleri doldurup tencereye dizin.','Kalan salçayı sıcak suyla karıştırıp yarıya kadar ekleyin, kapağı kapatın.','İç tamamen pişene kadar 35 dakika pişirin. Yoğurtla servis edin.']},
+  why:{en:'More mince, less rice than the classic — and the bulgur is a slower carb.', tr:'Klasik tarife göre daha çok kıyma, daha az pirinç — üstelik bulgur daha yavaş emilir.'} },
+
+{ id:'m13', cat:'main', emoji:'🧀', c1:'#F3D9A4', c2:'#C79A45', time:30, tags:['veg','tray'], plate:[50,30,20],
+  name:{en:'Halloumi & veg traybake', tr:'Fırında hellim ve sebze'},
+  ing:[I('100g halloumi','100g hellim','d'), I('1 courgette, 1 pepper, 1 red onion','1 kabak, 1 biber, 1 kırmızı soğan','v'), I('½ tin chickpeas','½ kutu nohut','s'), I('Olive oil, oregano, lemon','Zeytinyağı, kekik, limon','s')],
+  steps:{en:['Heat the oven to 200°C.','Roast the chopped veg and chickpeas with oil and oregano for 20 minutes.','Add halloumi slices and roast 10 more minutes until golden. Squeeze over lemon.'],
+         tr:['Fırını 200°C\'ye ısıtın.','Doğranmış sebze ve nohudu yağ ve kekikle 20 dakika pişirin.','Hellim dilimlerini ekleyip 10 dakika daha kızartın. Limon sıkın.']},
+  why:{en:'A meat-free night that is still high in protein.', tr:'Etsiz ama yine de protein açısından zengin bir akşam.'} },
+
+{ id:'m14', cat:'main', emoji:'🫓', c1:'#EFC08F', c2:'#B8723C', time:20, tags:['mince','quick'], plate:[45,30,25],
+  name:{en:'Lahmacun-style wrap', tr:'Lahmacun usulü dürüm'},
+  ing:[I('1 wholemeal tortilla','1 tam buğday lavaş/tortilla','g'), I('80g mince','80g kıyma','p'), I('½ onion, ½ pepper, 1 tomato','½ soğan, ½ biber, 1 domates','v'), I('Pul biber, cumin','Pul biber, kimyon','s'), I('Parsley, lettuce, lemon','Maydanoz, marul, limon','v')],
+  steps:{en:['Blitz or finely chop the onion, pepper and tomato; mix with the mince and spices.','Spread thinly over the tortilla.','Bake at 200°C for 8–10 minutes until the mince is fully cooked.','Top with parsley, lettuce and lemon; roll up.'],
+         tr:['Soğan, biber ve domatesi robottan geçirin, kıyma ve baharatla karıştırın.','Lavaşın üzerine ince yayın.','200°C\'de 8–10 dakika, kıyma tamamen pişene kadar pişirin.','Maydanoz, marul ve limon koyup sarın.']},
+  why:{en:'The flavour of lahmacun with one wholemeal wrap as the only carb.', tr:'Lahmacun lezzeti; tek karbonhidrat kaynağı bir tam buğday lavaş.'} },
+
+// ---------------- SNACKS ----------------
+{ id:'s1', cat:'snack', emoji:'❄️', c1:'#F7C6D9', c2:'#D9729C', time:5, tags:['dairy','batch'],
+  name:{en:'Frozen yoghurt berry bark', tr:'Dondurulmuş yoğurt-meyve bark'},
+  ing:[I('200g Greek yoghurt','200g süzme yoğurt','d'), I('Handful of berries','Bir avuç orman meyvesi','v'), I('1 tbsp chopped pistachios','1 yemek kaşığı kırık antep fıstığı','s')],
+  steps:{en:['Spread the yoghurt on a lined tray.','Scatter berries and pistachios.','Freeze for 2 hours, break into pieces. Keep in the freezer.'],
+         tr:['Yoğurdu yağlı kağıt serili tepsiye yayın.','Meyve ve fıstıkları serpin.','2 saat dondurun, parçalara ayırın. Dondurucuda saklayın.']},
+  why:{en:'Tastes like a dessert, but it is mostly protein.', tr:'Tatlı gibi ama çoğu protein.'} },
+{ id:'s2', cat:'snack', emoji:'🍎', c1:'#F7B2A0', c2:'#D94E3F', time:2, tags:['quick'],
+  name:{en:'Apple & peanut butter', tr:'Elma ve fıstık ezmesi'},
+  ing:[I('½ apple','½ elma','v'), I('1 tbsp peanut butter (no added sugar)','1 yemek kaşığı şekersiz fıstık ezmesi','s'), I('Cinnamon','Tarçın','s')],
+  steps:{en:['Slice the apple, dip in peanut butter, dust with cinnamon.'], tr:['Elmayı dilimleyin, fıstık ezmesine batırın, tarçın serpin.']},
+  why:{en:'Peanut butter slows down the sugar in the apple.', tr:'Fıstık ezmesi elmadaki şekerin emilimini yavaşlatır.'} },
+{ id:'s3', cat:'snack', emoji:'🥕', c1:'#FBC48E', c2:'#E77E2E', time:5, tags:['quick'],
+  name:{en:'Hummus & crunchy veg', tr:'Humus ve çıtır sebze'},
+  ing:[I('3 tbsp hummus','3 yemek kaşığı humus','s'), I('Carrot, cucumber, pepper sticks','Havuç, salatalık, biber çubukları','v')],
+  steps:{en:['Cut the veg into sticks and dip.'], tr:['Sebzeleri çubuk şeklinde kesip humusa batırın.']},
+  why:{en:'Crunchy, savoury and low in carbs.', tr:'Çıtır, tuzlu ve az karbonhidratlı.'} },
+{ id:'s4', cat:'snack', emoji:'🌶️', c1:'#F4A68A', c2:'#C8502F', time:30, tags:['batch'],
+  name:{en:'Spiced roasted chickpeas', tr:'Baharatlı fırın nohut'},
+  ing:[I('1 tin chickpeas','1 kutu nohut','s'), I('1 tbsp olive oil','1 yemek kaşığı zeytinyağı','s'), I('Smoked paprika, cumin, salt','Tütsülenmiş toz biber, kimyon, tuz','s')],
+  steps:{en:['Drain and pat the chickpeas very dry.','Toss with oil and spices.','Roast at 200°C for 25–30 minutes until crunchy. A small handful is one snack.'],
+         tr:['Nohutları süzüp iyice kurulayın.','Yağ ve baharatla karıştırın.','200°C\'de 25–30 dakika çıtır olana kadar pişirin. Bir küçük avuç bir ara öğündür.']},
+  why:{en:'A crisp replacement for crisps.', tr:'Cips yerine çıtır bir alternatif.'} },
+{ id:'s5', cat:'snack', emoji:'🥚', c1:'#FBE3A0', c2:'#E2B33A', time:10, tags:['egg'],
+  name:{en:'Paprika yoghurt eggs', tr:'Yoğurtlu kırmızı biberli yumurta'},
+  ing:[I('2 eggs','2 yumurta','d'), I('1 tbsp Greek yoghurt','1 yemek kaşığı süzme yoğurt','d'), I('½ tsp mustard, paprika','½ tatlı kaşığı hardal, toz biber','s')],
+  steps:{en:['Hard-boil the eggs for 10 minutes, cool and halve.','Mash the yolks with yoghurt and mustard, spoon back.','Dust with paprika.'],
+         tr:['Yumurtaları 10 dakika katı haşlayın, soğutup ikiye kesin.','Sarıları yoğurt ve hardalla ezip geri doldurun.','Toz biber serpin.']},
+  why:{en:'Practically carb-free — good for the evening.', tr:'Neredeyse karbonhidratsız — akşam için iyi.'} },
+{ id:'s6', cat:'snack', emoji:'🧀', c1:'#E8DDB8', c2:'#B39B57', time:3, tags:['quick'],
+  name:{en:'Feta, tomato & oatcakes', tr:'Beyaz peynir, domates ve yulaf krakeri'},
+  ing:[I('2 oatcakes','2 yulaf krakeri','g'), I('30g feta','30g beyaz peynir','d'), I('Cherry tomatoes','Çeri domates','v'), I('Dried oregano','Kuru kekik','s')],
+  steps:{en:['Crumble feta onto the oatcakes, top with tomato and oregano.'], tr:['Peyniri krakerlere ufalayın, domates ve kekik ekleyin.']},
+  why:{en:'Salty and satisfying; oatcakes are slower than crackers made from white flour.', tr:'Tuzlu ve doyurucu; yulaf krakeri beyaz unlu krakerden yavaş emilir.'} },
+{ id:'s7', cat:'snack', emoji:'🥜', c1:'#E6C9A2', c2:'#A8743E', time:1, tags:['quick'],
+  name:{en:'Leblebi & hazelnut mix', tr:'Leblebi ve fındık karışımı'},
+  ing:[I('1 tbsp leblebi','1 yemek kaşığı leblebi','s'), I('1 tbsp hazelnuts','1 yemek kaşığı fındık','s')],
+  steps:{en:['Mix and keep a small pot in the bag.'], tr:['Karıştırıp çantada küçük bir kapta taşıyın.']},
+  why:{en:'Ready-made Turkish snack, perfect on the go.', tr:'Hazır Türk atıştırmalığı, dışarıda ideal.'} },
+{ id:'s8', cat:'snack', emoji:'🫛', c1:'#C4E2A6', c2:'#6EA845', time:5, tags:['quick'],
+  name:{en:'Edamame with salt & chilli', tr:'Tuzlu acılı edamame'},
+  ing:[I('A bowl of frozen edamame','Bir kase dondurulmuş edamame','v'), I('Sea salt, chilli flakes','Deniz tuzu, pul biber','s')],
+  steps:{en:['Boil or microwave for 3–4 minutes, sprinkle with salt and chilli.'], tr:['3–4 dakika haşlayın veya mikrodalgada ısıtın, tuz ve pul biber serpin.']},
+  why:{en:'High in protein and fun to eat.', tr:'Protein açısından zengin ve yemesi keyifli.'} },
+{ id:'s9', cat:'snack', emoji:'🥒', c1:'#CBE7D2', c2:'#5FA676', time:5, tags:['quick'],
+  name:{en:'Cucumber cream cheese bites', tr:'Krem peynirli salatalık lokmaları'},
+  ing:[I('½ cucumber','½ salatalık','v'), I('2 tbsp cream cheese','2 yemek kaşığı krem peynir','d'), I('Fresh dill','Taze dereotu','v')],
+  steps:{en:['Slice the cucumber thickly, top with cream cheese and dill.'], tr:['Salatalığı kalın dilimleyin, krem peynir ve dereotu koyun.']},
+  why:{en:'Fresh, cool and almost carb-free.', tr:'Ferah, serin ve neredeyse karbonhidratsız.'} },
+{ id:'s10', cat:'snack', emoji:'🍫', c1:'#C9A48C', c2:'#6E4630', time:1, tags:['quick'],
+  name:{en:'Dark chocolate & almonds', tr:'Bitter çikolata ve badem'},
+  ing:[I('2 squares 85% dark chocolate','2 kare %85 bitter çikolata','s'), I('10 almonds','10 badem','s')],
+  steps:{en:['Enjoy slowly, after a meal rather than on an empty stomach.'], tr:['Aç karnına değil, yemekten sonra yavaş yavaş yiyin.']},
+  why:{en:'A real treat — very dark chocolate has little sugar.', tr:'Gerçek bir ödül — yüksek kakaolu çikolatada şeker azdır.'} },
+{ id:'s11', cat:'snack', emoji:'🍅', c1:'#F5B6A8', c2:'#D0574A', time:3, tags:['quick'],
+  name:{en:'Cottage cheese, tomato & pul biber', tr:'Lor peyniri, domates ve pul biber'},
+  ing:[I('3 tbsp cottage cheese','3 yemek kaşığı cottage/lor peyniri','d'), I('Cherry tomatoes','Çeri domates','v'), I('Olive oil, pul biber','Zeytinyağı, pul biber','s')],
+  steps:{en:['Spoon the cottage cheese into a bowl, top with halved tomatoes, oil and pul biber.'], tr:['Peyniri kaseye alın, ikiye kesilmiş domates, yağ ve pul biber ekleyin.']},
+  why:{en:'High in protein and very quick.', tr:'Protein açısından zengin ve çok hızlı.'} },
+];
+
+RECIPES.push(
+// ---------- MORE BREAKFASTS ----------
+{ id:'b9', cat:'breakfast', emoji:'🍳', c1:'#E9B497', c2:'#B9673F', time:15, tags:['egg','mince'], plate:[30,60,10],
+  name:{en:'Kıymalı yumurta (eggs with mince)', tr:'Kıymalı yumurta'},
+  ing:[I('60g mince','60g kıyma','p'), I('2 eggs','2 yumurta','d'), I('½ onion','½ soğan','v'), I('½ green pepper','½ yeşil biber','v'), I('Pul biber, salt','Pul biber, tuz','s'), I('Optional: 1 small slice bread','İsteğe bağlı: 1 küçük dilim ekmek','g')],
+  steps:{en:['Brown the mince with the chopped onion and pepper until fully cooked.','Make two wells and crack in the eggs.','Cover and cook until the eggs are set. Finish with pul biber.'],
+         tr:['Kıymayı doğranmış soğan ve biberle tamamen pişene kadar kavurun.','İki çukur açıp yumurtaları kırın.','Kapağı kapatıp yumurtalar pişene kadar bekleyin. Pul biber serpin.']},
+  why:{en:'A Turkish classic that is almost all protein — very kind to morning sugar.', tr:'Neredeyse tamamen protein olan klasik bir Türk kahvaltısı — sabah şekerine çok dost.'} },
+{ id:'b10', cat:'breakfast', emoji:'🥞', c1:'#F7D9A8', c2:'#D9A04A', time:15, tags:['egg','dairy'], plate:[20,60,20],
+  name:{en:'Cottage cheese pancakes', tr:'Lor peynirli pankek'},
+  ing:[I('2 eggs','2 yumurta','d'), I('100g cottage cheese','100g cottage/lor peyniri','d'), I('2 tbsp oats','2 yemek kaşığı yulaf','g'), I('Cinnamon','Tarçın','s'), I('Handful of berries','Bir avuç orman meyvesi','v')],
+  steps:{en:['Blend the eggs, cottage cheese, oats and cinnamon.','Cook small pancakes in a lightly oiled pan, 2 minutes each side.','Serve with berries and a spoon of yoghurt.'],
+         tr:['Yumurta, peynir, yulaf ve tarçını blenderdan geçirin.','Hafif yağlanmış tavada küçük pankekler yapın, her yüzü 2 dakika.','Meyve ve bir kaşık yoğurtla servis edin.']},
+  why:{en:'Feels like a weekend treat but is high in protein with only a little oats.', tr:'Hafta sonu keyfi gibi ama az yulaflı ve protein açısından zengin.'} },
+{ id:'b11', cat:'breakfast', emoji:'🫙', c1:'#D9CDE8', c2:'#9A80C2', time:5, tags:['dairy','batch'], plate:[20,60,20],
+  name:{en:'Make-ahead chia yoghurt pot', tr:'Önceden hazır chia\'lı yoğurt'},
+  ing:[I('150g Greek yoghurt','150g süzme yoğurt','d'), I('1 tbsp chia seeds','1 yemek kaşığı chia tohumu','s'), I('A splash of milk','Biraz süt','d'), I('Raspberries','Ahududu','v'), I('1 tbsp flaked almonds','1 yemek kaşığı badem dilimi','s')],
+  steps:{en:['The night before, stir chia and milk into the yoghurt.','In the morning, top with raspberries and almonds.'],
+         tr:['Bir gece önceden yoğurda chia ve sütü karıştırın.','Sabah ahududu ve bademle süsleyin.']},
+  why:{en:'Ready the moment she wakes up — no cooking before the fasting test.', tr:'Uyanır uyanmaz hazır — açlık ölçümünden önce yemek yapmaya gerek yok.'} },
+{ id:'b12', cat:'breakfast', emoji:'🫓', c1:'#E8D3A8', c2:'#B8914A', time:10, tags:['dairy'], plate:[30,35,35],
+  name:{en:'Spinach & feta gözleme wrap', tr:'Ispanaklı peynirli gözleme dürüm'},
+  ing:[I('1 wholemeal tortilla','1 tam buğday lavaş','g'), I('40g feta','40g beyaz peynir','d'), I('Handful of spinach','Bir avuç ıspanak','v'), I('1 egg (optional)','1 yumurta (isteğe bağlı)','d')],
+  steps:{en:['Scatter spinach and feta over half the tortilla (add a beaten egg if you like).','Fold and toast in a dry pan, 2–3 minutes each side, until the egg is set.'],
+         tr:['Lavaşın yarısına ıspanak ve peynir serpin (isterseniz çırpılmış yumurta ekleyin).','Katlayıp kuru tavada, yumurta pişene kadar her yüzü 2–3 dakika kızartın.']},
+  why:{en:'All the taste of gözleme with one wholemeal wrap.', tr:'Tek bir tam buğday lavaşla gözleme tadı.'} },
+
+// ---------- MORE MAINS ----------
+{ id:'m15', cat:'main', emoji:'🍲', c1:'#F2D29A', c2:'#C9963E', time:35, tags:['chicken','batch'], plate:[45,35,20],
+  name:{en:'Chicken & veg soup', tr:'Sebzeli tavuk çorbası'},
+  ing:[I('2 chicken thighs','2 tavuk but','p'), I('1 carrot, 1 celery stick, 1 onion','1 havuç, 1 sap kereviz, 1 soğan','v'), I('2 tbsp bulgur','2 yemek kaşığı bulgur','g'), I('Lemon, black pepper, parsley','Limon, karabiber, maydanoz','s')],
+  steps:{en:['Simmer the chicken in 1.2 litres of water for 20 minutes, then shred it.','Add the chopped veg and bulgur; cook 12 minutes.','Return the chicken, finish with lemon and parsley.'],
+         tr:['Tavuğu 1,2 litre suda 20 dakika haşlayıp didikleyin.','Doğranmış sebzeleri ve bulguru ekleyip 12 dakika pişirin.','Tavuğu geri ekleyin, limon ve maydanozla bitirin.']},
+  why:{en:'Warm, light and comforting, with just a little bulgur.', tr:'Sıcak, hafif ve rahatlatıcı; sadece biraz bulgur.'} },
+{ id:'m16', cat:'main', emoji:'🌶️', c1:'#E79A7E', c2:'#B2482F', time:35, tags:['mince','batch'], plate:[40,35,25],
+  name:{en:'Mince & bean chilli (no coriander)', tr:'Kıymalı fasulyeli chili (kişnişsiz)'},
+  ing:[I('250g mince (2–3 portions)','250g kıyma (2–3 porsiyon)','p'), I('1 tin kidney beans','1 kutu barbunya','s'), I('1 tin chopped tomatoes','1 kutu doğranmış domates','v'), I('Onion, pepper','Soğan, biber','v'), I('Cumin, smoked paprika, mild chilli','Kimyon, tütsülü toz biber, hafif acı biber','s'), I('Greek yoghurt to serve','Yanına süzme yoğurt','d')],
+  steps:{en:['Brown the mince with onion and pepper.','Add spices, tomatoes and drained beans.','Simmer 20 minutes. Serve with yoghurt and a salad — no rice needed.'],
+         tr:['Kıymayı soğan ve biberle kavurun.','Baharatları, domatesi ve süzülmüş fasulyeyi ekleyin.','20 dakika pişirin. Yoğurt ve salatayla servis edin — pilava gerek yok.']},
+  why:{en:'Beans are the only carb and they are slow. Freezes well.', tr:'Tek karbonhidrat kaynağı fasulye ve yavaş emilir. Dondurucuya uygun.'} },
+{ id:'m17', cat:'main', emoji:'🥡', c1:'#F3D49C', c2:'#CF9A3E', time:20, tags:['chicken','quick'], plate:[55,35,10],
+  name:{en:'Chicken & cashew cauli-rice', tr:'Kajulu tavuk ve karnabahar pilavı'},
+  ing:[I('1 chicken breast','1 tavuk göğsü','p'), I('1 pack cauliflower rice','1 paket karnabahar pirinci','v'), I('Peppers, spring onions, peas','Biber, taze soğan, bezelye','v'), I('1 tbsp cashews','1 yemek kaşığı kaju','s'), I('Reduced-salt soy sauce, ginger','Az tuzlu soya sosu, zencefil','s')],
+  steps:{en:['Stir-fry the chicken strips until cooked through.','Add the veg and cauliflower rice, cook 5 minutes.','Finish with soy, ginger and cashews.'],
+         tr:['Tavuk şeritlerini tamamen pişene kadar soteleyin.','Sebze ve karnabahar pirincini ekleyip 5 dakika pişirin.','Soya, zencefil ve kajuyla bitirin.']},
+  why:{en:'A takeaway-style plate where cauliflower stands in for rice.', tr:'Pilav yerine karnabahar olan paket servis tadında bir tabak.'} },
+{ id:'m18', cat:'main', emoji:'🦐', c1:'#F7BFA5', c2:'#D8704E', time:15, tags:['fish','quick'], plate:[40,35,25],
+  name:{en:'Garlic prawns with butter beans', tr:'Sarımsaklı karides ve kuru fasulye'},
+  ing:[I('150g king prawns','150g jumbo karides','p'), I('½ tin butter beans','½ kutu iri beyaz fasulye','s'), I('Cherry tomatoes','Çeri domates','v'), I('Handful of spinach','Bir avuç ıspanak','v'), I('1 garlic clove, olive oil, lemon','1 diş sarımsak, zeytinyağı, limon','s')],
+  steps:{en:['Soften the garlic and tomatoes in the oil.','Add prawns and cook until pink throughout.','Stir in beans and spinach for 2 minutes; finish with lemon.'],
+         tr:['Sarımsak ve domatesi yağda yumuşatın.','Karidesleri ekleyip tamamen pembeleşene kadar pişirin.','Fasulye ve ıspanağı ekleyip 2 dakika pişirin; limonla bitirin.']},
+  why:{en:'15 minutes, one pan, and butter beans keep sugar steady.', tr:'15 dakika, tek tava; beyaz fasulye şekeri dengede tutar.'} },
+{ id:'m19', cat:'main', emoji:'🐠', c1:'#BFD9E6', c2:'#5A93B0', time:20, tags:['fish'], plate:[50,30,20],
+  name:{en:'Parmesan-crusted cod & greens', tr:'Parmesanlı kıtır morina ve yeşillik'},
+  ing:[I('1 cod fillet','1 morina fileto','p'), I('1 tbsp oats + 1 tbsp parmesan','1 yemek kaşığı yulaf + 1 yemek kaşığı parmesan','d'), I('Lemon zest, parsley','Limon kabuğu, maydanoz','v'), I('Broccoli and green beans','Brokoli ve yeşil fasulye','v'), I('3 small new potatoes','3 küçük taze patates','v')],
+  steps:{en:['Heat the oven to 200°C. Mix oats, parmesan, lemon zest and parsley.','Press onto the cod and bake on an open tray for 12–15 minutes.','Serve with steamed greens and the potatoes.'],
+         tr:['Fırını 200°C\'ye ısıtın. Yulaf, parmesan, limon kabuğu ve maydanozu karıştırın.','Balığın üstüne bastırıp açık tepside 12–15 dakika pişirin.','Buharda yeşillik ve patatesle servis edin.']},
+  why:{en:'A crunchy topping makes white fish exciting, with very little carb.', tr:'Kıtır kaplama beyaz balığı lezzetli yapar, çok az karbonhidratla.'} },
+{ id:'m20', cat:'main', emoji:'🍢', c1:'#F2A982', c2:'#C9603A', time:25, tags:['chicken'], plate:[50,35,15],
+  name:{en:'Tikka-style chicken skewers & raita', tr:'Tikka usulü tavuk şiş ve raita'},
+  ing:[I('1 chicken breast','1 tavuk göğsü','p'), I('3 tbsp yoghurt + tikka spice (no coriander)','3 yemek kaşığı yoğurt + tikka baharatı (kişnişsiz)','d'), I('Cucumber, mint','Salatalık, nane','v'), I('Big salad: lettuce, tomato, red onion','Büyük salata: marul, domates, kırmızı soğan','v')],
+  steps:{en:['Coat chicken cubes in 2 tbsp yoghurt and the spice.','Grill 12 minutes, turning, until cooked through.','Mix the rest of the yoghurt with grated cucumber and mint; serve with the salad.'],
+         tr:['Tavuk küplerini 2 kaşık yoğurt ve baharata bulayın.','Çevirerek 12 dakika, tamamen pişene kadar ızgara yapın.','Kalan yoğurdu rendelenmiş salatalık ve naneyle karıştırın; salatayla servis edin.']},
+  why:{en:'All the flavour of a curry night without rice or naan. Check spice labels for coriander.', tr:'Pilav ve naan olmadan köri gecesi lezzeti. Baharat etiketinde kişniş olup olmadığına bakın.'} },
+{ id:'m21', cat:'main', emoji:'🍆', c1:'#C7A6D9', c2:'#7B4FA0', time:45, tags:['mince','batch'], plate:[55,30,15],
+  name:{en:'Karnıyarık (stuffed aubergine)', tr:'Karnıyarık'},
+  ing:[I('2 aubergines (2 portions)','2 patlıcan (2 porsiyon)','v'), I('150g mince','150g kıyma','p'), I('1 onion, 1 pepper, 1 tomato','1 soğan, 1 biber, 1 domates','v'), I('1 tsp tomato paste','1 tatlı kaşığı salça','s'), I('Olive oil','Zeytinyağı','s'), I('Yoghurt to serve','Yanına yoğurt','d')],
+  steps:{en:['Brush the aubergines with oil and roast at 200°C for 20 minutes until soft.','Cook the mince with onion, pepper, tomato and paste.','Split the aubergines, fill with mince, bake 15 more minutes. Serve with yoghurt.'],
+         tr:['Patlıcanları yağlayıp 200°C\'de 20 dakika yumuşayana kadar fırınlayın (kızartmak yerine).','Kıymayı soğan, biber, domates ve salçayla pişirin.','Patlıcanları yarıp kıymayla doldurun, 15 dakika daha pişirin. Yoğurtla servis edin.']},
+  why:{en:'Roasting instead of frying keeps it light. Mostly veg and protein.', tr:'Kızartma yerine fırın hafif tutar. Çoğu sebze ve protein.'} },
+{ id:'m22', cat:'main', emoji:'🥔', c1:'#E8C08E', c2:'#B07A3A', time:45, tags:['mince','tray'], plate:[40,35,25],
+  name:{en:'İzmir köfte traybake', tr:'Fırında İzmir köfte'},
+  ing:[I('250g mince (2 portions)','250g kıyma (2 porsiyon)','p'), I('1 egg + 2 tbsp oats','1 yumurta + 2 yemek kaşığı yulaf','d'), I('4 egg-sized potatoes, in wedges','4 yumurta büyüklüğünde patates, elma dilim','v'), I('2 green peppers, 2 tomatoes','2 yeşil biber, 2 domates','v'), I('1 tbsp tomato paste, cumin','1 yemek kaşığı salça, kimyon','s')],
+  steps:{en:['Make oval köfte from the mince, egg, oats and cumin.','Arrange with potatoes, peppers and tomato slices in a dish.','Pour over paste mixed with a glass of hot water. Bake at 200°C for 35 minutes until cooked through.'],
+         tr:['Kıyma, yumurta, yulaf ve kimyonla oval köfteler yapın.','Patates, biber ve domates dilimleriyle kaba dizin.','Bir bardak sıcak suyla açılmış salçayı dökün. 200°C\'de 35 dakika, tamamen pişene kadar pişirin.']},
+  why:{en:'Two egg-sized potatoes per portion is a sensible carb amount — fill up on the peppers and köfte.', tr:'Porsiyon başına iki yumurta büyüklüğünde patates makul bir miktar — köfte ve biberle doyun.'} },
+{ id:'m23', cat:'main', emoji:'🥙', c1:'#EBC78E', c2:'#B8863C', time:25, tags:['chicken'], plate:[50,35,15],
+  name:{en:'Chicken shawarma salad bowl', tr:'Tavuk döner salata kasesi'},
+  ing:[I('2 chicken thighs','2 tavuk but','p'), I('Shawarma spice (cumin, paprika, garlic powder)','Döner baharatı (kimyon, toz biber, sarımsak tozu)','s'), I('Lettuce, tomato, cucumber, red onion','Marul, domates, salatalık, kırmızı soğan','v'), I('2 tbsp hummus + yoghurt sauce','2 yemek kaşığı humus + yoğurt sos','d'), I('Optional: ½ wholemeal pitta','İsteğe bağlı: ½ tam buğday pide','g')],
+  steps:{en:['Rub the chicken with spice and a little oil; cook 12–15 minutes until done, then slice.','Fill a bowl with salad, chicken, hummus and yoghurt sauce.'],
+         tr:['Tavuğu baharat ve biraz yağla ovun; 12–15 dakika pişirip dilimleyin.','Kaseye salata, tavuk, humus ve yoğurt sos koyun.']},
+  why:{en:'Döner taste, salad plate — add half a pitta only if she wants it.', tr:'Döner tadı, salata tabağı — isterse sadece yarım pide.'} },
+{ id:'m24', cat:'main', emoji:'🥒', c1:'#BFDDA7', c2:'#6E9E48', time:35, tags:['mince'], plate:[55,35,10],
+  name:{en:'Mince-stuffed courgette boats', tr:'Kıymalı kabak kayıkları'},
+  ing:[I('2 courgettes','2 kabak','v'), I('120g mince','120g kıyma','p'), I('½ onion, 1 tomato','½ soğan, 1 domates','v'), I('Grated cheddar or mozzarella','Rendelenmiş cheddar veya mozzarella','d')],
+  steps:{en:['Halve and scoop the courgettes; chop the flesh.','Cook the mince with onion, tomato and the courgette flesh.','Fill the boats, top with cheese, bake at 200°C for 20 minutes.'],
+         tr:['Kabakları ikiye kesip içini oyun; içini doğrayın.','Kıymayı soğan, domates ve kabak içiyle pişirin.','Kayıkları doldurun, peynir koyun, 200°C\'de 20 dakika pişirin.']},
+  why:{en:'Very low in carbs and fun to eat — good for a dinner after a high day.', tr:'Çok az karbonhidratlı ve keyifli — şekerin yüksek çıktığı bir günün akşamı için iyi.'} },
+{ id:'m25', cat:'main', emoji:'🥘', c1:'#E9A97F', c2:'#B85E37', time:35, tags:['veg','batch'], plate:[55,25,20],
+  name:{en:'Türlü with chickpeas & yoghurt', tr:'Nohutlu türlü ve yoğurt'},
+  ing:[I('Aubergine, courgette, peppers, green beans','Patlıcan, kabak, biber, yeşil fasulye','v'), I('½ tin chickpeas','½ kutu nohut','s'), I('1 onion, 2 tomatoes, 1 tbsp paste','1 soğan, 2 domates, 1 yemek kaşığı salça','v'), I('Olive oil','Zeytinyağı','s'), I('Greek yoghurt + a boiled egg or feta','Süzme yoğurt + haşlanmış yumurta veya beyaz peynir','d')],
+  steps:{en:['Soften onion in oil, add paste and chopped veg.','Add tomatoes, chickpeas and a little water; simmer 25 minutes.','Serve with plenty of yoghurt and an egg or feta for extra protein.'],
+         tr:['Soğanı yağda yumuşatın, salça ve doğranmış sebzeleri ekleyin.','Domates, nohut ve biraz su ekleyip 25 dakika pişirin.','Ekstra protein için bol yoğurt ve yumurta ya da peynirle servis edin.']},
+  why:{en:'Home cooking, lots of veg, and chickpeas as a slow carb.', tr:'Ev yemeği, bol sebze, yavaş karbonhidrat olarak nohut.'} },
+{ id:'m26', cat:'main', emoji:'🍄', c1:'#E6D3BE', c2:'#A58463', time:20, tags:['chicken','quick'], plate:[50,35,15],
+  name:{en:'Creamy chicken & mushrooms', tr:'Kremalı mantarlı tavuk'},
+  ing:[I('1 chicken breast','1 tavuk göğsü','p'), I('Mushrooms','Mantar','v'), I('2 tbsp crème fraîche','2 yemek kaşığı krem fraiche','d'), I('Thyme, black pepper','Kekik, karabiber','s'), I('Green beans or broccoli','Yeşil fasulye veya brokoli','v'), I('Optional: 3 small new potatoes','İsteğe bağlı: 3 küçük taze patates','v')],
+  steps:{en:['Brown the sliced chicken; cook through and set aside.','Fry the mushrooms, then stir in crème fraîche and thyme.','Return the chicken, warm through. Serve with greens.'],
+         tr:['Dilimlenmiş tavuğu kızartıp tamamen pişirin, kenara alın.','Mantarları kavurun, krem fraiche ve kekiği ekleyin.','Tavuğu geri koyup ısıtın. Yeşilliklerle servis edin.']},
+  why:{en:'Rich and comforting, yet the sauce has almost no carbs.', tr:'Doyurucu ve lezzetli; sosta neredeyse hiç karbonhidrat yok.'} },
+
+// ---------- MORE SNACKS ----------
+{ id:'s12', cat:'snack', emoji:'🫒', c1:'#C9D7A2', c2:'#7E9645', time:2, tags:['quick'],
+  name:{en:'Olives & cheese cubes', tr:'Zeytin ve peynir küpleri'},
+  ing:[I('6 olives','6 zeytin','s'), I('30g cheddar or kaşar','30g cheddar veya kaşar','d')],
+  steps:{en:['Cube the cheese and serve with olives.'], tr:['Peyniri küp doğrayıp zeytinle servis edin.']},
+  why:{en:'Zero-carb and very Turkish-breakfast in spirit.', tr:'Karbonhidratsız, tam kahvaltı ruhunda.'} },
+{ id:'s13', cat:'snack', emoji:'🥣', c1:'#D5E8D4', c2:'#7BAE7F', time:5, tags:['dairy','quick'],
+  name:{en:'Cacık with cucumber sticks', tr:'Salatalık çubuklu cacık'},
+  ing:[I('100g yoghurt','100g yoğurt','d'), I('Cucumber','Salatalık','v'), I('Dried mint, olive oil','Kuru nane, zeytinyağı','s')],
+  steps:{en:['Mix yoghurt with grated cucumber and mint; drizzle oil. Dip cucumber sticks.'], tr:['Yoğurdu rendelenmiş salatalık ve naneyle karıştırın, yağ gezdirin. Salatalık çubuklarını batırın.']},
+  why:{en:'Cool and refreshing, nearly carb-free.', tr:'Serin ve ferah, neredeyse karbonhidratsız.'} },
+{ id:'s14', cat:'snack', emoji:'🍡', c1:'#F4C3B6', c2:'#D96E58', time:5, tags:['quick'],
+  name:{en:'Mozzarella & tomato skewers', tr:'Mozzarella ve domates şişleri'},
+  ing:[I('Mini mozzarella balls','Mini mozzarella topları','d'), I('Cherry tomatoes','Çeri domates','v'), I('Basil, olive oil','Fesleğen, zeytinyağı','s')],
+  steps:{en:['Thread mozzarella, tomato and basil onto cocktail sticks; drizzle with oil.'], tr:['Mozzarella, domates ve fesleğeni kürdana dizin; yağ gezdirin.']},
+  why:{en:'Looks like party food, takes five minutes.', tr:'Parti yemeği gibi görünür, beş dakika sürer.'} },
+{ id:'s15', cat:'snack', emoji:'🍐', c1:'#DCE6A8', c2:'#9AAE45', time:2, tags:['quick'],
+  name:{en:'Pear slices & cheddar', tr:'Armut dilimleri ve cheddar'},
+  ing:[I('½ pear','½ armut','v'), I('30g cheddar','30g cheddar','d')],
+  steps:{en:['Slice and eat together — cheese with every bite of fruit.'], tr:['Dilimleyip birlikte yiyin — her meyve lokmasıyla peynir.']},
+  why:{en:'The cheese softens the rise from the fruit.', tr:'Peynir meyvenin şekeri yükseltmesini yumuşatır.'} },
+{ id:'s16', cat:'snack', emoji:'🍫', c1:'#C8A28F', c2:'#7A4C37', time:3, tags:['dairy','quick'],
+  name:{en:'Chocolate yoghurt pot', tr:'Çikolatalı yoğurt kasesi'},
+  ing:[I('120g Greek yoghurt','120g süzme yoğurt','d'), I('1 tsp cocoa powder','1 tatlı kaşığı kakao','s'), I('A few raspberries','Birkaç ahududu','v'), I('Optional: a drop of sweetener','İsteğe bağlı: bir damla tatlandırıcı','s')],
+  steps:{en:['Stir the cocoa into the yoghurt, top with raspberries.'], tr:['Kakaoyu yoğurda karıştırın, ahududu ekleyin.']},
+  why:{en:'For chocolate cravings — like a mousse, with lots of protein.', tr:'Çikolata isteği için — mus gibi, bol proteinli.'} },
+{ id:'s17', cat:'snack', emoji:'🍿', c1:'#F6E1A8', c2:'#D2A73E', time:5, tags:['quick'],
+  name:{en:'Small bowl of popcorn', tr:'Küçük kase patlamış mısır'},
+  ing:[I('15–20g plain popcorn','15–20g sade patlamış mısır','g'), I('Smoked paprika or cinnamon','Tütsülü toz biber veya tarçın','s')],
+  steps:{en:['Pop or buy plain popcorn; season with paprika or cinnamon. Keep to a small bowl.'], tr:['Sade patlamış mısır yapın veya alın; toz biber ya da tarçın serpin. Küçük bir kaseyle sınırlayın.']},
+  why:{en:'A wholegrain movie-night snack — portion size is the key.', tr:'Film gecesi için tam tahıllı atıştırmalık — önemli olan porsiyon.'} },
+);
+
+
+// ---------- i18n ----------
+const T = {
+  today:{en:'Today',tr:'Bugün'}, week:{en:'Week',tr:'Hafta'}, recipes:{en:'Recipes',tr:'Tarifler'}, shop:{en:'Shopping',tr:'Alışveriş'}, tips:{en:'Tips',tr:'Bilgiler'},
+  breakfast:{en:'Breakfast',tr:'Kahvaltı'}, lunch:{en:'Lunch',tr:'Öğle yemeği'}, dinner:{en:'Dinner',tr:'Akşam yemeği'},
+  snack1:{en:'Morning snack',tr:'Kuşluk ara öğünü'}, snack2:{en:'Afternoon snack',tr:'İkindi ara öğünü'}, snack3:{en:'Evening snack',tr:'Gece ara öğünü'},
+  fast:{en:'Fasting test',tr:'Açlık ölçümü'}, fastSub:{en:'Before eating or drinking anything',tr:'Hiçbir şey yiyip içmeden önce'},
+  testAfter:{en:'Test',tr:'Ölçüm'}, after:{en:'after',tr:'sonrası'}, h:{en:'h',tr:'sa'},
+  min:{en:'min',tr:'dk'}, setAlarms:{en:'⏰ Set alarms',tr:'⏰ Alarmları kur'}, addCal:{en:'📅 Add to Calendar',tr:'📅 Takvime ekle'},
+  eatingNow:{en:'🍽️ I\'m eating now — remind me to test',tr:'🍽️ Şimdi yemeğe başladım — ölçümü hatırlat'},
+  allPlans:{en:'Tap a meal to see the recipe, 🎲 for a random new idea, ☰ to pick from the list. Tap a time to change it just for this day.',tr:'Tarifi görmek için öğüne, rastgele yeni öneri için 🎲\'ya, listeden seçmek için ☰\'ye dokun. Saati sadece bu gün için değiştirmek için saate dokun.'},
+  weekTitle:{en:'Next 7 days',tr:'Önümüzdeki 7 gün'}, weekSub:{en:'Swap anything you don\'t fancy. The shopping list follows this plan.',tr:'Canının istemediğini değiştir. Alışveriş listesi bu plana göre oluşur.'},
+  newWeek:{en:'✨ Suggest a fresh week',tr:'✨ Yeni bir hafta öner'},
+  all:{en:'All',tr:'Hepsi'}, mains:{en:'Lunch & dinner',tr:'Öğle & akşam'}, snacks:{en:'Snacks',tr:'Atıştırmalık'}, favs:{en:'♥ Favourites',tr:'♥ Favoriler'}, quick:{en:'⚡ Under 15 min',tr:'⚡ 15 dk altı'}, good:{en:'👍 Good for me',tr:'👍 Bana uyanlar'},
+  ingredients:{en:'Ingredients',tr:'Malzemeler'}, method:{en:'Method',tr:'Hazırlanışı'},
+  plate:{en:'Plate guide',tr:'Tabak rehberi'}, veg:{en:'Veg & salad',tr:'Sebze & salata'}, protein:{en:'Protein',tr:'Protein'}, carb:{en:'Carbs',tr:'Karbonhidrat'},
+  sugarQ:{en:'After this meal, was her reading on target?',tr:'Bu öğünden sonra ölçüm hedefte miydi?'},
+  yes:{en:'👍 Yes, worked well',tr:'👍 Evet, iyi geldi'}, no:{en:'👎 No, it was high',tr:'👎 Hayır, yüksek çıktı'},
+  fav:{en:'♡ Favourite',tr:'♡ Favori'}, faved:{en:'♥ Favourite',tr:'♥ Favori'}, addPhoto:{en:'📷 Add my photo',tr:'📷 Fotoğrafımı ekle'}, rmPhoto:{en:'Remove photo',tr:'Fotoğrafı kaldır'},
+  shopTitle:{en:'Shopping list',tr:'Alışveriş listesi'}, shopSub:{en:'Everything for the next 7 days of the plan.',tr:'Planın önümüzdeki 7 günü için gereken her şey.'},
+  clearTicks:{en:'Clear ticks',tr:'İşaretleri temizle'},
+  cat_v:{en:'Fruit & veg',tr:'Meyve & sebze'}, cat_p:{en:'Fish, chicken & mince',tr:'Balık, tavuk & kıyma'}, cat_d:{en:'Dairy & eggs',tr:'Süt ürünleri & yumurta'}, cat_g:{en:'Bread & grains',tr:'Ekmek & tahıl'}, cat_s:{en:'Cupboard',tr:'Kiler'},
+  settings:{en:'Settings',tr:'Ayarlar'}, usualTimes:{en:'Usual times',tr:'Her zamanki saatler'},
+  gap:{en:'Test after a meal',tr:'Yemek sonrası ölçüm'}, gap1:{en:'1 hour after',tr:'1 saat sonra'}, gap2:{en:'2 hours after',tr:'2 saat sonra'},
+  from:{en:'Counted from',tr:'Şuradan sayılır'}, fromStart:{en:'start of meal',tr:'yemeğe başlama'}, fromEnd:{en:'end of meal',tr:'yemeği bitirme'},
+  eveSnack:{en:'Include an evening snack',tr:'Gece ara öğünü olsun'},
+  alarmsFor:{en:'Alarms for',tr:'Alarm kurulacaklar'}, aTests:{en:'Tests',tr:'Ölçümler'}, aMeals:{en:'Meals & snacks',tr:'Öğünler & ara öğünler'},
+  scName:{en:'Shortcut name',tr:'Kestirme adı'},
+  setupTitle:{en:'One-time setup: the alarm shortcut',tr:'Bir kerelik kurulum: alarm kestirmesi'},
+  reset:{en:'Reset everything',tr:'Her şeyi sıfırla'}, resetQ:{en:'Tap again to confirm',tr:'Onaylamak için tekrar dokun'},
+  noAlarms:{en:'No upcoming times left for this day.',tr:'Bu gün için kalan saat yok.'},
+  calDone:{en:'Calendar file created — tap "Add All".',tr:'Takvim dosyası hazır — "Tümünü Ekle"ye dokun.'},
+  swapped:{en:'Swapped',tr:'Değiştirildi'}, newWeekDone:{en:'Fresh week planned',tr:'Yeni hafta planlandı'},
+  photoErr:{en:'Photo too large to save',tr:'Fotoğraf kaydedilemeyecek kadar büyük'},
+  thanks:{en:'Noted — the planner will use this',tr:'Not edildi — planlayıcı bunu dikkate alacak'},
+  oilyNote:{en:'Oily fish limit reached this week',tr:'Bu hafta yağlı balık sınırı doldu'},
+  syncTitle:{en:'Family sync',tr:'Aile senkronizasyonu'},
+  syncOk:{en:'🟢 Synced — changes appear on both phones.',tr:'🟢 Senkron — değişiklikler iki telefonda da görünür.'},
+  syncWait:{en:'🟡 Connecting…',tr:'🟡 Bağlanıyor…'},
+  syncOff:{en:'⚪ Offline — saved on this phone, will sync when back online.',tr:'⚪ Çevrimdışı — bu telefonda kayıtlı, bağlantı gelince senkronlanır.'},
+  shareLink:{en:'📤 Send the join link',tr:'📤 Katılma linkini gönder'},
+  shareHelp:{en:'Send this link to the other phone. Open it in Safari, then Share → Add to Home Screen.',tr:'Bu linki diğer telefona gönder. Safari\'de açıp Paylaş → Ana Ekrana Ekle de.'},
+  copied:{en:'Link copied',tr:'Link kopyalandı'},
+  joinCode:{en:'Or paste a link/code to join',tr:'Ya da katılmak için link/kod yapıştır'},
+  join:{en:'Join',tr:'Katıl'}, badCode:{en:'That code doesn\'t look right',tr:'Bu kod doğru görünmüyor'},
+  choose:{en:'Choose',tr:'Seç'}, surprise:{en:'🎲 Surprise me',tr:'🎲 Rastgele seç'}, search:{en:'Search recipes…',tr:'Tarif ara…'},
+  current:{en:'Current',tr:'Şu anki'}, notForMe:{en:'Didn\'t suit her',tr:'Ona uymadı'}, chosen:{en:'Updated',tr:'Güncellendi'},
+  days:{en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],tr:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']},
+  daysLong:{en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],tr:['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi']},
+  months:{en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],tr:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara']},
+  tomorrow:{en:'Tomorrow',tr:'Yarın'}, yesterday:{en:'Yesterday',tr:'Dün'},
+};
+
+// ---------- state ----------
+const KEY='bumpKitchen.v1';
+const DEF={lang:'en',tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
+S.settings=Object.assign(JSON.parse(JSON.stringify(DEF.settings)),S.settings||{});
+S.settings.times=Object.assign({},DEF.settings.times,S.settings.times||{});
+// ---------- family sync (Firebase) ----------
+const SHARED=['plan','dayTimes','votes','favs','shop','settings'];
+const HKEY='bumpKitchen.household';
+const BK=window.BK={synced:false,state:'connecting',push:null};
+BK.household=function(){
+  const qs=new URLSearchParams(location.search);let c=qs.get('h');
+  if(c&&/^[a-z0-9]{20,64}$/.test(c)){try{localStorage.setItem(HKEY,c)}catch(e){}}
+  else{try{c=localStorage.getItem(HKEY)}catch(e){c=null}
+    if(!c){const a=new Uint8Array(24);crypto.getRandomValues(a);c=Array.from(a,x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('');try{localStorage.setItem(HKEY,c)}catch(e){}}}
+  if(qs.get('h')!==c){qs.set('h',c);try{history.replaceState(null,'',location.pathname+'?'+qs.toString()+location.hash)}catch(e){}}
+  return c;
+};
+function sharedData(){const o={};for(const k of SHARED)o[k]=S[k];return JSON.parse(JSON.stringify(o))}
+function prune(){const lim=addDays(todayISO(),-14);for(const m of [S.plan,S.dayTimes])for(const k of Object.keys(m))if(k<lim)delete m[k]}
+let pushT=null;
+function save(){prune();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(BK.push&&BK.synced){clearTimeout(pushT);pushT=setTimeout(()=>{BK.push(sharedData()).catch(e=>{console.warn(e);BK.status('off')})},500)}}
+BK.remote=function(data,pending){
+  if(pending)return;
+  const first=!BK.synced;BK.synced=true;
+  if(data){for(const k of SHARED){if(data[k]!==undefined&&data[k]!==null)S[k]=data[k]}
+    S.settings=Object.assign(JSON.parse(JSON.stringify(DEF.settings)),S.settings||{});S.settings.times=Object.assign({},DEF.settings.times,S.settings.times||{});
+    for(const k of ['plan','dayTimes','votes','favs','shop'])if(typeof S[k]!=='object'||!S[k])S[k]={};
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  BK.status('ok');
+  render();
+  if(!data||first)save();
+};
+BK.status=function(s){BK.state=s;const el=document.getElementById('syncDot');if(el){el.textContent=s==='ok'?'🟢':s==='off'?'⚪':'🟡'}if(sheetMode==='settings')renderSyncBox()};
+const L=o=>o?(o[S.lang]||o.en):'';
+const t=k=>L(T[k]);
+const R=Object.fromEntries(RECIPES.map(r=>[r.id,r]));
+let viewDate=todayISO();
+
+// ---------- photos ----------
+const PKEY=id=>'bumpKitchen.photo.'+id;
+function getPhoto(id){try{return localStorage.getItem(PKEY(id))}catch(e){return null}}
+
+// ---------- dates ----------
+function todayISO(){const d=new Date();return iso(d)}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parse(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function addDays(s,n){const d=parse(s);d.setDate(d.getDate()+n);return iso(d)}
+function label(s){const d=parse(s);const td=todayISO();let rel='';if(s===td)rel=t('today');else if(s===addDays(td,1))rel=t('tomorrow');else if(s===addDays(td,-1))rel=t('yesterday');return {rel,long:L(T.daysLong)[d.getDay()]+', '+d.getDate()+' '+L(T.months)[d.getMonth()],short:L(T.days)[d.getDay()]+' '+d.getDate()}}
+const toMin=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};
+const toHM=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+
+// ---------- planner ----------
+const SLOTS=['breakfast','snack1','lunch','snack2','dinner','snack3'];
+const slotCat=s=>s==='breakfast'?'breakfast':(s.startsWith('snack')?'snack':'main');
+function windowCount(date,tag,exclude){let n=0;for(let i=-3;i<=3;i++){const d=addDays(date,i);const p=S.plan[d];if(!p)continue;for(const s of SLOTS){if(d===date&&s===exclude)continue;const r=R[p[s]];if(r&&r.tags.includes(tag))n++}}return n}
+function pick(date,slot,avoid=[]){
+  const cat=slotCat(slot);
+  const day=S.plan[date]||{};
+  const used=Object.values(day);
+  const prev=S.plan[addDays(date,-1)]||{};
+  const usedPrev=Object.values(prev);
+  let pool=RECIPES.filter(r=>r.cat===cat);
+  const ok=r=>{
+    if(S.votes[r.id]===-1)return false;
+    if(avoid.includes(r.id))return false;
+    if(used.includes(r.id)&&day[slot]!==r.id)return false;
+    if(r.tags.includes('oily')&&windowCount(date,'oily',slot)>=2)return false;
+    if(r.tags.includes('tuna')&&windowCount(date,'tuna',slot)>=2)return false;
+    return true};
+  let c=pool.filter(r=>ok(r)&&!usedPrev.includes(r.id));
+  if(!c.length)c=pool.filter(ok);
+  if(!c.length)c=pool.filter(r=>!avoid.includes(r.id));
+  if(!c.length)c=pool;
+  if(slot==='lunch'){const q=c.filter(r=>r.time<=20);if(q.length>=2)c=q}
+  const w=c.map(r=>(S.favs[r.id]?3:1)*(S.votes[r.id]===1?3:1));
+  let tot=w.reduce((a,b)=>a+b,0),x=Math.random()*tot;
+  for(let i=0;i<c.length;i++){x-=w[i];if(x<=0)return c[i].id}
+  return c[c.length-1].id;
+}
+function ensure(date){
+  if(S.plan[date]&&SLOTS.every(s=>S.plan[date][s]))return S.plan[date];
+  S.plan[date]=S.plan[date]||{};
+  for(const s of SLOTS){if(!S.plan[date][s])S.plan[date][s]=pick(date,s)}
+  save();return S.plan[date];
+}
+function swap(date,slot){const cur=S.plan[date][slot];S.plan[date][slot]=null;S.plan[date][slot]=pick(date,slot,[cur]);save();toast(t('swapped'))}
+function freshWeek(){const td=todayISO();for(let i=0;i<7;i++)delete S.plan[addDays(td,i)];for(let i=0;i<7;i++)ensure(addDays(td,i));save();render();toast(t('newWeekDone'))}
+
+// ---------- timeline ----------
+function times(date){return Object.assign({},S.settings.times,S.dayTimes[date]||{})}
+function timeline(date){
+  const tm=times(date),g=S.settings.gap,p=ensure(date),ev=[];
+  ev.push({k:'test',slot:'fast',at:toMin(tm.fast),title:t('fast'),sub:t('fastSub'),edit:'fast'});
+  for(const s of SLOTS){
+    if(s==='snack3'&&!S.settings.snack3)continue;
+    const at=toMin(tm[s]);
+    ev.push({k:s.startsWith('snack')?'snack':'meal',slot:s,at,rid:p[s],edit:s});
+    if(['breakfast','lunch','dinner'].includes(s)){
+      const extra=S.settings.fromStart?0:20;
+      ev.push({k:'test',slot:'t_'+s,at:at+g+extra,title:t('testAfter')+' · '+(g/60)+t('h')+' '+t('after'),sub:t(s)});
+    }
+  }
+  return ev.sort((a,b)=>a.at-b.at);
+}
+
+// ---------- render ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function art(r,cls=''){const ph=getPhoto(r.id);if(ph)return `<div class="art photo ${cls}" style="background-image:url('${ph}')"></div>`;return `<div class="art ${cls}" style="background:linear-gradient(135deg,${r.c1},${r.c2})"><span class="e">${r.emoji}</span></div>`}
+function render(){
+  document.documentElement.lang=S.lang;
+  $('#langBtn').textContent=S.lang==='en'?'🇹🇷 TR':'🇬🇧 EN';
+  const tabs=[['today','🗓️'],['week','📋'],['recipes','🍲'],['shop','🛒'],['tips','💡']];
+  $('#nav').innerHTML=tabs.map(([k,e])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}"><b>${e}</b>${t(k)}</button>`).join('');
+  ({today:rToday,week:rWeek,recipes:rRecipes,shop:rShop,tips:rTips})[S.tab]();
+}
+function rToday(){
+  const lb=label(viewDate),ev=timeline(viewDate),isToday=viewDate===todayISO(),nm=nowMin();
+  let h=`<div class="daynav"><button data-day="-1">‹</button><div class="d"><strong>${lb.rel||lb.short}</strong><small>${lb.long}</small></div><button data-day="1">›</button></div>`;
+  h+=`<div class="actions"><button class="btn primary" data-act="alarms">${t('setAlarms')}</button><button class="btn" data-act="cal">${t('addCal')}</button>${isToday?`<button class="btn sage full" data-act="eating">${t('eatingNow')}</button>`:''}</div>`;
+  h+=`<p class="sub">${t('allPlans')}</p><div class="tl">`;
+  for(const e of ev){
+    const past=isToday&&e.at<nm-30?' past':'';
+    const when=e.edit?`<input type="time" value="${toHM(e.at)}" data-time="${e.edit}">`:`<span class="t">${toHM(e.at)}</span>`;
+    if(e.k==='test'){h+=`<div class="ev k-test${past}"><div class="when">${when}</div><div class="testcard">🩸<div>${esc(e.title)}<small>${esc(e.sub)}</small></div></div></div>`;continue}
+    const r=R[e.rid];
+    h+=`<div class="ev k-${e.k}${past}"><div class="when">${when}</div><div class="meal">
+      <button style="display:contents" data-open="${r.id}">${art(r)}<div class="info"><div class="k">${t(e.slot)}</div><div class="n">${esc(L(r.name))}</div><div class="m">⏱ ${r.time} ${t('min')}${S.favs[r.id]?' · ♥':''}${S.votes[r.id]===1?' · 👍':''}</div></div></button>
+      <div class="btns"><button class="swap" data-dice="${viewDate}|${e.slot}" aria-label="random">🎲</button><button class="swap" data-pick="${viewDate}|${e.slot}" aria-label="choose">☰</button></div></div></div>`;
+  }
+  h+='</div>';
+  $('#main').innerHTML=h;
+}
+function rWeek(){
+  const td=todayISO();let h=`<h2>${t('weekTitle')}</h2><p class="sub">${t('weekSub')}</p>`;
+  for(let i=0;i<7;i++){
+    const d=addDays(td,i),p=ensure(d),lb=label(d);
+    h+=`<div class="day"><div class="dh"><strong>${lb.rel||lb.short}</strong><small>${lb.long}</small></div>`;
+    for(const s of SLOTS){if(s==='snack3'&&!S.settings.snack3)continue;const r=R[p[s]];
+      h+=`<div class="row"><span class="e">${r.emoji}</span><button class="tx" data-open="${r.id}"><small>${t(s)}</small><span>${esc(L(r.name))}</span></button><button class="sw" data-dice="${d}|${s}">🎲</button><button class="sw" data-pick="${d}|${s}">☰</button></div>`}
+    h+='</div>';
+  }
+  h+=`<button class="btn full" style="width:100%" data-act="fresh">${t('newWeek')}</button>`;
+  $('#main').innerHTML=h;
+}
+function rRecipes(){
+  const f=S.filter;const fs=[['all','all'],['breakfast','breakfast'],['main','mains'],['snack','snacks'],['quick','quick'],['fav','favs'],['good','good']];
+  let list=RECIPES.filter(r=>f==='all'||r.cat===f||(f==='quick'&&r.time<=15)||(f==='fav'&&S.favs[r.id])||(f==='good'&&S.votes[r.id]===1));
+  let h=`<div class="chips">${fs.map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-filter="${k}">${t(l)}</button>`).join('')}</div>`;
+  if(!list.length)h+=`<div class="empty">—</div>`;
+  h+=`<div class="grid">${list.map(r=>`<button class="rcard" data-open="${r.id}"><div style="position:relative">${art(r)}<span class="badge">⏱ ${r.time} ${t('min')}</span>${S.favs[r.id]?'<span class="badge r">♥</span>':''}</div><div class="body"><div class="n">${esc(L(r.name))}</div><div class="m">${t(r.cat==='main'?'mains':r.cat==='snack'?'snacks':'breakfast')}</div></div></button>`).join('')}</div>`;
+  $('#main').innerHTML=h;
+}
+function rShop(){
+  const td=todayISO(),items={};
+  for(let i=0;i<7;i++){const p=ensure(addDays(td,i));for(const s of SLOTS){if(s==='snack3'&&!S.settings.snack3)continue;for(const g of R[p[s]].ing){const k=g.en;items[k]=items[k]||{g,n:0};items[k].n++}}}
+  let h=`<h2>${t('shopTitle')}</h2><p class="sub">${t('shopSub')}</p><div class="shop">`;
+  for(const c of ['v','p','d','g','s']){
+    const arr=Object.values(items).filter(x=>x.g.c===c).sort((a,b)=>L(a.g).localeCompare(L(b.g)));
+    if(!arr.length)continue;
+    h+=`<div class="grp"><h4>${t('cat_'+c)}</h4>${arr.map(x=>{const on=S.shop[x.g.en];return `<label class="${on?'done':''}"><input type="checkbox" data-shop="${esc(x.g.en)}" ${on?'checked':''}><span>${esc(L(x.g))}</span>${x.n>1?`<span class="x">×${x.n}</span>`:''}</label>`}).join('')}</div>`;
+  }
+  h+=`</div><button class="btn" style="width:100%" data-act="clearshop">${t('clearTicks')}</button>`;
+  $('#main').innerHTML=h;
+}
+const TIPS=[
+ {h:{en:'🍽️ The plate method',tr:'🍽️ Tabak yöntemi'},b:{en:'<p>Half the plate veg or salad, a quarter protein (fish, chicken, mince, eggs, beans), a quarter carbs — ideally wholegrain or "slow" carbs like bulgur, brown rice, seeded bread, new potatoes in their skins.</p>',tr:'<p>Tabağın yarısı sebze veya salata, çeyreği protein (balık, tavuk, kıyma, yumurta, baklagil), çeyreği karbonhidrat — tercihen bulgur, esmer pirinç, tohumlu ekmek, kabuklu taze patates gibi "yavaş" karbonhidratlar.</p>'}},
+ {h:{en:'🌅 Breakfast is the tricky one',tr:'🌅 En zor öğün kahvaltı'},b:{en:'<p>Hormones make blood sugar rise more easily in the morning, so keep breakfast carbs small and protein high. If a reading after breakfast is often high, the egg-based breakfasts are the safest bet.</p>',tr:'<p>Sabahları hormonlar şekeri daha kolay yükseltir; bu yüzden kahvaltıda karbonhidratı az, proteini yüksek tut. Kahvaltı sonrası ölçüm sık yüksek çıkıyorsa yumurtalı kahvaltılar en güvenli seçenek.</p>'}},
+ {h:{en:'🥜 Snacks',tr:'🥜 Ara öğünler'},b:{en:'<p>Choose snacks with little or no carbs — cheese, eggs, nuts, yoghurt, veg with hummus. Don\'t leave very long gaps between meals; it tends to lead to a bigger meal.</p>',tr:'<p>Az ya da hiç karbonhidrat içermeyen ara öğünler seç — peynir, yumurta, kuruyemiş, yoğurt, humuslu sebze. Öğünler arasında çok uzun boşluk bırakma; genelde daha büyük bir öğüne yol açar.</p>'}},
+ {h:{en:'🚶‍♀️ A short walk after meals',tr:'🚶‍♀️ Yemekten sonra kısa yürüyüş'},b:{en:'<p>A gentle 10–15 minute walk after eating helps the body use the sugar from the meal. Check with the care team what activity is right for her.</p>',tr:'<p>Yemekten sonra 10–15 dakikalık hafif bir yürüyüş, vücudun öğündeki şekeri kullanmasına yardım eder. Ne kadar hareketin uygun olduğunu sağlık ekibine danış.</p>'}},
+ {h:{en:'🥤 Drinks',tr:'🥤 İçecekler'},b:{en:'<p>Water, sparkling water, tea and sugar-free drinks. Fruit juice and smoothies raise sugar fast — whole fruit is better.</p>',tr:'<p>Su, maden suyu, çay ve şekersiz içecekler. Meyve suyu ve smoothie şekeri hızla yükseltir — bütün meyve daha iyi.</p>'}},
+ {cls:'warn',h:{en:'⚠️ Food safety in pregnancy',tr:'⚠️ Hamilelikte gıda güvenliği'},b:{en:'<ul><li><b>Fish:</b> avoid shark, swordfish and marlin, raw shellfish and raw-fish sushi. Smoked salmon only if cooked until steaming hot.</li><li><b>Limit:</b> oily fish (salmon, trout, mackerel, sardines) to 2 portions a week; tuna to 4 tins or 2 steaks a week.</li><li><b>Cheese:</b> hard cheeses and pasteurised feta, halloumi, mozzarella, cottage and cream cheese are fine. Avoid unpasteurised cheese and mould-ripened soft cheese (brie, camembert) unless cooked.</li><li><b>Chicken & mince:</b> always cooked through, no pink.</li><li><b>Eggs:</b> runny only if British Lion stamped.</li><li><b>Avoid:</b> liver and pâté.</li></ul>',tr:'<ul><li><b>Balık:</b> köpekbalığı, kılıçbalığı ve marlin, çiğ kabuklu deniz ürünleri ve çiğ balıklı suşiden kaçın. Füme somon sadece buharı tütene kadar pişirilirse.</li><li><b>Sınırla:</b> yağlı balık (somon, alabalık, uskumru, sardalya) haftada 2 porsiyon; ton balığı haftada 4 kutu veya 2 steak.</li><li><b>Peynir:</b> sert peynirler ve pastörize beyaz peynir, hellim, mozzarella, lor ve krem peynir uygun. Pastörize olmayan ve küflü yumuşak peynirlerden (brie, camembert) pişirilmedikçe kaçın.</li><li><b>Tavuk & kıyma:</b> her zaman tamamen pişmiş, pembelik yok.</li><li><b>Yumurta:</b> akışkan sadece British Lion damgalıysa.</li><li><b>Kaçın:</b> ciğer ve pâté.</li></ul>'}},
+ {h:{en:'🩺 Her diabetes team comes first',tr:'🩺 Önce diyabet ekibi'},b:{en:'<p>This app is a planning helper, not medical advice. Her targets, test times and any diet advice from the hospital dietitian always come first. If readings are often above target, contact the diabetes team.</p><p class="small">Sources: <a href="https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/" target="_blank">NHS – Foods to avoid in pregnancy</a> · <a href="https://www.diabetes.org.uk/living-with-diabetes/eating/gestational-diabetes" target="_blank">Diabetes UK – Gestational diabetes</a></p>',tr:'<p>Bu uygulama bir planlama yardımcısıdır, tıbbi tavsiye değildir. Hedef değerler, ölçüm saatleri ve hastane diyetisyeninin önerileri her zaman önce gelir. Ölçümler sık sık hedefin üstündeyse diyabet ekibiyle iletişime geç.</p><p class="small">Kaynaklar: <a href="https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/" target="_blank">NHS – Hamilelikte kaçınılacak yiyecekler</a> · <a href="https://www.diabetes.org.uk/living-with-diabetes/eating/gestational-diabetes" target="_blank">Diabetes UK – Gebelik diyabeti</a></p>'}},
+];
+function rTips(){$('#main').innerHTML=`<h2>${t('tips')}</h2>`+TIPS.map(x=>`<div class="tip ${x.cls||''}"><h4>${L(x.h)}</h4>${L(x.b)}</div>`).join('')}
+
+// ---------- recipe sheet ----------
+let openId=null,sheetMode=null,pickCtx=null;
+function plateSVG(p){
+  const cols=['#7FB08E','#E8835E','#E2B33A'];let a=-90,s='';const r=42,cx=50,cy=50;
+  p.forEach((v,i)=>{const a2=a+v*3.6;const la=v>50?1:0;const x1=cx+r*Math.cos(a*Math.PI/180),y1=cy+r*Math.sin(a*Math.PI/180),x2=cx+r*Math.cos(a2*Math.PI/180),y2=cy+r*Math.sin(a2*Math.PI/180);s+=`<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${la} 1 ${x2},${y2} Z" fill="${cols[i]}" stroke="#fff" stroke-width="2"/>`;a=a2});
+  return `<svg width="92" height="92" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#EDE4DA" stroke-width="2"/>${s}</svg>`;
+}
+function sbar(){return `<div class="sbar"><button data-act="lang">${S.lang==='en'?'🇹🇷 TR':'🇬🇧 EN'}</button><button class="close" data-act="close">✕</button></div>`}
+function openRecipe(id){
+  openId=id;sheetMode='recipe';const r=R[id];const v=S.votes[id];
+  let h=`${sbar()}${art(r,'hero')}<div class="pad">
+  <h2>${esc(L(r.name))}</h2><div class="meta"><span>⏱ ${r.time} ${t('min')}</span><span>${t(r.cat==='main'?'mains':r.cat==='snack'?'snacks':'breakfast')}</span></div>`;
+  if(r.plate)h+=`<div class="platebox">${plateSVG(r.plate)}<div class="legend"><strong>${t('plate')}</strong><div><i style="background:#7FB08E"></i>${t('veg')} ${r.plate[0]}%</div><div><i style="background:#E8835E"></i>${t('protein')} ${r.plate[1]}%</div><div><i style="background:#E2B33A"></i>${t('carb')} ${r.plate[2]}%</div></div></div>`;
+  h+=`<div class="why">💚 ${esc(L(r.why))}</div>`;
+  if(r.note)h+=`<div class="note">⚠️ ${esc(L(r.note))}</div>`;
+  h+=`<h3>${t('ingredients')}</h3><ul class="ing">${r.ing.map(g=>`<li>${esc(L(g))}</li>`).join('')}</ul>`;
+  h+=`<h3>${t('method')}</h3><ol class="steps">${L(r.steps).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+  h+=`<h3>${t('sugarQ')}</h3><div class="vote"><button class="up ${v===1?'on':''}" data-vote="1">${t('yes')}</button><button class="down ${v===-1?'on':''}" data-vote="-1">${t('no')}</button></div>`;
+  h+=`<div class="toolbar"><button class="btn fav ${S.favs[id]?'on':''}" data-act="fav">${S.favs[id]?t('faved'):t('fav')}</button><button class="btn" data-act="photo">${t('addPhoto')}</button></div>`;
+  if(getPhoto(id))h+=`<button class="small" data-act="rmphoto" style="text-decoration:underline">${t('rmPhoto')}</button>`;
+  h+='</div>';
+  $('#sheetIn').innerHTML=h;$('#sheet').classList.add('open');
+}
+function closeSheet(){$('#sheet').classList.remove('open');openId=null;sheetMode=null;render()}
+function openPicker(date,slot,q=''){
+  pickCtx={date,slot};sheetMode='picker';openId=null;
+  const cat=slotCat(slot),cur=(S.plan[date]||{})[slot];
+  const oilyFull=windowCount(date,'oily',slot)>=2;
+  const score=r=>(r.id===cur?-100:0)-(S.favs[r.id]?10:0)-(S.votes[r.id]===1?5:0)+(S.votes[r.id]===-1?20:0);
+  const list=RECIPES.filter(r=>r.cat===cat).sort((a,b)=>score(a)-score(b)||L(a.name).localeCompare(L(b.name)));
+  let h=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('choose')}: ${t(slot)}</h2><p class="sub">${label(date).long}</p>
+  <input class="psearch" type="search" placeholder="${t('search')}" data-search value="${esc(q)}"><div class="plist">`;
+  for(const r of list){
+    const flags=[];if(r.id===cur)flags.push(t('current'));if(S.favs[r.id])flags.push('♥');if(S.votes[r.id]===1)flags.push('👍');if(S.votes[r.id]===-1)flags.push('👎 '+t('notForMe'));if(r.tags.includes('oily')&&oilyFull)flags.push('⚠️ '+t('oilyNote'));
+    h+=`<button class="pitem ${r.id===cur?'cur':''} ${S.votes[r.id]===-1?'dim':''}" data-choose="${r.id}" data-name="${esc((r.name.en+' '+r.name.tr).toLowerCase())}">${art(r)}<span class="tx"><b>${esc(L(r.name))}</b><small>⏱ ${r.time} ${t('min')}${flags.length?' · '+flags.join(' · '):''}</small></span></button>`;
+  }
+  h+='</div></div>';
+  $('#sheetIn').innerHTML=h;$('#sheet').classList.add('open');$('#sheetIn').scrollTop=0;
+}
+
+// ---------- settings ----------
+let resetArmed=false;
+function openSettings(){
+  const st=S.settings,tm=st.times;openId=null;sheetMode='settings';
+  const tf=(k)=>`<div class="field"><label>${k==='fast'?t('fast'):t(k)}</label><input type="time" value="${tm[k]}" data-set-time="${k}"></div>`;
+  const guide={en:`<ol><li>Open the <b>Shortcuts</b> app → tap <b>+</b> → name it exactly <code>${esc(st.shortcut)}</code>.</li><li>Tap the <b>ⓘ</b> (or ⌄ next to the name) → turn on <b>Show in Share Sheet</b> and set input to <b>Text</b>.</li><li>Add the action <b>Split Text</b>: split <i>Shortcut Input</i> by <b>New Lines</b>.</li><li>Add <b>Repeat with Each</b> item in <i>Split Text</i>.</li><li>Inside the repeat add <b>Get Dates from Input</b> → input: <i>Repeat Item</i>.</li><li>Then add <b>Create Alarm</b> (Clock) → time: <i>Dates</i>, label: "Bump Kitchen".</li><li>Done. Now "Set alarms" in this app sends the day's times and the alarms appear in the Clock app.</li></ol><p class="small">Alarms stay in the Clock app after they ring (switched off); swipe to delete old ones now and then.</p>`,
+    tr:`<ol><li><b>Kestirmeler</b> uygulamasını aç → <b>+</b>'ya dokun → adını tam olarak <code>${esc(st.shortcut)}</code> yap.</li><li><b>ⓘ</b>'ye (veya adın yanındaki ⌄) dokun → <b>Paylaşma Sayfasında Göster</b>'i aç, girdiyi <b>Metin</b> yap.</li><li><b>Metni Böl</b> eylemini ekle: <i>Kestirme Girdisi</i>'ni <b>Yeni Satırlar</b>'a göre böl.</li><li><b>Her Biriyle Yinele</b> ekle (<i>Bölünmüş Metin</i>).</li><li>Yinelemenin içine <b>Girdiden Tarihleri Al</b> ekle → girdi: <i>Yineleme Öğesi</i>.</li><li>Sonra <b>Alarm Oluştur</b> (Saat) ekle → saat: <i>Tarihler</i>, etiket: "Bump Kitchen".</li><li>Bitti. Artık uygulamadaki "Alarmları kur" günün saatlerini gönderir, alarmlar Saat uygulamasında görünür.</li></ol><p class="small">Alarmlar çaldıktan sonra Saat uygulamasında kapalı olarak kalır; arada bir eskileri kaydırıp silmek gerekir.</p>`};
+  let h=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('settings')}</h2>
+  <h3>${t('usualTimes')}</h3>${['fast','breakfast','snack1','lunch','snack2','dinner','snack3'].map(tf).join('')}
+  <div class="field"><label>${t('eveSnack')}</label><input type="checkbox" data-set-bool="snack3" ${st.snack3?'checked':''}></div>
+  <h3>${t('gap')}</h3>
+  <div class="field"><label>${t('gap')}</label><select data-set-gap><option value="60" ${st.gap==60?'selected':''}>${t('gap1')}</option><option value="120" ${st.gap==120?'selected':''}>${t('gap2')}</option></select></div>
+  <div class="field"><label>${t('from')}</label><select data-set-from><option value="1" ${st.fromStart?'selected':''}>${t('fromStart')}</option><option value="0" ${!st.fromStart?'selected':''}>${t('fromEnd')}</option></select></div>
+  <h3>${t('alarmsFor')}</h3>
+  <div class="field"><label>${t('aTests')}</label><input type="checkbox" data-set-bool="alarmTests" ${st.alarmTests?'checked':''}></div>
+  <div class="field"><label>${t('aMeals')}</label><input type="checkbox" data-set-bool="alarmMeals" ${st.alarmMeals?'checked':''}></div>
+  <div class="field"><label>${t('scName')}</label><input type="text" value="${esc(st.shortcut)}" data-set-sc></div>
+  <h3>${t('syncTitle')}</h3><div id="syncBox"></div>
+  <details><summary>${t('setupTitle')}</summary>${L(guide)}</details>
+  <button class="btn" style="width:100%;color:var(--rose)" data-act="reset">${t('reset')}</button></div>`;
+  $('#sheetIn').innerHTML=h;$('#sheet').classList.add('open');renderSyncBox();
+}
+function joinUrl(){return location.origin+location.pathname+'?h='+BK.household()}
+function renderSyncBox(){const el=document.getElementById('syncBox');if(!el)return;
+  el.innerHTML=`<p class="small" style="font-size:14px;color:var(--ink)">${BK.state==='ok'?t('syncOk'):BK.state==='off'?t('syncOff'):t('syncWait')}</p>
+  <button class="btn sage" style="width:100%" data-act="share">${t('shareLink')}</button><p class="small">${t('shareHelp')}</p>
+  <div class="field"><input type="text" id="joinIn" placeholder="${t('joinCode')}" style="flex:1;width:auto"><button class="btn" data-act="join" style="padding:8px 14px">${t('join')}</button></div>`}
+
+// ---------- alarms & calendar ----------
+function alarmList(date){
+  const st=S.settings,isToday=date===todayISO(),nm=nowMin();
+  return timeline(date).filter(e=>(e.k==='test'?st.alarmTests:st.alarmMeals)).filter(e=>!isToday||e.at>nm).filter(e=>e.at<1440);
+}
+function runShortcut(lines){
+  const url='shortcuts://run-shortcut?name='+encodeURIComponent(S.settings.shortcut)+'&input=text&text='+encodeURIComponent(lines.join('\n'));
+  window.location.href=url;
+}
+function setAlarms(){const l=alarmList(viewDate);if(!l.length){toast(t('noAlarms'));return}runShortcut(l.map(e=>toHM(e.at)))}
+function eatingNow(){const m=nowMin()+S.settings.gap+(S.settings.fromStart?0:20);runShortcut([toHM(m)])}
+function calendar(){
+  const ev=timeline(viewDate),d=viewDate.replace(/-/g,'');
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Bump Kitchen//EN\r\nCALSCALE:GREGORIAN\r\n';
+  ev.forEach((e,i)=>{if(e.at>=1440)return;const st=toHM(e.at).replace(':','')+'00',en=toHM(e.at+15).replace(':','')+'00';
+    const title=e.k==='test'?'🩸 '+e.title+' — '+(e.sub||''):'🍽️ '+t(e.slot)+': '+L(R[e.rid].name);
+    s+=`BEGIN:VEVENT\r\nUID:bk-${d}-${i}-${Date.now()}@bumpkitchen\r\nDTSTAMP:${stamp}\r\nDTSTART:${d}T${st}\r\nDTEND:${d}T${en}\r\nSUMMARY:${title.replace(/[,;]/g,' ')}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${title.replace(/[,;]/g,' ')}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
+  s+='END:VCALENDAR\r\n';
+  const blob=new Blob([s],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bump-kitchen-'+viewDate+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast(t('calDone'));
+}
+
+// ---------- photo ----------
+$('#photoIn').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f||!openId)return;const id=openId;
+  const img=new Image();img.onload=()=>{const max=640,sc=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    try{localStorage.setItem(PKEY(id),c.toDataURL('image/jpeg',.72))}catch(err){toast(t('photoErr'))}URL.revokeObjectURL(img.src);openRecipe(id)};
+  img.src=URL.createObjectURL(f);e.target.value='';
+});
+
+// ---------- events ----------
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-open]');if(!b)return;const d=b.dataset;
+  if(d.tab){S.tab=d.tab;if(d.tab==='today')viewDate=todayISO();save();render();window.scrollTo(0,0);return}
+  if(d.day){viewDate=addDays(viewDate,+d.day);render();return}
+  if(d.open){openRecipe(d.open);return}
+  if(d.dice){const [dt,sl]=d.dice.split('|');swap(dt,sl);render();return}
+  if(d.pick){const [dt,sl]=d.pick.split('|');openPicker(dt,sl);return}
+  if(d.choose){const {date,slot}=pickCtx;S.plan[date][slot]=d.choose;save();closeSheet();toast(t('chosen'));return}
+  if(d.act==='surprise'){const {date,slot}=pickCtx;swap(date,slot);closeSheet();return}
+  if(d.filter){S.filter=d.filter;save();render();return}
+  if(d.vote){const v=+d.vote;S.votes[openId]=S.votes[openId]===v?0:v;save();toast(t('thanks'));openRecipe(openId);return}
+  switch(d.act){
+    case 'close':closeSheet();break;
+    case 'lang':toggleLang();break;
+    case 'share':{const u=joinUrl();if(navigator.share){navigator.share({title:'Bump Kitchen',url:u}).catch(()=>{})}else{navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast(t('copied')))}}break;
+    case 'join':{const v=($('#joinIn').value||'').trim();const m=v.match(/[?&]h=([a-z0-9]{20,64})/)||v.match(/^([a-z0-9]{20,64})$/);if(!m){toast(t('badCode'));break}try{localStorage.setItem(HKEY,m[1])}catch(e){}location.href=location.pathname+'?h='+m[1]}break;
+    case 'fav':S.favs[openId]=!S.favs[openId];save();openRecipe(openId);break;
+    case 'photo':$('#photoIn').click();break;
+    case 'rmphoto':try{localStorage.removeItem(PKEY(openId))}catch(e){}openRecipe(openId);break;
+    case 'alarms':setAlarms();break;
+    case 'eating':eatingNow();break;
+    case 'cal':calendar();break;
+    case 'fresh':freshWeek();break;
+    case 'clearshop':S.shop={};save();render();break;
+    case 'reset':if(!resetArmed){resetArmed=true;b.textContent=t('resetQ');setTimeout(()=>resetArmed=false,4000)}else{try{Object.keys(localStorage).filter(k=>k.startsWith('bumpKitchen')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}break;
+  }
+});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+function toggleLang(){S.lang=S.lang==='en'?'tr':'en';save();render();if($('#sheet').classList.contains('open')){if(sheetMode==='recipe')openRecipe(openId);else if(sheetMode==='picker')openPicker(pickCtx.date,pickCtx.slot);else openSettings()}}
+$('#langBtn').onclick=toggleLang;
+$('#setBtn').onclick=openSettings;
+document.addEventListener('input',e=>{
+  if(e.target.dataset.search===undefined)return;const q=e.target.value.toLowerCase().trim();
+  document.querySelectorAll('.pitem').forEach(x=>{x.style.display=!q||x.dataset.name.includes(q)?'':'none'});
+});
+document.addEventListener('change',e=>{
+  const el=e.target,d=el.dataset;
+  if(d.time){S.dayTimes[viewDate]=S.dayTimes[viewDate]||{};S.dayTimes[viewDate][d.time]=el.value;save();render();return}
+  if(d.shop!==undefined){S.shop[d.shop]=el.checked;save();render();return}
+  if(d.setTime){S.settings.times[d.setTime]=el.value;save();return}
+  if(d.setBool){S.settings[d.setBool]=el.checked;save();return}
+  if(d.setGap!==undefined){S.settings.gap=+el.value;save();return}
+  if(d.setFrom!==undefined){S.settings.fromStart=el.value==='1';save();return}
+  if(d.setSc!==undefined){S.settings.shortcut=el.value.trim()||'Bump Alarms';save();return}
+});
+BK.household();
+render();
+</script>
+<script type="module">
+const cfg={apiKey:"AIzaSyB7zzTzAIuUkeh3TAvp7H3MGk36b9T8cdo",authDomain:"bump-kitchen.firebaseapp.com",projectId:"bump-kitchen",storageBucket:"bump-kitchen.firebasestorage.app",messagingSenderId:"543143655306",appId:"1:543143655306:web:d4f7df7a371985b198fa73"};
+const BK=window.BK;
+try{
+  const V='10.14.1';
+  const {initializeApp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const {getAuth,signInAnonymously}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const {getFirestore,doc,onSnapshot,setDoc,serverTimestamp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const app=initializeApp(cfg);
+  await signInAnonymously(getAuth(app));
+  const ref=doc(getFirestore(app),'households',BK.household());
+  BK.push=data=>setDoc(ref,{...data,updatedAt:serverTimestamp()});
+  onSnapshot(ref,snap=>BK.remote(snap.exists()?snap.data():null,snap.metadata.hasPendingWrites),err=>{console.warn(err);BK.status('off')});
+}catch(e){console.warn('sync unavailable',e);BK.status('off')}
+</script>
+</body>
+</html>

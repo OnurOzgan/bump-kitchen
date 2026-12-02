@@ -1,2 +1,3 @@
-# bump-kitchen
-Simple meal planner
+# Bump Kitchen
+
+A simple meal planner web app.
