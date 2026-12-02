@@ -836,12 +836,13 @@ function alarmList(date){
   const st=S.settings,isToday=date===todayISO(),nm=nowMin();
   return timeline(date).filter(e=>(e.k==='test'?st.alarmTests:st.alarmMeals)).filter(e=>!isToday||e.at>nm).filter(e=>e.at<1440);
 }
+function ampm(m){m=((m%1440)+1440)%1440;const H=Math.floor(m/60),M=m%60;return ((H%12)||12)+':'+String(M).padStart(2,'0')+' '+(H<12?'AM':'PM')}
 function runShortcut(lines){
   const url='shortcuts://run-shortcut?name='+encodeURIComponent(S.settings.shortcut)+'&input=text&text='+encodeURIComponent(lines.join('\n'));
   window.location.href=url;
 }
-function setAlarms(){const l=alarmList(viewDate);if(!l.length){toast(t('noAlarms'));return}runShortcut(l.map(e=>toHM(e.at)))}
-function eatingNow(){const m=nowMin()+S.settings.gap+(S.settings.fromStart?0:20);runShortcut([toHM(m)])}
+function setAlarms(){const l=alarmList(viewDate);if(!l.length){toast(t('noAlarms'));return}runShortcut(l.map(e=>ampm(e.at)))}
+function eatingNow(){const m=nowMin()+S.settings.gap+(S.settings.fromStart?0:20);runShortcut([ampm(m)])}
 function calendar(){
   const ev=timeline(viewDate),d=viewDate.replace(/-/g,'');
   const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
