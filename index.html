@@ -569,6 +569,9 @@ const T = {
   joinCode:{en:'Or paste a link/code to join',tr:'Ya da katılmak için link/kod yapıştır'},
   join:{en:'Join',tr:'Katıl'}, badCode:{en:'That code doesn\'t look right',tr:'Bu kod doğru görünmüyor'},
   theme:{en:'Theme',tr:'Tema'}, tAuto:{en:'Automatic (like iPhone)',tr:'Otomatik (iPhone gibi)'}, tLight:{en:'Light',tr:'Açık'}, tDark:{en:'Dark',tr:'Koyu'},
+  alarmTitle:{en:'Set alarms',tr:'Alarmları kur'}, alarmSub:{en:'These alarms will be added to the Clock app. Untick any you don\'t want.',tr:'Bu alarmlar Saat uygulamasına eklenecek. İstemediklerinin işaretini kaldır.'},
+  alarmGo:{en:'⏰ Set {n} alarms',tr:'⏰ {n} alarm kur'}, alarmDup:{en:'⚠️ Alarms were already set for this day at {t}. Setting them again will create duplicates — delete the old ones in the Clock app first, or untick them here.',tr:'⚠️ Bu gün için alarmlar {t}\'de zaten kuruldu. Tekrar kurarsan çift olur — önce Saat uygulamasından eskileri sil ya da burada işaretlerini kaldır.'},
+  alarmNone:{en:'Nothing selected',tr:'Hiçbiri seçilmedi'}, eatSet:{en:'Opening Shortcuts — alarm at {t}',tr:'Kestirmeler açılıyor — alarm {t}\'de'},
   choose:{en:'Choose',tr:'Seç'}, surprise:{en:'🎲 Surprise me',tr:'🎲 Rastgele seç'}, search:{en:'Search recipes…',tr:'Tarif ara…'},
   current:{en:'Current',tr:'Şu anki'}, notForMe:{en:'Didn\'t suit her',tr:'Ona uymadı'}, chosen:{en:'Updated',tr:'Güncellendi'},
   days:{en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],tr:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']},
@@ -841,8 +844,20 @@ function runShortcut(lines){
   const url='shortcuts://run-shortcut?name='+encodeURIComponent(S.settings.shortcut)+'&input=text&text='+encodeURIComponent(lines.join('\n'));
   window.location.href=url;
 }
-function setAlarms(){const l=alarmList(viewDate);if(!l.length){toast(t('noAlarms'));return}runShortcut(l.map(e=>ampm(e.at)))}
-function eatingNow(){const m=nowMin()+S.settings.gap+(S.settings.fromStart?0:20);runShortcut([ampm(m)])}
+const AKEY='bumpKitchen.alarmLog';
+function alarmLog(){try{return JSON.parse(localStorage.getItem(AKEY)||'{}')}catch(e){return {}}}
+function setAlarms(){const l=alarmList(viewDate);if(!l.length){toast(t('noAlarms'));return}
+  sheetMode='alarms';openId=null;const log=alarmLog()[viewDate];
+  let h=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('alarmTitle')}</h2><p class="sub">${label(viewDate).long}</p><p style="font-size:14.5px">${t('alarmSub')}</p>`;
+  if(log)h+=`<div class="note">${t('alarmDup').replace('{t}',log)}</div>`;
+  h+=`<div class="shop"><div class="grp">${l.map(e=>`<label><input type="checkbox" data-alarm="${e.at}" checked><span><b>${toHM(e.at)}</b> · ${esc(e.k==='test'?(e.slot==='fast'?e.title:e.title+' — '+e.sub):t(e.slot))}</span></label>`).join('')}</div></div>
+  <button class="btn primary" style="width:100%" data-act="alarmgo" id="alarmGo">${t('alarmGo').replace('{n}',l.length)}</button></div>`;
+  $('#sheetIn').innerHTML=h;$('#sheet').classList.add('open');$('#sheetIn').scrollTop=0;
+}
+function alarmGo(){const sel=[...document.querySelectorAll('[data-alarm]')].filter(x=>x.checked).map(x=>+x.dataset.alarm);if(!sel.length){toast(t('alarmNone'));return}
+  const log=alarmLog();const n=new Date();log[viewDate]=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');const lim=addDays(todayISO(),-7);for(const k of Object.keys(log))if(k<lim)delete log[k];try{localStorage.setItem(AKEY,JSON.stringify(log))}catch(e){}
+  closeSheet();runShortcut(sel.map(ampm))}
+function eatingNow(){const m=nowMin()+S.settings.gap+(S.settings.fromStart?0:20);toast(t('eatSet').replace('{t}',toHM(m)));setTimeout(()=>runShortcut([ampm(m)]),700)}
 function calendar(){
   const ev=timeline(viewDate),d=viewDate.replace(/-/g,'');
   const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
@@ -878,6 +893,7 @@ document.addEventListener('click',e=>{
   switch(d.act){
     case 'close':closeSheet();break;
     case 'lang':toggleLang();break;
+    case 'alarmgo':alarmGo();break;
     case 'share':{const u=joinUrl();if(navigator.share){navigator.share({title:'Bump Kitchen',url:u}).catch(()=>{})}else{navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast(t('copied')))}}break;
     case 'join':{const v=($('#joinIn').value||'').trim();const m=v.match(/[?&]h=([a-z0-9]{20,64})/)||v.match(/^([a-z0-9]{20,64})$/);if(!m){toast(t('badCode'));break}try{localStorage.setItem(HKEY,m[1])}catch(e){}location.href=location.pathname+'?h='+m[1]}break;
     case 'fav':S.favs[openId]=!S.favs[openId];save();openRecipe(openId);break;
@@ -892,7 +908,7 @@ document.addEventListener('click',e=>{
   }
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-function toggleLang(){S.lang=S.lang==='en'?'tr':'en';save();render();if($('#sheet').classList.contains('open')){if(sheetMode==='recipe')openRecipe(openId);else if(sheetMode==='picker')openPicker(pickCtx.date,pickCtx.slot);else openSettings()}}
+function toggleLang(){S.lang=S.lang==='en'?'tr':'en';save();render();if($('#sheet').classList.contains('open')){if(sheetMode==='recipe')openRecipe(openId);else if(sheetMode==='alarms')setAlarms();else if(sheetMode==='picker')openPicker(pickCtx.date,pickCtx.slot);else openSettings()}}
 $('#langBtn').onclick=toggleLang;
 $('#setBtn').onclick=openSettings;
 document.addEventListener('input',e=>{
@@ -902,6 +918,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const el=e.target,d=el.dataset;
   if(d.time){S.dayTimes[viewDate]=S.dayTimes[viewDate]||{};S.dayTimes[viewDate][d.time]=el.value;save();render();return}
+  if(d.alarm!==undefined){const n=document.querySelectorAll('[data-alarm]:checked').length;const b=$('#alarmGo');if(b)b.textContent=t('alarmGo').replace('{n}',n);return}
   if(d.shop!==undefined){S.shop[d.shop]=el.checked;save();render();return}
   if(d.setTime){S.settings.times[d.setTime]=el.value;save();return}
   if(d.setBool){S.settings[d.setBool]=el.checked;save();return}
