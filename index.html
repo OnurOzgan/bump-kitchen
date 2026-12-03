@@ -82,6 +82,7 @@ h3{font-size:17px;margin:18px 0 8px}
 .ev.k-skip:before{background:var(--line)}
 .ournote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:14px;padding:10px 12px;margin:10px 0}.ournote .nh{display:flex;justify-content:space-between;align-items:center}.ournote p{margin:6px 0 0;font-size:15px}
 .ournote textarea{width:100%;min-height:70px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px;font-size:15px;color:var(--ink)}
+.fchips{gap:5px}.fchips .chip{padding:5px 11px;font-size:13.5px}
 .chips.wrap{flex-wrap:wrap;overflow:visible}
 .chip.on{background:var(--inv);color:var(--invfg);border-color:var(--inv)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -834,6 +835,7 @@ const T = {
   backupDone:{en:'Backup ready — choose "Save to Files"',tr:'Yedek hazır — "Dosyalar\'a Kaydet"i seç'}, restoreBad:{en:'That file isn\'t a Bump Kitchen backup',tr:'Bu dosya bir Bump Kitchen yedeği değil'},
   restoreQ:{en:'Restore the backup from {d}? This replaces the current plans, recipes and history on both phones.',tr:'{d} tarihli yedek geri yüklensin mi? Bu, iki telefondaki mevcut planların, tariflerin ve geçmişin yerine geçer.'},
   restoreYes:{en:'Yes, restore',tr:'Evet, geri yükle'}, restoreDone:{en:'Backup restored',tr:'Yedek geri yüklendi'},
+  nRecipes:{en:'{n} recipes',tr:'{n} tarif'}, clearFilters:{en:'clear filters',tr:'filtreleri temizle'}, noMatch:{en:'No recipe matches all of these — try removing a filter.',tr:'Bunların hepsine uyan tarif yok — bir filtreyi kaldırmayı dene.'},
   choose:{en:'Choose',tr:'Seç'}, surprise:{en:'🎲 Surprise me',tr:'🎲 Rastgele seç'}, search:{en:'Search recipes…',tr:'Tarif ara…'},
   current:{en:'Current',tr:'Şu anki'}, notForMe:{en:'Didn\'t suit her',tr:'Ona uymadı'}, chosen:{en:'Updated',tr:'Güncellendi'},
   days:{en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],tr:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']},
@@ -1090,7 +1092,7 @@ function edParse(){
   if(!list.length){toast(t('edNone'));return}
   if(list.length===1||edCtx.id){edFill(list[0]);toast(t('edFilled'));return}
   for(const o of list){const id=newId();S.custom[id]=makeCustom(o,id);edit('custom',id)}
-  save();toast(t('edMany').replace('{n}',list.length));S.tab='recipes';S.filter='mine';closeSheet();
+  save();toast(t('edMany').replace('{n}',list.length));S.tab='recipes';S.filters=['mine'];closeSheet();
 }
 function edSave(){
   const name=$('#edName').value.trim();if(!name){toast(t('edNeedName'));return}
@@ -1451,15 +1453,20 @@ function rWeek(){
   h+=`<button class="btn full" style="width:100%" data-act="fresh">${t('newWeek')}</button>`;
   $('#main').innerHTML=h;
 }
+function getFilters(){if(!Array.isArray(S.filters))S.filters=(S.filter&&S.filter!=='all')?[S.filter]:[];return S.filters}
 function rRecipes(){
-  const f=S.filter;const fs=[['all','all'],['can','canMake'],['mine','mine'],['mild','mildChip'],['breakfast','breakfast'],['main','mains'],['snack','snacks'],['quick','quick'],['fav','favs'],['good','good']];
-  let list=allRecipes().filter(r=>f==='all'||r.cat===f||(f==='quick'&&r.time<=15)||(f==='fav'&&S.favs[r.id])||(f==='good'&&goodR(r))||(f==='mine'&&r.custom)||(f==='mild'&&r.tags.includes('mild'))||(f==='can'&&canCook(r)&&hasPantry()&&pantryScore(r)>=0.75));
-  if(f==='can')list.sort((a,b)=>pantryScore(b)-pantryScore(a));
-  let h=`<div class="chips">${fs.map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-filter="${k}">${t(l)}</button>`).join('')}</div>`;
-  if(f==='mine'||f==='all')h+=`<button class="btn" style="width:100%;margin-bottom:10px" data-act="addmine">${t('addMine')}</button>`;
-  if(f==='can'&&!hasPantry())h+=`<div class="empty">${t('canEmpty')}<br><br><button class="btn sage" data-act="kitchen">${t('kitchen')}</button></div>`;
-  else if(!list.length)h+=`<div class="empty">—</div>`;
-  h+=`<div class="grid">${list.map(r=>`<button class="rcard" data-open="${r.id}"><div style="position:relative">${art(r)}<span class="badge">${f==='can'?t('match').replace('{p}',Math.round(pantryScore(r)*100)):'⏱ '+r.time+' '+t('min')}</span>${S.favs[r.id]?'<span class="badge r">♥</span>':r.custom?'<span class="badge r">✍️</span>':''}</div><div class="body"><div class="n">${esc(L(r.name))}</div><div class="m">${t(r.cat==='main'?'mains':r.cat==='snack'?'snacks':'breakfast')}</div></div></button>`).join('')}</div>`;
+  const F=getFilters(),has=k=>F.includes(k);
+  const fs=[['all','all'],['breakfast','breakfast'],['main','mains'],['snack','snacks'],['quick','quick'],['mild','mildChip'],['can','canMake'],['fav','favs'],['good','good'],['mine','mine']];
+  const CATS=['breakfast','main','snack'],cats=F.filter(k=>CATS.includes(k)),attrs=F.filter(k=>!CATS.includes(k));
+  const ok=(r,a)=>a==='quick'?r.time<=15:a==='fav'?!!S.favs[r.id]:a==='good'?goodR(r):a==='mine'?!!r.custom:a==='mild'?r.tags.includes('mild'):a==='can'?(canCook(r)&&hasPantry()&&pantryScore(r)>=0.75):true;
+  let list=allRecipes().filter(r=>(!cats.length||cats.includes(r.cat))&&attrs.every(a=>ok(r,a)));
+  if(has('can'))list.sort((a,b)=>pantryScore(b)-pantryScore(a));
+  let h=`<div class="chips wrap fchips">${fs.map(([k,l])=>`<button class="chip ${(k==='all'?!F.length:has(k))?'on':''}" data-filter="${k}">${t(l)}</button>`).join('')}</div>`;
+  h+=`<p class="small" style="margin:2px 0 10px">${t('nRecipes').replace('{n}',list.length)}${F.length?` · <button class="small" data-filter="all" style="text-decoration:underline">${t('clearFilters')}</button>`:''}</p>`;
+  if(!F.length||has('mine'))h+=`<button class="btn" style="width:100%;margin-bottom:10px" data-act="addmine">${t('addMine')}</button>`;
+  if(has('can')&&!hasPantry())h+=`<div class="empty">${t('canEmpty')}<br><br><button class="btn sage" data-act="kitchen">${t('kitchen')}</button></div>`;
+  else if(!list.length)h+=`<div class="empty">${t('noMatch')}</div>`;
+  h+=`<div class="grid">${list.map(r=>`<button class="rcard" data-open="${r.id}"><div style="position:relative">${art(r)}<span class="badge">${has('can')?t('match').replace('{p}',Math.round(pantryScore(r)*100)):'⏱ '+r.time+' '+t('min')}</span>${S.favs[r.id]?'<span class="badge r">♥</span>':r.custom?'<span class="badge r">✍️</span>':''}</div><div class="body"><div class="n">${esc(L(r.name))}</div><div class="m">${t(r.cat==='main'?'mains':r.cat==='snack'?'snacks':'breakfast')}</div></div></button>`).join('')}</div>`;
   $('#main').innerHTML=h;
 }
 function rShop(){
@@ -1675,7 +1682,7 @@ document.addEventListener('click',e=>{
   if(d.pick){const [dt,sl]=d.pick.split('|');openPicker(dt,sl);return}
   if(d.choose){const {date,slot}=pickCtx;edit('plan',date+'|'+slot);S.plan[date][slot]=d.choose;save();closeSheet();toast(t('chosen'));return}
   if(d.act==='surprise'){const {date,slot}=pickCtx;swap(date,slot);closeSheet();return}
-  if(d.filter){S.filter=d.filter;save();render();return}
+  if(d.filter){const F=getFilters();if(d.filter==='all')S.filters=[];else{const i=F.indexOf(d.filter);if(i>=0)F.splice(i,1);else F.push(d.filter)}save();render();return}
   if(d.rec){bump(openId,d.rec==='1'?'u':'d',1);save();toast(t('thanks'));openRecipe(openId);return}
   if(d.act==='block'){S.block=S.block||{};if(S.block[openId])delete S.block[openId];else S.block[openId]=true;edit('block',openId);save();openRecipe(openId);return}
   if(d.buy){shopBuy(d.buy);return}
