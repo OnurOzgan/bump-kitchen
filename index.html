@@ -68,6 +68,7 @@ h3{font-size:17px;margin:18px 0 8px}
 .art.photo:before,.art.photo:after{display:none}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
 .chip{flex:none;border-radius:999px;padding:7px 14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
 .chip.on{background:var(--inv);color:var(--invfg);border-color:var(--inv)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rcard{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);text-align:left;display:flex;flex-direction:column}
@@ -572,6 +573,25 @@ const T = {
   alarmTitle:{en:'Set alarms',tr:'Alarmları kur'}, alarmSub:{en:'These alarms will be added to the Clock app. Untick any you don\'t want.',tr:'Bu alarmlar Saat uygulamasına eklenecek. İstemediklerinin işaretini kaldır.'},
   alarmGo:{en:'⏰ Set {n} alarms',tr:'⏰ {n} alarm kur'}, alarmDup:{en:'⚠️ Alarms were already set for this day at {t}. Setting them again will create duplicates — delete the old ones in the Clock app first, or untick them here.',tr:'⚠️ Bu gün için alarmlar {t}\'de zaten kuruldu. Tekrar kurarsan çift olur — önce Saat uygulamasından eskileri sil ya da burada işaretlerini kaldır.'},
   alarmNone:{en:'Nothing selected',tr:'Hiçbiri seçilmedi'}, eatSet:{en:'Opening Shortcuts — alarm at {t}',tr:'Kestirmeler açılıyor — alarm {t}\'de'},
+  kitchen:{en:'🧺 What\'s in my kitchen',tr:'🧺 Mutfağımda ne var'}, kitchenTitle:{en:'What\'s in my kitchen',tr:'Mutfağımda ne var'},
+  kitchenSub:{en:'Tick what you have this week and how you can cook. Plans, the recipe list and the shopping list will use it.',tr:'Bu hafta evde olanları ve nasıl pişirebileceğini işaretle. Plan, tarif listesi ve alışveriş listesi buna göre çalışır.'},
+  equipT:{en:'I can cook with',tr:'Pişirme imkânlarım'}, eq_hob:{en:'Hob',tr:'Ocak'}, eq_oven:{en:'Oven',tr:'Fırın'}, eq_air:{en:'Air fryer',tr:'Airfryer'}, eq_micro:{en:'Microwave',tr:'Mikrodalga'},
+  g_v:{en:'Vegetables',tr:'Sebzeler'}, g_f:{en:'Fruit',tr:'Meyve'}, g_s:{en:'Pulses, nuts & other',tr:'Baklagil, kuruyemiş & diğer'},
+  otherT:{en:'Something else?',tr:'Başka bir şey?'}, otherPh:{en:'e.g. sweet potato',tr:'ör. tatlı patates'}, add:{en:'Add',tr:'Ekle'},
+  planKitchen:{en:'✨ Plan the week with my kitchen',tr:'✨ Haftayı mutfağıma göre planla'}, kitchenOn:{en:'🧺 Plans favour what\'s in your kitchen',tr:'🧺 Plan, mutfağında olanlara göre yapılıyor'}, kitchenOff:{en:'Stop planning from my kitchen',tr:'Planı mutfağa göre yapmayı bırak'},
+  askClaude:{en:'🤖 Ask Claude for new recipes',tr:'🤖 Claude\'dan yeni tarif iste'},
+  askHelp:{en:'A request with your ingredients was copied. Open the Claude app, paste it and send. Then copy Claude\'s answer and tap "Paste recipe" below.',tr:'Malzemelerinle bir istek kopyalandı. Claude uygulamasını aç, yapıştırıp gönder. Sonra Claude\'un cevabını kopyala ve aşağıdaki "Tarif yapıştır"a dokun.'},
+  pasteRecipe:{en:'📋 Paste recipe from Claude',tr:'📋 Claude\'dan tarif yapıştır'}, clearKitchen:{en:'Clear my kitchen list',tr:'Mutfak listemi temizle'},
+  promptCopied:{en:'Request copied',tr:'İstek kopyalandı'}, copyFail:{en:'Copy the text below',tr:'Aşağıdaki metni kopyala'},
+  canMake:{en:'🧺 Can make now',tr:'🧺 Şimdi yapabilirim'}, canEmpty:{en:'Tell the app what\'s in your kitchen first.',tr:'Önce mutfağında ne olduğunu işaretle.'},
+  mine:{en:'✍️ My recipes',tr:'✍️ Tariflerim'}, addMine:{en:'+ Add my own recipe',tr:'+ Kendi tarifimi ekle'}, writeOwn:{en:'✏️ Write my own',tr:'✏️ Kendim yazayım'},
+  myRecipe:{en:'My recipe',tr:'Tarifim'}, noteMine:{en:'Your own recipe — check it fits the plate guide (half veg, a quarter protein, a quarter carbs).',tr:'Kendi tarifin — tabak rehberine uyduğundan emin ol (yarısı sebze, çeyreği protein, çeyreği karbonhidrat).'},
+  edTitle:{en:'My recipe',tr:'Tarifim'}, edName:{en:'Meal name',tr:'Yemeğin adı'}, edType:{en:'Type',tr:'Tür'}, edTime:{en:'Time (min)',tr:'Süre (dk)'},
+  edIng:{en:'Ingredients — one per line (optional)',tr:'Malzemeler — her satıra bir tane (isteğe bağlı)'}, edSteps:{en:'Steps — one per line (optional)',tr:'Yapılışı — her satıra bir adım (isteğe bağlı)'}, edWhy:{en:'Notes (optional)',tr:'Notlar (isteğe bağlı)'},
+  edSave:{en:'Save',tr:'Kaydet'}, edSaveUse:{en:'Save & use for {slot}',tr:'Kaydet ve {slot} için kullan'}, edPasteT:{en:'Paste a recipe from Claude',tr:'Claude\'dan tarif yapıştır'}, edPasteBtn:{en:'Fill in from pasted text',tr:'Yapıştırılan metinden doldur'},
+  edNeedName:{en:'Please write a name',tr:'Lütfen bir ad yaz'}, edSaved:{en:'Recipe saved',tr:'Tarif kaydedildi'}, edMany:{en:'{n} recipes added to My recipes',tr:'{n} tarif Tariflerim\'e eklendi'}, edNone:{en:'No recipe found in the text',tr:'Metinde tarif bulunamadı'}, edFilled:{en:'Filled in — check and save',tr:'Dolduruldu — kontrol edip kaydet'},
+  editBtn:{en:'✏️ Edit',tr:'✏️ Düzenle'}, delBtn:{en:'🗑 Delete',tr:'🗑 Sil'}, delQ:{en:'Tap again to delete',tr:'Silmek için tekrar dokun'}, deleted:{en:'Deleted',tr:'Silindi'},
+  atHome:{en:'🏠 Already at home',tr:'🏠 Evde var'}, match:{en:'🧺 {p}% at home',tr:'🧺 %{p} evde'}, noEquip:{en:'needs equipment you didn\'t tick',tr:'işaretlemediğin bir alet gerekiyor'},
   choose:{en:'Choose',tr:'Seç'}, surprise:{en:'🎲 Surprise me',tr:'🎲 Rastgele seç'}, search:{en:'Search recipes…',tr:'Tarif ara…'},
   current:{en:'Current',tr:'Şu anki'}, notForMe:{en:'Didn\'t suit her',tr:'Ona uymadı'}, chosen:{en:'Updated',tr:'Güncellendi'},
   days:{en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],tr:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']},
@@ -582,14 +602,14 @@ const T = {
 
 // ---------- state ----------
 const KEY='bumpKitchen.v1';
-const DEF={theme:'auto',lang:'en',tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
+const DEF={theme:'auto',lang:'en',custom:{},pantry:{},equip:{hob:true,oven:true,air:false,micro:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
 S.settings=Object.assign(JSON.parse(JSON.stringify(DEF.settings)),S.settings||{});
 S.settings.times=Object.assign({},DEF.settings.times,S.settings.times||{});
 // ---------- family sync (Firebase) ----------
-const SHARED=['plan','dayTimes','votes','favs','shop','settings'];
+const SHARED=['plan','dayTimes','votes','favs','shop','settings','custom','pantry','equip'];
 const HKEY='bumpKitchen.household';
 const BK=window.BK={synced:false,state:'connecting',push:null};
 BK.household=function(){
@@ -614,7 +634,7 @@ function save(){prune();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e)
 function pushNow(){if(!BK.push||!BK.synced)return;const ed=getEdits();try{BK.push(sharedData()).catch(e=>{console.warn(e);try{localStorage.setItem(DKEY,JSON.stringify(ed))}catch(x){}});setDirty(false)}catch(e){console.warn(e)}}
 function mergeLocal(local){
   const ed=getEdits();
-  for(const k of ['plan','dayTimes','votes','favs','shop']){
+  for(const k of ['plan','dayTimes','votes','favs','shop','custom','pantry']){
     S[k]=Object.assign({},S[k]||{});
     if(ed[k]===true){S[k]=Object.assign(S[k],local[k]||{});continue}
     for(const sub of Object.keys(ed[k]||{})){
@@ -622,6 +642,7 @@ function mergeLocal(local){
       if(local[k]&&sub in local[k])S[k][sub]=local[k][sub];else delete S[k][sub]}
   }
   if(ed.settings)S.settings=local.settings;
+  if(ed.equip)S.equip=local.equip;
 }
 window.addEventListener('online',()=>{if(isDirty())pushNow()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isDirty())pushNow()});
@@ -632,7 +653,8 @@ BK.remote=function(data,pending,fromCache){
   if(data){for(const k of SHARED){if(data[k]!==undefined&&data[k]!==null)S[k]=data[k]}
     if(local)mergeLocal(local);
     S.settings=Object.assign(JSON.parse(JSON.stringify(DEF.settings)),S.settings||{});S.settings.times=Object.assign({},DEF.settings.times,S.settings.times||{});
-    for(const k of ['plan','dayTimes','votes','favs','shop'])if(typeof S[k]!=='object'||!S[k])S[k]={};
+    for(const k of ['plan','dayTimes','votes','favs','shop','custom','pantry'])if(typeof S[k]!=='object'||!S[k])S[k]={};
+    if(typeof S.equip!=='object'||!S.equip)S.equip=Object.assign({},DEF.equip);
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
   BK.status(fromCache||!navigator.onLine?'off':'ok');
   render();
@@ -643,6 +665,211 @@ BK.status=function(s){BK.state=s;const el=document.getElementById('syncDot');if(
 const L=o=>o?(o[S.lang]||o.en):'';
 const t=k=>L(T[k]);
 const R=Object.fromEntries(RECIPES.map(r=>[r.id,r]));
+
+// ---------- my recipes & my kitchen ----------
+function allRecipes(){return RECIPES.concat(Object.values(S.custom||{}))}
+function rec(id){return R[id]||(S.custom||{})[id]}
+const PANTRY=[
+ {k:'chicken',g:'p',c:'p',en:'Chicken',tr:'Tavuk',m:['chicken']},
+ {k:'mince',g:'p',c:'p',en:'Mince',tr:'Kıyma',m:['mince']},
+ {k:'prawns',g:'p',c:'p',en:'Prawns',tr:'Karides',m:['prawn']},
+ {k:'whitefish',g:'p',c:'p',en:'White fish (cod)',tr:'Beyaz balık (morina)',m:['cod','white fish']},
+ {k:'salmon',g:'p',c:'p',en:'Salmon',tr:'Somon',m:['salmon']},
+ {k:'tuna',g:'p',c:'p',en:'Tinned tuna',tr:'Ton balığı',m:['tuna']},
+ {k:'eggs',g:'d',c:'d',en:'Eggs',tr:'Yumurta',m:['egg'],ex:['egg-sized','egg sized']},
+ {k:'yoghurt',g:'d',c:'d',en:'Yoghurt',tr:'Yoğurt',m:['yoghurt','yogurt']},
+ {k:'feta',g:'d',c:'d',en:'Feta / white cheese',tr:'Beyaz peynir',m:['feta']},
+ {k:'halloumi',g:'d',c:'d',en:'Halloumi',tr:'Hellim',m:['halloumi']},
+ {k:'cheddar',g:'d',c:'d',en:'Cheddar / kaşar',tr:'Cheddar / kaşar',m:['cheddar','kaşar']},
+ {k:'mozzarella',g:'d',c:'d',en:'Mozzarella',tr:'Mozzarella',m:['mozzarella']},
+ {k:'parmesan',g:'d',c:'d',en:'Parmesan',tr:'Parmesan',m:['parmesan']},
+ {k:'cottage',g:'d',c:'d',en:'Cottage cheese / lor',tr:'Lor / cottage',m:['cottage']},
+ {k:'creamcheese',g:'d',c:'d',en:'Cream cheese',tr:'Krem peynir',m:['cream cheese']},
+ {k:'cremef',g:'d',c:'d',en:'Crème fraîche',tr:'Krem fraiche',m:['crème fraîche','creme fraiche']},
+ {k:'milk',g:'d',c:'d',en:'Milk',tr:'Süt',m:['milk']},
+ {k:'butter',g:'d',c:'d',en:'Butter',tr:'Tereyağı',m:['butter'],ex:['peanut butter','butter beans']},
+ {k:'spinach',g:'v',c:'v',en:'Spinach',tr:'Ispanak',m:['spinach']},
+ {k:'tomato',g:'v',c:'v',en:'Tomatoes',tr:'Domates',m:['tomato'],ex:['tomato paste']},
+ {k:'pepper',g:'v',c:'v',en:'Peppers',tr:'Biber',m:['pepper'],ex:['black pepper']},
+ {k:'onion',g:'v',c:'v',en:'Onions',tr:'Soğan',m:['onion']},
+ {k:'courgette',g:'v',c:'v',en:'Courgettes',tr:'Kabak',m:['courgette']},
+ {k:'aubergine',g:'v',c:'v',en:'Aubergines',tr:'Patlıcan',m:['aubergine']},
+ {k:'mushroom',g:'v',c:'v',en:'Mushrooms',tr:'Mantar',m:['mushroom']},
+ {k:'broccoli',g:'v',c:'v',en:'Broccoli',tr:'Brokoli',m:['broccoli']},
+ {k:'greenbeans',g:'v',c:'v',en:'Green beans',tr:'Yeşil fasulye',m:['green beans']},
+ {k:'cauli',g:'v',c:'v',en:'Cauliflower',tr:'Karnabahar',m:['cauliflower']},
+ {k:'carrot',g:'v',c:'v',en:'Carrots',tr:'Havuç',m:['carrot']},
+ {k:'cucumber',g:'v',c:'v',en:'Cucumber',tr:'Salatalık',m:['cucumber']},
+ {k:'lettuce',g:'v',c:'v',en:'Lettuce / salad',tr:'Marul / yeşillik',m:['lettuce','salad leaves','salad:']},
+ {k:'avocado',g:'v',c:'v',en:'Avocado',tr:'Avokado',m:['avocado']},
+ {k:'peas',g:'v',c:'v',en:'Peas',tr:'Bezelye',m:['peas']},
+ {k:'edamame',g:'v',c:'v',en:'Edamame',tr:'Edamame',m:['edamame']},
+ {k:'berries',g:'f',c:'v',en:'Berries',tr:'Orman meyvesi',m:['berries','berry','raspberr']},
+ {k:'apple',g:'f',c:'v',en:'Apples',tr:'Elma',m:['apple']},
+ {k:'pear',g:'f',c:'v',en:'Pears',tr:'Armut',m:['pear']},
+ {k:'bread',g:'g',c:'g',en:'Bread',tr:'Ekmek',m:['bread']},
+ {k:'tortilla',g:'g',c:'g',en:'Wraps / tortillas',tr:'Lavaş / tortilla',m:['tortilla','pitta']},
+ {k:'oats',g:'g',c:'g',en:'Oats / oatcakes',tr:'Yulaf',m:['oat']},
+ {k:'bulgur',g:'g',c:'g',en:'Bulgur',tr:'Bulgur',m:['bulgur']},
+ {k:'rice',g:'g',c:'g',en:'Brown rice',tr:'Esmer pirinç',m:['rice'],ex:['cauliflower rice']},
+ {k:'pasta',g:'g',c:'g',en:'Wholewheat pasta',tr:'Tam buğday makarna',m:['pasta']},
+ {k:'potato',g:'g',c:'v',en:'Potatoes',tr:'Patates',m:['potato']},
+ {k:'popcorn',g:'g',c:'g',en:'Popcorn',tr:'Patlamış mısır',m:['popcorn']},
+ {k:'chickpeas',g:'s',c:'s',en:'Chickpeas',tr:'Nohut',m:['chickpea']},
+ {k:'lentils',g:'s',c:'s',en:'Lentils',tr:'Mercimek',m:['lentil']},
+ {k:'beans',g:'s',c:'s',en:'Tinned beans',tr:'Konserve fasulye',m:['kidney','cannellini','butter beans','black beans']},
+ {k:'hummus',g:'s',c:'s',en:'Hummus',tr:'Humus',m:['hummus']},
+ {k:'nuts',g:'s',c:'s',en:'Nuts',tr:'Kuruyemiş',m:['walnut','almond','hazelnut','cashew','pistachio','peanut']},
+ {k:'olives',g:'s',c:'s',en:'Olives',tr:'Zeytin',m:['olive'],ex:['olive oil']},
+ {k:'leblebi',g:'s',c:'s',en:'Leblebi',tr:'Leblebi',m:['leblebi']},
+ {k:'chocolate',g:'s',c:'s',en:'Dark chocolate / cocoa',tr:'Bitter çikolata / kakao',m:['chocolate','cocoa']},
+];
+const GROUPS=[['p','cat_p'],['d','cat_d'],['v','g_v'],['f','g_f'],['g','cat_g'],['s','g_s']];
+function lineKeys(text){let s=String(text).toLowerCase();return PANTRY.filter(p=>{let x=s;for(const e of (p.ex||[]))x=x.split(e).join(' ');return p.m.some(m=>x.includes(m))})}
+function extras(){return Object.keys(S.pantry||{}).filter(k=>k.startsWith('x:')&&S.pantry[k]).map(k=>k.slice(2).toLowerCase())}
+function hasPantry(){return Object.values(S.pantry||{}).some(Boolean)}
+function lineAvail(g){
+  const en=String(g.en||'').toLowerCase(),tr=String(g.tr||'').toLowerCase();
+  if(/^optional|^isteğe/.test(en)||/^isteğe/.test(tr))return null;
+  const xm=extras().some(x=>x&&(en.includes(x)||tr.includes(x)));
+  const ks=lineKeys(en);
+  if(!ks.length)return xm?1:null;
+  const f=ks.filter(k=>S.pantry[k.k]).length/ks.length;
+  return xm?1:f;
+}
+function pantryScore(r){const v=r.ing.map(lineAvail).filter(x=>x!==null);if(!v.length)return 1;return v.reduce((a,b)=>a+b,0)/v.length}
+const NEEDS={};
+function needs(r){
+  if(NEEDS[r.id]&&!r.custom)return NEEDS[r.id];
+  const s=(r.steps&&r.steps.en||[]).join(' ').toLowerCase();
+  const n={oven:/\boven\b|\bbake|\broast/.test(s),micro:/microwave/.test(s),hob:/\bpan\b|fry|simmer|boil|poach|\bgrill|stir|wilt|brown |soften|cook the|heat the oil|melt|\bwok\b/.test(s)};
+  NEEDS[r.id]=n;return n;
+}
+function canCook(r){const e=S.equip||{},n=needs(r);if(n.oven&&!(e.oven||e.air))return false;if(n.hob&&!(e.hob||(n.micro&&e.micro)))return false;return true}
+function guessCat(x){const k=lineKeys(x)[0];return k?k.c:'s'}
+function guessEmoji(name,cat){const s=name.toLowerCase();const m=[[/chicken|tavuk/,'🍗'],[/mince|kıyma|köfte|kofte/,'🧆'],[/prawn|karides|shrimp/,'🦐'],[/salmon|somon|fish|balık|cod|levrek|çipura/,'🐟'],[/egg|yumurta|omlet|menemen/,'🍳'],[/soup|çorba/,'🍲'],[/salad|salata/,'🥗'],[/pasta|makarna/,'🍝'],[/yoghurt|yoğurt/,'🥣'],[/wrap|dürüm|lavaş/,'🌯']];for(const [re,e] of m)if(re.test(s))return e;return cat==='breakfast'?'🍳':cat==='snack'?'🥜':'🍽️'}
+const CUSTOM_COL={breakfast:['#F3DDB8','#C99A52'],main:['#E6D2C2','#A9785A'],snack:['#DDE3C2','#8E9D57']};
+function makeCustom(o,id){
+  const nm=o.name.trim(),cat=['breakfast','main','snack'].includes(o.cat)?o.cat:'main';
+  const ing=(o.ing||[]).map(x=>x.trim()).filter(Boolean).map(x=>({en:x,tr:x,c:guessCat(x)}));
+  const steps=(o.steps||[]).map(x=>x.trim()).filter(Boolean);
+  const all=(nm+' '+ing.map(i=>i.en).join(' ')).toLowerCase();
+  const tags=[];if(/salmon|somon|trout|alabalık|mackerel|uskumru|sardine|sardalya/.test(all))tags.push('oily');if(/tuna|ton balığı/.test(all))tags.push('tuna');
+  return {id,custom:true,cat,emoji:guessEmoji(nm,cat),c1:CUSTOM_COL[cat][0],c2:CUSTOM_COL[cat][1],time:Math.max(1,parseInt(o.time)||20),tags,name:{en:nm,tr:nm},ing,steps:{en:steps,tr:steps},why:o.why&&o.why.trim()?{en:o.why.trim(),tr:o.why.trim()}:null};
+}
+function newId(){const a=new Uint8Array(6);crypto.getRandomValues(a);return 'c_'+Array.from(a,x=>x.toString(36)).join('')}
+function parseRecipes(txt){
+  const out=[];let cur=null,key=null;
+  const keyRe=/^\s*#*\s*(NAME|TYPE|TIME|INGREDIENTS|STEPS|WHY)\s*:\s*(.*)$/i;
+  for(let line of String(txt).replace(/\r/g,'').replace(/\*\*/g,'').split('\n')){
+    const m=line.match(keyRe);
+    if(m){key=m[1].toUpperCase();if(key==='NAME'){cur={name:m[2].trim(),cat:'main',time:20,ing:[],steps:[],why:''};out.push(cur)}
+      else if(cur){const v=m[2].trim();if(key==='TYPE'){const s=v.toLowerCase();cur.cat=/break|kahvalt/.test(s)?'breakfast':/snack|atıştır|ara/.test(s)?'snack':'main'}else if(key==='TIME'){cur.time=parseInt(v)||20}else if(key==='WHY'){cur.why=v}else if(v){(key==='INGREDIENTS'?cur.ing:cur.steps).push(v.replace(/^[-•*]\s*|^\d+[.)]\s*/,''))}}
+      continue}
+    if(!cur||!key)continue;const v=line.trim();if(!v)continue;
+    if(key==='INGREDIENTS')cur.ing.push(v.replace(/^[-•*]\s*/,''));else if(key==='STEPS')cur.steps.push(v.replace(/^\d+[.)]\s*|^[-•*]\s*/,''));else if(key==='WHY')cur.why=(cur.why+' '+v).trim();
+  }
+  return out.filter(r=>r.name);
+}
+function claudePrompt(){
+  const have=PANTRY.filter(p=>S.pantry[p.k]).map(p=>p.en).concat(extras());
+  const eq=['hob','oven','air','micro'].filter(k=>(S.equip||{})[k]).map(k=>({hob:'hob',oven:'oven',air:'air fryer',micro:'microwave'})[k]);
+  const lang=S.lang==='tr'?'Turkish':'English';
+  return `Please suggest 3 simple, tasty recipes for me. I'm pregnant and have gestational diabetes, so they need to be low-GI and balanced: about half the plate vegetables, a quarter protein, a quarter slow (wholegrain) carbs, with small carb portions.
+Rules: the only meats I eat are chicken and mince (fish and seafood are fine). No coriander. Pregnancy-safe: everything fully cooked, no raw fish or shellfish, pasteurised cheese only, oily fish at most twice a week.
+Ingredients I have at home: ${have.length?have.join(', '):'(not specified)'}. Basic cupboard items like oil, salt, spices, lemon, garlic and tomato paste are fine.
+I can cook with: ${eq.length?eq.join(', '):'hob'}.
+Prefer quick recipes (under 30 minutes) that taste great.
+Write the recipes in ${lang}, but keep the labels below in English. Use exactly this format for each recipe:
+NAME: ...
+TYPE: breakfast or main or snack
+TIME: minutes as a number
+INGREDIENTS:
+- ...
+STEPS:
+1. ...
+WHY: one sentence on why it suits gestational diabetes`;
+}
+function openKitchen(keepScroll){
+  sheetMode='kitchen';openId=null;const st=keepScroll?$('#sheetIn').scrollTop:0;const e=S.equip||{};
+  let h=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('kitchenTitle')}</h2><p class="sub">${t('kitchenSub')}</p>
+  <h3>${t('equipT')}</h3><div class="chips wrap">${['hob','oven','air','micro'].map(k=>`<button class="chip ${e[k]?'on':''}" data-eq="${k}">${e[k]?'✓ ':''}${t('eq_'+k)}</button>`).join('')}</div>`;
+  for(const [g,lab] of GROUPS){h+=`<h3>${t(lab)}</h3><div class="chips wrap">${PANTRY.filter(p=>p.g===g).map(p=>`<button class="chip ${S.pantry[p.k]?'on':''}" data-pan="${p.k}">${S.pantry[p.k]?'✓ ':''}${esc(L(p))}</button>`).join('')}</div>`}
+  const xs=Object.keys(S.pantry).filter(k=>k.startsWith('x:')&&S.pantry[k]);
+  h+=`<h3>${t('otherT')}</h3><div class="chips wrap">${xs.map(k=>`<button class="chip on" data-pan="${esc(k)}">${esc(k.slice(2))} ✕</button>`).join('')}</div>
+  <div class="field"><input type="text" id="panX" placeholder="${t('otherPh')}" style="flex:1;width:auto"><button class="btn" data-act="panadd" style="padding:8px 14px">${t('add')}</button></div>
+  <div style="display:grid;gap:8px;margin-top:14px">
+  <button class="btn primary" data-act="plankitchen">${t('planKitchen')}</button>
+  ${S.settings.usePantry?`<button class="btn" data-act="pantryoff">${t('kitchenOff')}</button>`:''}
+  <button class="btn sage" data-act="askclaude">${t('askClaude')}</button>
+  <p class="small" id="askHelp" style="display:none">${t('askHelp')}</p>
+  <textarea id="promptBox" style="display:none;width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px;font-size:13px"></textarea>
+  <button class="btn" data-act="pasteopen">${t('pasteRecipe')}</button>
+  <button class="small" data-act="clearkitchen" style="text-decoration:underline;margin-top:6px">${t('clearKitchen')}</button></div></div>`;
+  $('#sheetIn').innerHTML=h;$('#sheet').classList.add('open');$('#sheetIn').scrollTop=st;
+}
+let edCtx=null,delArmed=false;
+function openEditor(ctx){
+  edCtx=ctx||{};sheetMode='editor';openId=null;const r=edCtx.id?rec(edCtx.id):null;
+  const cat=r?r.cat:(edCtx.slot?slotCat(edCtx.slot):'main');
+  const ta='width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;font-size:15px';
+  let h=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('edTitle')}</h2>${edCtx.slot?`<p class="sub">${t(edCtx.slot)} · ${label(edCtx.date).long}</p>`:''}
+  <details ${edCtx.paste?'open':''}><summary>📋 ${t('edPasteT')}</summary><textarea id="edPaste" style="${ta};margin-top:8px" placeholder="NAME: ..."></textarea><button class="btn" style="width:100%;margin-top:8px" data-act="edparse">${t('edPasteBtn')}</button></details>
+  <label class="small">${t('edName')}</label><input class="psearch" id="edName" value="${r?esc(r.name.en):''}">
+  <div class="field"><label>${t('edType')}</label><select id="edCat"><option value="breakfast" ${cat==='breakfast'?'selected':''}>${t('breakfast')}</option><option value="main" ${cat==='main'?'selected':''}>${t('mains')}</option><option value="snack" ${cat==='snack'?'selected':''}>${t('snacks')}</option></select></div>
+  <div class="field"><label>${t('edTime')}</label><input type="text" inputmode="numeric" id="edTime" value="${r?r.time:20}" style="width:80px"></div>
+  <label class="small">${t('edIng')}</label><textarea id="edIng" style="${ta}">${r?esc(r.ing.map(i=>i.en).join('\n')):''}</textarea>
+  <label class="small">${t('edSteps')}</label><textarea id="edSteps" style="${ta}">${r?esc((r.steps.en||[]).join('\n')):''}</textarea>
+  <label class="small">${t('edWhy')}</label><textarea id="edWhy" style="${ta};min-height:50px">${r&&r.why?esc(r.why.en):''}</textarea>
+  <button class="btn primary" style="width:100%;margin-top:12px" data-act="edsave">${edCtx.slot?t('edSaveUse').replace('{slot}',t(edCtx.slot)):t('edSave')}</button></div>`;
+  $('#sheetIn').innerHTML=h;$('#sheet').classList.add('open');$('#sheetIn').scrollTop=0;
+  if(edCtx.paste){const p=$('#edPaste');p&&p.focus()}
+}
+function edFill(o){$('#edName').value=o.name;$('#edCat').value=o.cat;$('#edTime').value=o.time;$('#edIng').value=o.ing.join('\n');$('#edSteps').value=o.steps.join('\n');$('#edWhy').value=o.why||''}
+function edParse(){
+  const list=parseRecipes($('#edPaste').value);
+  if(!list.length){toast(t('edNone'));return}
+  if(list.length===1||edCtx.id){edFill(list[0]);toast(t('edFilled'));return}
+  for(const o of list){const id=newId();S.custom[id]=makeCustom(o,id);edit('custom',id)}
+  save();toast(t('edMany').replace('{n}',list.length));S.tab='recipes';S.filter='mine';closeSheet();
+}
+function edSave(){
+  const name=$('#edName').value.trim();if(!name){toast(t('edNeedName'));return}
+  const id=edCtx.id||newId();
+  S.custom[id]=makeCustom({name,cat:$('#edCat').value,time:$('#edTime').value,ing:$('#edIng').value.split('\n'),steps:$('#edSteps').value.split('\n'),why:$('#edWhy').value},id);
+  edit('custom',id);
+  if(edCtx.slot){ensure(edCtx.date);edit('plan',edCtx.date+'|'+edCtx.slot);S.plan[edCtx.date][edCtx.slot]=id}
+  save();toast(t('edSaved'));const back=edCtx.slot;edCtx=null;
+  if(back)closeSheet();else openRecipe(id);
+}
+function delCustom(id,btn){
+  if(!delArmed){delArmed=true;btn.textContent=t('delQ');setTimeout(()=>delArmed=false,4000);return}
+  delArmed=false;delete S.custom[id];edit('custom',id);
+  for(const d of Object.keys(S.plan))for(const s of SLOTS)if(S.plan[d][s]===id){S.plan[d][s]=null}
+  save();toast(t('deleted'));closeSheet();
+}
+function kitchenClick(d,b){
+  if(d.eq){S.equip=Object.assign({},S.equip||{});S.equip[d.eq]=!S.equip[d.eq];edit('equip');save();openKitchen(true);return true}
+  if(d.pan){S.pantry[d.pan]=!S.pantry[d.pan];if(!S.pantry[d.pan])delete S.pantry[d.pan];edit('pantry',d.pan);save();openKitchen(true);return true}
+  switch(d.act){
+    case 'kitchen':openKitchen();return true;
+    case 'panadd':{const v=($('#panX').value||'').trim().toLowerCase();if(!v)return true;S.pantry['x:'+v]=true;edit('pantry','x:'+v);save();openKitchen(true);return true}
+    case 'plankitchen':S.settings.usePantry=true;edit('settings');closeSheet();S.tab='week';freshWeek();return true;
+    case 'pantryoff':S.settings.usePantry=false;edit('settings');save();openKitchen(true);return true;
+    case 'clearkitchen':for(const k of Object.keys(S.pantry))edit('pantry',k);S.pantry={};save();openKitchen(true);return true;
+    case 'askclaude':{const p=claudePrompt();const box=$('#promptBox');const show=()=>{box.style.display='block';box.value=p;$('#askHelp').style.display='block'};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p).then(()=>{toast(t('promptCopied'));$('#askHelp').style.display='block'},()=>{show();toast(t('copyFail'))})}else{show();toast(t('copyFail'))}return true}
+    case 'pasteopen':openEditor({paste:true});return true;
+    case 'writeown':openEditor({date:pickCtx.date,slot:pickCtx.slot});return true;
+    case 'addmine':openEditor({});return true;
+    case 'edparse':edParse();return true;
+    case 'edsave':edSave();return true;
+    case 'editmine':openEditor({id:openId});return true;
+    case 'delmine':delCustom(openId,b);return true;
+  }
+  return false;
+}
+
 let viewDate=todayISO();
 
 // ---------- photos ----------
@@ -662,16 +889,17 @@ function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
 // ---------- planner ----------
 const SLOTS=['breakfast','snack1','lunch','snack2','dinner','snack3'];
 const slotCat=s=>s==='breakfast'?'breakfast':(s.startsWith('snack')?'snack':'main');
-function windowCount(date,tag,exclude){let n=0;for(let i=-3;i<=3;i++){const d=addDays(date,i);const p=S.plan[d];if(!p)continue;for(const s of SLOTS){if(d===date&&s===exclude)continue;const r=R[p[s]];if(r&&r.tags.includes(tag))n++}}return n}
+function windowCount(date,tag,exclude){let n=0;for(let i=-3;i<=3;i++){const d=addDays(date,i);const p=S.plan[d];if(!p)continue;for(const s of SLOTS){if(d===date&&s===exclude)continue;const r=rec(p[s]);if(r&&r.tags.includes(tag))n++}}return n}
 function pick(date,slot,avoid=[]){
   const cat=slotCat(slot);
   const day=S.plan[date]||{};
   const used=Object.values(day);
   const prev=S.plan[addDays(date,-1)]||{};
   const usedPrev=Object.values(prev);
-  let pool=RECIPES.filter(r=>r.cat===cat);
+  let pool=allRecipes().filter(r=>r.cat===cat);
   const ok=r=>{
     if(S.votes[r.id]===-1)return false;
+    if(!canCook(r))return false;
     if(avoid.includes(r.id))return false;
     if(used.includes(r.id)&&day[slot]!==r.id)return false;
     if(r.tags.includes('oily')&&windowCount(date,'oily',slot)>=2)return false;
@@ -682,15 +910,15 @@ function pick(date,slot,avoid=[]){
   if(!c.length)c=pool.filter(r=>!avoid.includes(r.id));
   if(!c.length)c=pool;
   if(slot==='lunch'){const q=c.filter(r=>r.time<=20);if(q.length>=2)c=q}
-  const w=c.map(r=>(S.favs[r.id]?3:1)*(S.votes[r.id]===1?3:1));
+  const usePan=S.settings.usePantry&&hasPantry();const w=c.map(r=>(S.favs[r.id]?3:1)*(S.votes[r.id]===1?3:1)*(usePan?0.15+6*Math.pow(pantryScore(r),3):1));
   let tot=w.reduce((a,b)=>a+b,0),x=Math.random()*tot;
   for(let i=0;i<c.length;i++){x-=w[i];if(x<=0)return c[i].id}
   return c[c.length-1].id;
 }
 function ensure(date){
-  if(S.plan[date]&&SLOTS.every(s=>S.plan[date][s]))return S.plan[date];
+  if(S.plan[date]&&SLOTS.every(s=>S.plan[date][s]&&rec(S.plan[date][s])))return S.plan[date];
   S.plan[date]=S.plan[date]||{};
-  for(const s of SLOTS){if(!S.plan[date][s])S.plan[date][s]=pick(date,s)}
+  for(const s of SLOTS){if(!S.plan[date][s]||!rec(S.plan[date][s]))S.plan[date][s]=pick(date,s)}
   save();return S.plan[date];
 }
 function swap(date,slot){edit('plan',date+'|'+slot);const cur=S.plan[date][slot];S.plan[date][slot]=null;S.plan[date][slot]=pick(date,slot,[cur]);save();toast(t('swapped'))}
@@ -737,7 +965,7 @@ function rToday(){
     const past=isToday&&e.at<nm-30?' past':'';
     const when=e.edit?`<input type="time" value="${toHM(e.at)}" data-time="${e.edit}">`:`<span class="t">${toHM(e.at)}</span>`;
     if(e.k==='test'){h+=`<div class="ev k-test${past}"><div class="when">${when}</div><div class="testcard">🩸<div>${esc(e.title)}<small>${esc(e.sub)}</small></div></div></div>`;continue}
-    const r=R[e.rid];
+    const r=rec(e.rid);
     h+=`<div class="ev k-${e.k}${past}"><div class="when">${when}</div><div class="meal">
       <button style="display:contents" data-open="${r.id}">${art(r)}<div class="info"><div class="k">${t(e.slot)}</div><div class="n">${esc(L(r.name))}</div><div class="m">⏱ ${r.time} ${t('min')}${S.favs[r.id]?' · ♥':''}${S.votes[r.id]===1?' · 👍':''}</div></div></button>
       <div class="btns"><button class="swap" data-dice="${viewDate}|${e.slot}" aria-label="random">🎲</button><button class="swap" data-pick="${viewDate}|${e.slot}" aria-label="choose">☰</button></div></div></div>`;
@@ -746,11 +974,11 @@ function rToday(){
   $('#main').innerHTML=h;
 }
 function rWeek(){
-  const td=todayISO();let h=`<h2>${t('weekTitle')}</h2><p class="sub">${t('weekSub')}</p>`;
+  const td=todayISO();let h=`<h2>${t('weekTitle')}</h2><p class="sub">${t('weekSub')}</p><button class="btn sage" style="width:100%;margin-bottom:${S.settings.usePantry&&hasPantry()?'4':'12'}px" data-act="kitchen">${t('kitchen')}</button>${S.settings.usePantry&&hasPantry()?`<p class="small" style="text-align:center;margin:0 0 12px">${t('kitchenOn')}</p>`:''}`;
   for(let i=0;i<7;i++){
     const d=addDays(td,i),p=ensure(d),lb=label(d);
     h+=`<div class="day"><div class="dh"><strong>${lb.rel||lb.short}</strong><small>${lb.long}</small></div>`;
-    for(const s of SLOTS){if(s==='snack3'&&!S.settings.snack3)continue;const r=R[p[s]];
+    for(const s of SLOTS){if(s==='snack3'&&!S.settings.snack3)continue;const r=rec(p[s]);
       h+=`<div class="row"><span class="e">${r.emoji}</span><button class="tx" data-open="${r.id}"><small>${t(s)}</small><span>${esc(L(r.name))}</span></button><button class="sw" data-dice="${d}|${s}">🎲</button><button class="sw" data-pick="${d}|${s}">☰</button></div>`}
     h+='</div>';
   }
@@ -758,22 +986,27 @@ function rWeek(){
   $('#main').innerHTML=h;
 }
 function rRecipes(){
-  const f=S.filter;const fs=[['all','all'],['breakfast','breakfast'],['main','mains'],['snack','snacks'],['quick','quick'],['fav','favs'],['good','good']];
-  let list=RECIPES.filter(r=>f==='all'||r.cat===f||(f==='quick'&&r.time<=15)||(f==='fav'&&S.favs[r.id])||(f==='good'&&S.votes[r.id]===1));
+  const f=S.filter;const fs=[['all','all'],['can','canMake'],['mine','mine'],['breakfast','breakfast'],['main','mains'],['snack','snacks'],['quick','quick'],['fav','favs'],['good','good']];
+  let list=allRecipes().filter(r=>f==='all'||r.cat===f||(f==='quick'&&r.time<=15)||(f==='fav'&&S.favs[r.id])||(f==='good'&&S.votes[r.id]===1)||(f==='mine'&&r.custom)||(f==='can'&&canCook(r)&&hasPantry()&&pantryScore(r)>=0.75));
+  if(f==='can')list.sort((a,b)=>pantryScore(b)-pantryScore(a));
   let h=`<div class="chips">${fs.map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-filter="${k}">${t(l)}</button>`).join('')}</div>`;
-  if(!list.length)h+=`<div class="empty">—</div>`;
-  h+=`<div class="grid">${list.map(r=>`<button class="rcard" data-open="${r.id}"><div style="position:relative">${art(r)}<span class="badge">⏱ ${r.time} ${t('min')}</span>${S.favs[r.id]?'<span class="badge r">♥</span>':''}</div><div class="body"><div class="n">${esc(L(r.name))}</div><div class="m">${t(r.cat==='main'?'mains':r.cat==='snack'?'snacks':'breakfast')}</div></div></button>`).join('')}</div>`;
+  if(f==='mine'||f==='all')h+=`<button class="btn" style="width:100%;margin-bottom:10px" data-act="addmine">${t('addMine')}</button>`;
+  if(f==='can'&&!hasPantry())h+=`<div class="empty">${t('canEmpty')}<br><br><button class="btn sage" data-act="kitchen">${t('kitchen')}</button></div>`;
+  else if(!list.length)h+=`<div class="empty">—</div>`;
+  h+=`<div class="grid">${list.map(r=>`<button class="rcard" data-open="${r.id}"><div style="position:relative">${art(r)}<span class="badge">${f==='can'?t('match').replace('{p}',Math.round(pantryScore(r)*100)):'⏱ '+r.time+' '+t('min')}</span>${S.favs[r.id]?'<span class="badge r">♥</span>':r.custom?'<span class="badge r">✍️</span>':''}</div><div class="body"><div class="n">${esc(L(r.name))}</div><div class="m">${t(r.cat==='main'?'mains':r.cat==='snack'?'snacks':'breakfast')}</div></div></button>`).join('')}</div>`;
   $('#main').innerHTML=h;
 }
 function rShop(){
   const td=todayISO(),items={};
-  for(let i=0;i<7;i++){const p=ensure(addDays(td,i));for(const s of SLOTS){if(s==='snack3'&&!S.settings.snack3)continue;for(const g of R[p[s]].ing){const k=g.en;items[k]=items[k]||{g,n:0};items[k].n++}}}
+  for(let i=0;i<7;i++){const p=ensure(addDays(td,i));for(const s of SLOTS){if(s==='snack3'&&!S.settings.snack3)continue;for(const g of rec(p[s]).ing){const k=g.en;items[k]=items[k]||{g,n:0};items[k].n++}}}
   let h=`<h2>${t('shopTitle')}</h2><p class="sub">${t('shopSub')}</p><div class="shop">`;
+  const home=hasPantry()?Object.values(items).filter(x=>lineAvail(x.g)===1):[];
   for(const c of ['v','p','d','g','s']){
-    const arr=Object.values(items).filter(x=>x.g.c===c).sort((a,b)=>L(a.g).localeCompare(L(b.g)));
+    const arr=Object.values(items).filter(x=>x.g.c===c&&!home.includes(x)).sort((a,b)=>L(a.g).localeCompare(L(b.g)));
     if(!arr.length)continue;
     h+=`<div class="grp"><h4>${t('cat_'+c)}</h4>${arr.map(x=>{const on=S.shop[x.g.en];return `<label class="${on?'done':''}"><input type="checkbox" data-shop="${esc(x.g.en)}" ${on?'checked':''}><span>${esc(L(x.g))}</span>${x.n>1?`<span class="x">×${x.n}</span>`:''}</label>`}).join('')}</div>`;
   }
+  if(home.length)h+=`<div class="grp" style="opacity:.75"><h4>${t('atHome')}</h4>${home.sort((a,b)=>L(a.g).localeCompare(L(b.g))).map(x=>`<label><span style="color:var(--muted)">${esc(L(x.g))}</span></label>`).join('')}</div>`;
   h+=`</div><button class="btn" style="width:100%" data-act="clearshop">${t('clearTicks')}</button>`;
   $('#main').innerHTML=h;
 }
@@ -797,16 +1030,18 @@ function plateSVG(p){
 }
 function sbar(){return `<div class="sbar"><button data-act="lang">${S.lang==='en'?'🇹🇷 TR':'🇬🇧 EN'}</button><button class="close" data-act="close">✕</button></div>`}
 function openRecipe(id){
-  openId=id;sheetMode='recipe';const r=R[id];const v=S.votes[id];
+  openId=id;sheetMode='recipe';const r=rec(id);const v=S.votes[id];
   let h=`${sbar()}${art(r,'hero')}<div class="pad">
-  <h2>${esc(L(r.name))}</h2><div class="meta"><span>⏱ ${r.time} ${t('min')}</span><span>${t(r.cat==='main'?'mains':r.cat==='snack'?'snacks':'breakfast')}</span></div>`;
+  <h2>${esc(L(r.name))}</h2><div class="meta"><span>⏱ ${r.time} ${t('min')}</span><span>${t(r.cat==='main'?'mains':r.cat==='snack'?'snacks':'breakfast')}</span>${r.custom?`<span>✍️ ${t('myRecipe')}</span>`:''}${hasPantry()?`<span>${t('match').replace('{p}',Math.round(pantryScore(r)*100))}</span>`:''}</div>`;
   if(r.plate)h+=`<div class="platebox">${plateSVG(r.plate)}<div class="legend"><strong>${t('plate')}</strong><div><i style="background:#7FB08E"></i>${t('veg')} ${r.plate[0]}%</div><div><i style="background:#E8835E"></i>${t('protein')} ${r.plate[1]}%</div><div><i style="background:#E2B33A"></i>${t('carb')} ${r.plate[2]}%</div></div></div>`;
-  h+=`<div class="why">💚 ${esc(L(r.why))}</div>`;
+  if(r.why)h+=`<div class="why">💚 ${esc(L(r.why))}</div>`;
+  if(r.custom)h+=`<div class="note">✍️ ${t('noteMine')}</div>`;
   if(r.note)h+=`<div class="note">⚠️ ${esc(L(r.note))}</div>`;
-  h+=`<h3>${t('ingredients')}</h3><ul class="ing">${r.ing.map(g=>`<li>${esc(L(g))}</li>`).join('')}</ul>`;
-  h+=`<h3>${t('method')}</h3><ol class="steps">${L(r.steps).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+  if(r.ing.length)h+=`<h3>${t('ingredients')}</h3><ul class="ing">${r.ing.map(g=>`<li>${hasPantry()&&lineAvail(g)===1?'🏠 ':''}${esc(L(g))}</li>`).join('')}</ul>`;
+  if(L(r.steps).length)h+=`<h3>${t('method')}</h3><ol class="steps">${L(r.steps).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
   h+=`<h3>${t('sugarQ')}</h3><div class="vote"><button class="up ${v===1?'on':''}" data-vote="1">${t('yes')}</button><button class="down ${v===-1?'on':''}" data-vote="-1">${t('no')}</button></div>`;
   h+=`<div class="toolbar"><button class="btn fav ${S.favs[id]?'on':''}" data-act="fav">${S.favs[id]?t('faved'):t('fav')}</button><button class="btn" data-act="photo">${t('addPhoto')}</button></div>`;
+  if(r.custom)h+=`<div class="toolbar"><button class="btn" data-act="editmine">${t('editBtn')}</button><button class="btn" style="color:var(--rose)" data-act="delmine">${t('delBtn')}</button></div>`;
   if(getPhoto(id))h+=`<button class="small" data-act="rmphoto" style="text-decoration:underline">${t('rmPhoto')}</button>`;
   h+='</div>';
   $('#sheetIn').innerHTML=h;$('#sheet').classList.add('open');
@@ -817,12 +1052,13 @@ function openPicker(date,slot,q=''){
   const cat=slotCat(slot),cur=(S.plan[date]||{})[slot];
   const oilyFull=windowCount(date,'oily',slot)>=2;
   const score=r=>(r.id===cur?-100:0)-(S.favs[r.id]?10:0)-(S.votes[r.id]===1?5:0)+(S.votes[r.id]===-1?20:0);
-  const list=RECIPES.filter(r=>r.cat===cat).sort((a,b)=>score(a)-score(b)||L(a.name).localeCompare(L(b.name)));
+  const list=allRecipes().filter(r=>r.cat===cat).sort((a,b)=>score(a)-score(b)||L(a.name).localeCompare(L(b.name)));
   let h=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('choose')}: ${t(slot)}</h2><p class="sub">${label(date).long}</p>
+  <button class="btn sage" style="width:100%" data-act="writeown">${t('writeOwn')}</button>
   <input class="psearch" type="search" placeholder="${t('search')}" data-search value="${esc(q)}"><div class="plist">`;
   for(const r of list){
     const flags=[];if(r.id===cur)flags.push(t('current'));if(S.favs[r.id])flags.push('♥');if(S.votes[r.id]===1)flags.push('👍');if(S.votes[r.id]===-1)flags.push('👎 '+t('notForMe'));if(r.tags.includes('oily')&&oilyFull)flags.push('⚠️ '+t('oilyNote'));
-    h+=`<button class="pitem ${r.id===cur?'cur':''} ${S.votes[r.id]===-1?'dim':''}" data-choose="${r.id}" data-name="${esc((r.name.en+' '+r.name.tr).toLowerCase())}">${art(r)}<span class="tx"><b>${esc(L(r.name))}</b><small>⏱ ${r.time} ${t('min')}${flags.length?' · '+flags.join(' · '):''}</small></span></button>`;
+    h+=`<button class="pitem ${r.id===cur?'cur':''} ${S.votes[r.id]===-1?'dim':''}" data-choose="${r.id}" data-name="${esc((r.name.en+' '+r.name.tr).toLowerCase())}">${art(r)}<span class="tx"><b>${r.custom?'✍️ ':''}${esc(L(r.name))}</b><small>⏱ ${r.time} ${t('min')}${hasPantry()?' · '+t('match').replace('{p}',Math.round(pantryScore(r)*100)):''}${!canCook(r)?' · '+t('noEquip'):''}${flags.length?' · '+flags.join(' · '):''}</small></span></button>`;
   }
   h+='</div></div>';
   $('#sheetIn').innerHTML=h;$('#sheet').classList.add('open');$('#sheetIn').scrollTop=0;
@@ -886,7 +1122,7 @@ function calendar(){
   const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
   let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Bump Kitchen//EN\r\nCALSCALE:GREGORIAN\r\n';
   ev.forEach((e,i)=>{if(e.at>=1440)return;const st=toHM(e.at).replace(':','')+'00',en=toHM(e.at+15).replace(':','')+'00';
-    const title=e.k==='test'?'🩸 '+e.title+' — '+(e.sub||''):'🍽️ '+t(e.slot)+': '+L(R[e.rid].name);
+    const title=e.k==='test'?'🩸 '+e.title+' — '+(e.sub||''):'🍽️ '+t(e.slot)+': '+L(rec(e.rid).name);
     s+=`BEGIN:VEVENT\r\nUID:bk-${d}-${i}-${Date.now()}@bumpkitchen\r\nDTSTAMP:${stamp}\r\nDTSTART:${d}T${st}\r\nDTEND:${d}T${en}\r\nSUMMARY:${title.replace(/[,;]/g,' ')}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${title.replace(/[,;]/g,' ')}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
   s+='END:VCALENDAR\r\n';
   const blob=new Blob([s],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bump-kitchen-'+viewDate+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast(t('calDone'));
@@ -904,6 +1140,7 @@ $('#photoIn').addEventListener('change',e=>{
 function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-open]');if(!b)return;const d=b.dataset;
+  if(kitchenClick(d,b))return;
   if(d.tab){S.tab=d.tab;if(d.tab==='today')viewDate=todayISO();save();render();window.scrollTo(0,0);return}
   if(d.day){viewDate=addDays(viewDate,+d.day);render();return}
   if(d.open){openRecipe(d.open);return}
@@ -931,7 +1168,7 @@ document.addEventListener('click',e=>{
   }
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-function toggleLang(){S.lang=S.lang==='en'?'tr':'en';save();render();if($('#sheet').classList.contains('open')){if(sheetMode==='recipe')openRecipe(openId);else if(sheetMode==='alarms')setAlarms();else if(sheetMode==='picker')openPicker(pickCtx.date,pickCtx.slot);else openSettings()}}
+function toggleLang(){S.lang=S.lang==='en'?'tr':'en';save();render();if($('#sheet').classList.contains('open')){if(sheetMode==='recipe')openRecipe(openId);else if(sheetMode==='alarms')setAlarms();else if(sheetMode==='kitchen')openKitchen(true);else if(sheetMode==='editor'){}else if(sheetMode==='picker')openPicker(pickCtx.date,pickCtx.slot);else openSettings()}}
 $('#langBtn').onclick=toggleLang;
 $('#setBtn').onclick=openSettings;
 document.addEventListener('input',e=>{
