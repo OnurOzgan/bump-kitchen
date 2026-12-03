@@ -101,6 +101,7 @@ h3{font-size:17px;margin:18px 0 8px}
 .shop label:first-of-type{border-top:0}
 .shop input{width:22px;height:22px;accent-color:var(--sage)}
 .shop label.done span{text-decoration:line-through;color:var(--muted)}
+.shop small.for{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
 .shop .x{margin-left:auto;color:var(--muted);font-size:13px}
 .tip{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px}
 .tip h4{margin:0 0 6px;font-size:16px}
@@ -603,6 +604,8 @@ const T = {
   mildChip:{en:'👃 Gentle smell',tr:'👃 Hafif kokulu'}, mildTag:{en:'👃 gentle smell',tr:'👃 hafif kokulu'},
   orderTip:{en:'Tip: eat the veg and protein first, the carbs last — some studies show a smaller sugar rise.',tr:'İpucu: önce sebze ve proteini, en son karbonhidratı ye — bazı çalışmalar şekerin daha az yükseldiğini gösteriyor.'},
   eatOut:{en:'🍽️ Eating out',tr:'🍽️ Dışarıda yiyorum'}, outSub:{en:'Tips for restaurants, takeaways and visiting friends',tr:'Restoran, paket servis ve misafirlik için ipuçları'},
+  shopSub2:{en:'Everything for the next 7 days, grouped. Under each item: the meals it\'s for.',tr:'Önümüzdeki 7 gün için gerekenler, gruplanmış. Her ürünün altında hangi yemekler için olduğu yazıyor.'},
+  checkCup:{en:'🧂 Check the cupboard',tr:'🧂 Kileri kontrol et'}, hintHide:{en:'Got it',tr:'Anladım'},
   choose:{en:'Choose',tr:'Seç'}, surprise:{en:'🎲 Surprise me',tr:'🎲 Rastgele seç'}, search:{en:'Search recipes…',tr:'Tarif ara…'},
   current:{en:'Current',tr:'Şu anki'}, notForMe:{en:'Didn\'t suit her',tr:'Ona uymadı'}, chosen:{en:'Updated',tr:'Güncellendi'},
   days:{en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],tr:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']},
@@ -1013,7 +1016,9 @@ function rToday(){
   h+=nextCard();
   h+=`<div class="actions"><button class="btn primary" data-act="alarms">${t('setAlarms')}</button><button class="btn" data-act="cal">${t('addCal')}</button>${isToday?`<button class="btn sage full" data-act="eating">${t('eatingNow')}</button>`:''}</div>`;
   h+=`<button class="chip ${S.settings.mildOnly?'on':''}" style="margin:0 0 10px" data-act="mild">${S.settings.mildOnly?'✓ ':''}${t('mildToggle')}</button>`;
-  h+=`<p class="sub">${t('allPlans')}</p><div class="tl">`;
+  let hs=false;try{hs=localStorage.getItem('bumpKitchen.hint')==='1'}catch(e){}
+  if(!hs)h+=`<p class="sub">${t('allPlans')} <button class="small" data-act="hidehint" style="text-decoration:underline">${t('hintHide')}</button></p>`;
+  h+=`<div class="tl">`;
   for(const e of ev){
     const past=isToday&&e.at<nm-30?' past':'';
     const when=e.edit?`<input type="time" value="${toHM(e.at)}" data-time="${e.edit}">`:`<span class="t">${toHM(e.at)}</span>`;
@@ -1050,16 +1055,24 @@ function rRecipes(){
   $('#main').innerHTML=h;
 }
 function rShop(){
-  const td=todayISO(),items={};
-  for(let i=0;i<7;i++){const p=ensure(addDays(td,i));for(const s of SLOTS){if(s==='snack3'&&!S.settings.snack3)continue;for(const g of rec(p[s]).ing){const k=g.en;items[k]=items[k]||{g,n:0};items[k].n++}}}
-  let h=`<h2>${t('shopTitle')}</h2><p class="sub">${t('shopSub')}</p><div class="shop">`;
-  const home=hasPantry()?Object.values(items).filter(x=>lineAvail(x.g)===1):[];
+  const td=todayISO(),items={},cup={};
+  for(let i=0;i<7;i++){const p=ensure(addDays(td,i));for(const s of SLOTS){if(s==='snack3'&&!S.settings.snack3)continue;const r=rec(p[s]);if(!r)continue;
+    for(const g of r.ing){
+      const ks=lineKeys(g.en);
+      if(ks.length){for(const k of ks){const id='k:'+k.k;items[id]=items[id]||{id,name:L(k),c:k.c,home:!!S.pantry[k.k],recs:new Set()};items[id].recs.add(L(r.name))}}
+      else if(r.custom){const id='l:'+g.en.toLowerCase();items[id]=items[id]||{id,name:g.en,c:g.c||'s',home:lineAvail(g)===1,recs:new Set()};items[id].recs.add(L(r.name))}
+      else{cup[g.en]=L(g)}
+    }}}
+  const list=Object.values(items),home=list.filter(x=>x.home),need=list.filter(x=>!x.home);
+  const row=x=>{const on=S.shop[x.id];const rs=[...x.recs];return `<label class="${on?'done':''}"><input type="checkbox" data-shop="${esc(x.id)}" ${on?'checked':''}><span>${esc(x.name)}<small class="for">${esc(rs.slice(0,2).join(', '))}${rs.length>2?' +'+(rs.length-2):''}</small></span>${rs.length>1?`<span class="x">×${rs.length}</span>`:''}</label>`};
+  let h=`<h2>${t('shopTitle')}</h2><p class="sub">${t('shopSub2')}</p><div class="shop">`;
   for(const c of ['v','p','d','g','s']){
-    const arr=Object.values(items).filter(x=>x.g.c===c&&!home.includes(x)).sort((a,b)=>L(a.g).localeCompare(L(b.g)));
-    if(!arr.length)continue;
-    h+=`<div class="grp"><h4>${t('cat_'+c)}</h4>${arr.map(x=>{const on=S.shop[x.g.en];return `<label class="${on?'done':''}"><input type="checkbox" data-shop="${esc(x.g.en)}" ${on?'checked':''}><span>${esc(L(x.g))}</span>${x.n>1?`<span class="x">×${x.n}</span>`:''}</label>`}).join('')}</div>`;
+    const arr=need.filter(x=>x.c===c).sort((a,b)=>a.name.localeCompare(b.name,S.lang));
+    if(arr.length)h+=`<div class="grp"><h4>${t('cat_'+c)}</h4>${arr.map(row).join('')}</div>`;
   }
-  if(home.length)h+=`<div class="grp" style="opacity:.75"><h4>${t('atHome')}</h4>${home.sort((a,b)=>L(a.g).localeCompare(L(b.g))).map(x=>`<label><span style="color:var(--muted)">${esc(L(x.g))}</span></label>`).join('')}</div>`;
+  const cups=[...new Set(Object.values(cup))];
+  if(cups.length)h+=`<div class="grp"><h4>${t('checkCup')}</h4><p class="small" style="margin:6px 0 10px">${esc(cups.join(' · '))}</p></div>`;
+  if(home.length)h+=`<div class="grp" style="opacity:.8"><h4>${t('atHome')}</h4><p class="small" style="margin:6px 0 10px">${esc(home.map(x=>x.name).sort((a,b)=>a.localeCompare(b,S.lang)).join(' · '))}</p></div>`;
   h+=`</div><button class="btn" style="width:100%" data-act="clearshop">${t('clearTicks')}</button>`;
   $('#main').innerHTML=h;
 }
@@ -1199,6 +1212,7 @@ document.addEventListener('click',e=>{
   if(kitchenClick(d,b))return;
   if(d.check){setCheck(d.check);return}
   if(d.act==='mild'){toggleMild();return}
+  if(d.act==='hidehint'){try{localStorage.setItem('bumpKitchen.hint','1')}catch(e){}render();return}
   if(d.tab){S.tab=d.tab;if(d.tab==='today')viewDate=todayISO();save();render();window.scrollTo(0,0);return}
   if(d.day){viewDate=addDays(viewDate,+d.day);render();return}
   if(d.open){openRecipe(d.open);return}
