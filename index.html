@@ -836,6 +836,8 @@ const T = {
   restoreQ:{en:'Restore the backup from {d}? This replaces the current plans, recipes and history on both phones.',tr:'{d} tarihli yedek geri yüklensin mi? Bu, iki telefondaki mevcut planların, tariflerin ve geçmişin yerine geçer.'},
   restoreYes:{en:'Yes, restore',tr:'Evet, geri yükle'}, restoreDone:{en:'Backup restored',tr:'Yedek geri yüklendi'},
   nRecipes:{en:'{n} recipes',tr:'{n} tarif'}, clearFilters:{en:'clear filters',tr:'filtreleri temizle'}, noMatch:{en:'No recipe matches all of these — try removing a filter.',tr:'Bunların hepsine uyan tarif yok — bir filtreyi kaldırmayı dene.'},
+  newWeekKept:{en:'Planned — your own picks stayed (📌 {n})',tr:'Planlandı — kendi seçtiğin {n} öğün korundu (📌)'},
+  freshHelp:{en:'Replans the rest of today and the next 6 days. Meals already eaten today and ones you picked yourself (📌) stay.',tr:'Bugünün kalanını ve sonraki 6 günü yeniden planlar. Bugün yenmiş öğünler ve kendi seçtiklerin (📌) olduğu gibi kalır.'},
   choose:{en:'Choose',tr:'Seç'}, surprise:{en:'🎲 Surprise me',tr:'🎲 Rastgele seç'}, search:{en:'Search recipes…',tr:'Tarif ara…'},
   current:{en:'Current',tr:'Şu anki'}, notForMe:{en:'Didn\'t suit her',tr:'Ona uymadı'}, chosen:{en:'Updated',tr:'Güncellendi'},
   days:{en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],tr:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']},
@@ -846,14 +848,14 @@ const T = {
 
 // ---------- state ----------
 const KEY='bumpKitchen.v1';
-const DEF={theme:'auto',lang:'en',notes:{},skips:{},checks:{},hist:{},log:{},block:{},shopHide:{},custom:{},pantry:{},equip:{hob:true,oven:true,air:true,micro:true,blend:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,mildOnly:false,mealMins:30,due:'2027-02-23',birth:null,keepTests:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
+const DEF={theme:'auto',lang:'en',pins:{},notes:{},skips:{},checks:{},hist:{},log:{},block:{},shopHide:{},custom:{},pantry:{},equip:{hob:true,oven:true,air:true,micro:true,blend:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,mildOnly:false,mealMins:30,due:'2027-02-23',birth:null,keepTests:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
 S.settings=Object.assign(JSON.parse(JSON.stringify(DEF.settings)),S.settings||{});
 S.settings.times=Object.assign({},DEF.settings.times,S.settings.times||{});
 // ---------- family sync (Firebase) ----------
-const SHARED=['plan','dayTimes','votes','favs','shop','settings','custom','pantry','equip','checks','hist','log','block','shopHide','skips','notes'];
+const SHARED=['plan','dayTimes','votes','favs','shop','settings','custom','pantry','equip','checks','hist','log','block','shopHide','skips','notes','pins'];
 const HKEY='bumpKitchen.household';
 const BK=window.BK={synced:false,state:'connecting',push:null};
 BK.household=function(){
@@ -865,7 +867,7 @@ BK.household=function(){
   return c;
 };
 function sharedData(){const o={};for(const k of SHARED)o[k]=S[k];return JSON.parse(JSON.stringify(o))}
-function prune(){const lim=addDays(todayISO(),-14);for(const m of [S.plan,S.dayTimes,S.checks||{},S.skips||{}])for(const k of Object.keys(m))if(k<lim)delete m[k];const l2=addDays(todayISO(),-90);for(const k of Object.keys(S.log||{}))if(k<l2)delete S.log[k]}
+function prune(){const lim=addDays(todayISO(),-14);for(const m of [S.plan,S.dayTimes,S.checks||{},S.skips||{},S.pins||{}])for(const k of Object.keys(m))if(k<lim)delete m[k];const l2=addDays(todayISO(),-90);for(const k of Object.keys(S.log||{}))if(k<l2)delete S.log[k]}
 let pushT=null;
 // Edits made on this phone that the other phone may not have yet (e.g. made offline).
 const DKEY='bumpKitchen.edits';
@@ -878,7 +880,7 @@ function save(){prune();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e)
 function pushNow(){if(!BK.push||!BK.synced)return;const ed=getEdits();try{BK.push(sharedData()).catch(e=>{console.warn(e);try{localStorage.setItem(DKEY,JSON.stringify(ed))}catch(x){}});setDirty(false)}catch(e){console.warn(e)}}
 function mergeLocal(local){
   const ed=getEdits();
-  for(const k of ['plan','dayTimes','votes','favs','shop','custom','pantry','checks','hist','log','block','shopHide','skips','notes']){
+  for(const k of ['plan','dayTimes','votes','favs','shop','custom','pantry','checks','hist','log','block','shopHide','skips','notes','pins']){
     S[k]=Object.assign({},S[k]||{});
     if(ed[k]===true){S[k]=Object.assign(S[k],local[k]||{});continue}
     for(const sub of Object.keys(ed[k]||{})){
@@ -897,7 +899,7 @@ BK.remote=function(data,pending,fromCache){
   if(data){for(const k of SHARED){if(data[k]!==undefined&&data[k]!==null)S[k]=data[k]}
     if(local)mergeLocal(local);
     S.settings=Object.assign(JSON.parse(JSON.stringify(DEF.settings)),S.settings||{});S.settings.times=Object.assign({},DEF.settings.times,S.settings.times||{});
-    for(const k of ['plan','dayTimes','votes','favs','shop','custom','pantry','checks','hist','log','block','shopHide','skips','notes'])if(typeof S[k]!=='object'||!S[k])S[k]={};
+    for(const k of ['plan','dayTimes','votes','favs','shop','custom','pantry','checks','hist','log','block','shopHide','skips','notes','pins'])if(typeof S[k]!=='object'||!S[k])S[k]={};
     if(typeof S.equip!=='object'||!S.equip)S.equip=Object.assign({},DEF.equip);
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
   migrateVotes();
@@ -1059,7 +1061,7 @@ function openKitchen(keepScroll){
   h+=`<h3>${t('otherT')}</h3><div class="chips wrap">${xs.map(k=>`<button class="chip on" data-pan="${esc(k)}">${esc(k.slice(2))} ✕</button>`).join('')}</div>
   <div class="field"><input type="text" id="panX" placeholder="${t('otherPh')}" style="flex:1;width:auto"><button class="btn" data-act="panadd" style="padding:8px 14px">${t('add')}</button></div>
   <div style="display:grid;gap:8px;margin-top:14px">
-  <button class="btn primary" data-act="plankitchen">${t('planKitchen')}</button>
+  <button class="btn primary" data-act="plankitchen">${t('planKitchen')}</button><p class="small" style="margin:0">${t('freshHelp')}</p>
   ${S.settings.usePantry?`<button class="btn" data-act="pantryoff">${t('kitchenOff')}</button>`:''}
   <button class="btn sage" data-act="askclaude">${t('askClaude')}</button>
   <p class="small" id="askHelp" style="display:none">${t('askHelp')}</p>
@@ -1099,7 +1101,7 @@ function edSave(){
   const id=edCtx.id||newId();
   S.custom[id]=makeCustom({name,cat:$('#edCat').value,time:$('#edTime').value,ing:$('#edIng').value.split('\n'),steps:$('#edSteps').value.split('\n'),why:$('#edWhy').value},id);
   edit('custom',id);
-  if(edCtx.slot){ensure(edCtx.date);edit('plan',edCtx.date+'|'+edCtx.slot);S.plan[edCtx.date][edCtx.slot]=id}
+  if(edCtx.slot){ensure(edCtx.date);edit('plan',edCtx.date+'|'+edCtx.slot);S.plan[edCtx.date][edCtx.slot]=id;pin(edCtx.date,edCtx.slot,true)}
   save();toast(t('edSaved'));const back=edCtx.slot;edCtx=null;
   if(back)closeSheet();else openRecipe(id);
 }
@@ -1377,8 +1379,20 @@ function ensure(date){
   for(const s of SLOTS){if(!S.plan[date][s]||!rec(S.plan[date][s]))S.plan[date][s]=pick(date,s)}
   save();return S.plan[date];
 }
-function swap(date,slot){edit('plan',date+'|'+slot);const cur=S.plan[date][slot];S.plan[date][slot]=null;S.plan[date][slot]=pick(date,slot,[cur]);save();toast(t('swapped'))}
-function freshWeek(){const td=todayISO();for(let i=0;i<7;i++)edit('plan',addDays(td,i));for(let i=0;i<7;i++)delete S.plan[addDays(td,i)];for(let i=0;i<7;i++)ensure(addDays(td,i));save();render();toast(t('newWeekDone'))}
+function pin(d,s,on){S.pins=S.pins||{};const k=d+'|'+s;if(on)S.pins[k]=true;else delete S.pins[k];edit('pins',k)}
+function pinned(d,s){return !!(S.pins||{})[d+'|'+s]}
+function swap(date,slot){pin(date,slot,false);edit('plan',date+'|'+slot);const cur=S.plan[date][slot];S.plan[date][slot]=null;S.plan[date][slot]=pick(date,slot,[cur]);save();toast(t('swapped'))}
+function freshWeek(){
+  const td=todayISO(),nm=nowMin(),tm=times(td);let kept=0;
+  for(let i=0;i<7;i++){const d=addDays(td,i);S.plan[d]=S.plan[d]||{};
+    for(const s of SLOTS){
+      if(pinned(d,s)){kept++;continue}                       // chosen or written by hand
+      if(i===0&&S.plan[d][s]&&toMin(tm[s])<=nm)continue;     // already eaten today
+      edit('plan',d+'|'+s);S.plan[d][s]=null;
+    }}
+  for(let i=0;i<7;i++){const d=addDays(td,i);for(const s of SLOTS){if(!S.plan[d][s]||!rec(S.plan[d][s]))S.plan[d][s]=pick(d,s)}}
+  save();render();toast(kept?t('newWeekKept').replace('{n}',kept):t('newWeekDone'));
+}
 
 // ---------- timeline ----------
 const MAIN=['breakfast','lunch','dinner'];
@@ -1435,7 +1449,7 @@ function rToday(){
     if(e.k==='test'){h+=`<div class="ev k-test${past}"><div class="when">${when}</div><div class="testcard">🩸<div>${esc(e.title)}<small>${esc(e.sub)}</small></div></div></div>`;continue}
     const r=rec(e.rid);
     h+=`<div class="ev k-${e.k}${past}"><div class="when">${when}</div><div class="meal">
-      <button style="display:contents" data-open="${r.id}">${art(r)}<div class="info"><div class="k">${t(e.slot)}</div><div class="n">${esc(L(r.name))}</div><div class="m">${r.time?'⏱ '+r.time+' '+t('min'):''}${r.tags.includes('mild')?' · 👃':''}${S.favs[r.id]?' · ♥':''}${goodR(r)?' · 👍':''}</div></div></button>
+      <button style="display:contents" data-open="${r.id}">${art(r)}<div class="info"><div class="k">${t(e.slot)}</div><div class="n">${esc(L(r.name))}</div><div class="m">${r.time?'⏱ '+r.time+' '+t('min'):''}${r.tags.includes('mild')?' · 👃':''}${S.favs[r.id]?' · ♥':''}${goodR(r)?' · 👍':''}${pinned(viewDate,e.slot)?' · 📌':''}</div></div></button>
       <div class="btns"><button class="swap" data-dice="${viewDate}|${e.slot}" aria-label="random">🎲</button><button class="swap" data-pick="${viewDate}|${e.slot}" aria-label="choose">☰</button></div></div>${e.testAt!==null&&(viewDate<todayISO()||(isToday&&nm>=e.testAt))?checkRow(viewDate,e.slot,r.id,e.testAt):''}</div>`;
   }
   h+='</div>';
@@ -1447,10 +1461,10 @@ function rWeek(){
     const d=addDays(td,i),p=ensure(d),lb=label(d);
     h+=`<div class="day"><div class="dh"><strong>${lb.rel||lb.short}</strong><small>${lb.long}</small></div>`;
     for(const s of SLOTS){if(!slotOn(s))continue;if(skipped(d,s)){h+=`<div class="row"><span class="e">⏭️</span><span class="tx"><small>${t(s)}</small><span style="color:var(--muted)">${t('skippedToday')}</span></span><button class="sw" data-unskip="${d}|${s}">↺</button></div>`;continue}const r=rec(p[s]);
-      h+=`<div class="row"><span class="e">${r.emoji}</span><button class="tx" data-open="${r.id}"><small>${t(s)}</small><span>${esc(L(r.name))}</span></button><button class="sw" data-dice="${d}|${s}">🎲</button><button class="sw" data-pick="${d}|${s}">☰</button></div>`}
+      h+=`<div class="row"><span class="e">${r.emoji}</span><button class="tx" data-open="${r.id}"><small>${t(s)}${pinned(d,s)?' · 📌':''}</small><span>${esc(L(r.name))}</span></button><button class="sw" data-dice="${d}|${s}">🎲</button><button class="sw" data-pick="${d}|${s}">☰</button></div>`}
     h+='</div>';
   }
-  h+=`<button class="btn full" style="width:100%" data-act="fresh">${t('newWeek')}</button>`;
+  h+=`<button class="btn full" style="width:100%" data-act="fresh">${t('newWeek')}</button><p class="small" style="text-align:center">${t('freshHelp')}</p>`;
   $('#main').innerHTML=h;
 }
 function getFilters(){if(!Array.isArray(S.filters))S.filters=(S.filter&&S.filter!=='all')?[S.filter]:[];return S.filters}
@@ -1680,7 +1694,7 @@ document.addEventListener('click',e=>{
   if(d.open){openRecipe(d.open);return}
   if(d.dice){const [dt,sl]=d.dice.split('|');swap(dt,sl);render();return}
   if(d.pick){const [dt,sl]=d.pick.split('|');openPicker(dt,sl);return}
-  if(d.choose){const {date,slot}=pickCtx;edit('plan',date+'|'+slot);S.plan[date][slot]=d.choose;save();closeSheet();toast(t('chosen'));return}
+  if(d.choose){const {date,slot}=pickCtx;edit('plan',date+'|'+slot);S.plan[date][slot]=d.choose;pin(date,slot,true);save();closeSheet();toast(t('chosen'));return}
   if(d.act==='surprise'){const {date,slot}=pickCtx;swap(date,slot);closeSheet();return}
   if(d.filter){const F=getFilters();if(d.filter==='all')S.filters=[];else{const i=F.indexOf(d.filter);if(i>=0)F.splice(i,1);else F.push(d.filter)}save();render();return}
   if(d.rec){bump(openId,d.rec==='1'?'u':'d',1);save();toast(t('thanks'));openRecipe(openId);return}
