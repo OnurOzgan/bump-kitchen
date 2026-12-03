@@ -774,7 +774,8 @@ const T = {
   finishedNow:{en:'🍽️ I\'ve just finished eating — remind me to test',tr:'🍽️ Yemeği bitirdim — ölçümü hatırlat'},
   mealLen:{en:'My meals usually take',tr:'Yemeklerim genelde sürer'}, mealLenHelp:{en:'Used to place the planned test times; the button above uses the actual time you tap it.',tr:'Planlanan ölçüm saatlerini yerleştirmek için kullanılır; yukarıdaki düğme ise dokunduğun gerçek anı kullanır.'},
   fromHelp:{en:'Use whatever the diabetes team told you — and do it the same way every time so readings can be compared.',tr:'Diyabet ekibi ne dediyse onu kullan — ve ölçümler karşılaştırılabilsin diye her seferinde aynı şekilde yap.'},
-  scHelp:{en:'This phone only — must match the shortcut\'s name in the Shortcuts app on this phone.',tr:'Sadece bu telefon için — bu telefondaki Kestirmeler uygulamasındaki adla birebir aynı olmalı.'}, scSaved:{en:'Saved for this phone',tr:'Bu telefon için kaydedildi'},
+  scHelp:{en:'This phone only — must match the shortcut\'s name in the Shortcuts app on this phone.',tr:'Sadece bu telefon için — bu telefondaki Kestirmeler uygulamasındaki adla birebir aynı olmalı.'}, scSaved:{en:'Saved — now make sure the shortcut is called "{n}" in the Shortcuts app',tr:'Kaydedildi — şimdi Kestirmeler uygulamasındaki kestirmenin adının "{n}" olduğundan emin ol'},
+  scWarn:{en:'Changing this name does NOT rename the shortcut. It must match the shortcut\'s name in the Shortcuts app on this phone exactly, otherwise "Set alarms" will say the shortcut can\'t be found. Only change it if your shortcut has a different name (e.g. "Bump Alarms 1"). This setting is for this phone only.',tr:'Bu adı değiştirmek kestirmenin adını DEĞİŞTİRMEZ. Bu telefondaki Kestirmeler uygulamasındaki kestirmenin adıyla birebir aynı olmalı; yoksa "Alarmları kur" kestirmenin bulunamadığını söyler. Sadece kestirmenin adı farklıysa değiştir (ör. "Bump Alarms 1"). Bu ayar sadece bu telefon içindir.'},
   choose:{en:'Choose',tr:'Seç'}, surprise:{en:'🎲 Surprise me',tr:'🎲 Rastgele seç'}, search:{en:'Search recipes…',tr:'Tarif ara…'},
   current:{en:'Current',tr:'Şu anki'}, notForMe:{en:'Didn\'t suit her',tr:'Ona uymadı'}, chosen:{en:'Updated',tr:'Güncellendi'},
   days:{en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],tr:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']},
@@ -1462,8 +1463,8 @@ let resetArmed=false;
 function openSettings(){
   const st=S.settings,tm=st.times;openId=null;sheetMode='settings';
   const tf=(k)=>`<div class="field"><label>${k==='fast'?t('fast'):t(k)}</label><input type="time" value="${tm[k]}" data-set-time="${k}"></div>`;
-  const guide={en:`<ol><li>Open the <b>Shortcuts</b> app → tap <b>+</b> → name it exactly <code>${esc(scName())}</code>.</li><li>Tap the <b>ⓘ</b> (or ⌄ next to the name) → turn on <b>Show in Share Sheet</b> and set input to <b>Text</b>.</li><li>Add the action <b>Split Text</b>: split <i>Shortcut Input</i> by <b>New Lines</b>.</li><li>Add <b>Repeat with Each</b> item in <i>Split Text</i>.</li><li>Inside the repeat add <b>Get Dates from Input</b> → input: <i>Repeat Item</i>.</li><li>Then add <b>Create Alarm</b> (Clock) → time: <i>Dates</i>, label: "Bump Kitchen".</li><li>Done. Now "Set alarms" in this app sends the day's times and the alarms appear in the Clock app.</li></ol><p class="small">Alarms stay in the Clock app after they ring (switched off); swipe to delete old ones now and then.</p>`,
-    tr:`<ol><li><b>Kestirmeler</b> uygulamasını aç → <b>+</b>'ya dokun → adını tam olarak <code>${esc(scName())}</code> yap.</li><li><b>ⓘ</b>'ye (veya adın yanındaki ⌄) dokun → <b>Paylaşma Sayfasında Göster</b>'i aç, girdiyi <b>Metin</b> yap.</li><li><b>Metni Böl</b> eylemini ekle: <i>Kestirme Girdisi</i>'ni <b>Yeni Satırlar</b>'a göre böl.</li><li><b>Her Biriyle Yinele</b> ekle (<i>Bölünmüş Metin</i>).</li><li>Yinelemenin içine <b>Girdiden Tarihleri Al</b> ekle → girdi: <i>Yineleme Öğesi</i>.</li><li>Sonra <b>Alarm Oluştur</b> (Saat) ekle → saat: <i>Tarihler</i>, etiket: "Bump Kitchen".</li><li>Bitti. Artık uygulamadaki "Alarmları kur" günün saatlerini gönderir, alarmlar Saat uygulamasında görünür.</li></ol><p class="small">Alarmlar çaldıktan sonra Saat uygulamasında kapalı olarak kalır; arada bir eskileri kaydırıp silmek gerekir.</p>`};
+  const guide={en:`<ol><li>Open the <b>Shortcuts</b> app → tap <b>+</b> → name it exactly <code>${esc(scName())}</code>.</li><li>Tap the <b>ⓘ</b> (or ⌄ next to the name) → turn on <b>Show in Share Sheet</b> and set input to <b>Text</b>.</li><li>Add the action <b>Split Text</b>: split <i>Shortcut Input</i> by <b>New Lines</b>.</li><li>Add <b>Repeat with Each</b> item in <i>Split Text</i>.</li><li>Inside the repeat add <b>Get Dates from Input</b> → input: <i>Repeat Item</i>.</li><li>Then add <b>Create Alarm</b> (may be called <i>Add Alarm</i> or <i>Create an Alarm</i>; Clock) → time: <i>Dates</i>, label: "Bump Kitchen".</li><li>Done. Now "Set alarms" in this app sends the day's times and the alarms appear in the Clock app.</li></ol><p class="small">Alarms stay in the Clock app after they ring (switched off). To clear them in one go, make a second shortcut: <b>Find Alarms</b> where Label is "Bump Kitchen" → <b>Delete Alarms</b>.</p>`,
+    tr:`<ol><li><b>Kestirmeler</b> uygulamasını aç → <b>+</b>'ya dokun → adını tam olarak <code>${esc(scName())}</code> yap.</li><li><b>ⓘ</b>'ye (veya adın yanındaki ⌄) dokun → <b>Paylaşma Sayfasında Göster</b>'i aç, girdiyi <b>Metin</b> yap.</li><li><b>Metni Böl</b> eylemini ekle: <i>Kestirme Girdisi</i>'ni <b>Yeni Satırlar</b>'a göre böl.</li><li><b>Her Biriyle Yinele</b> ekle (<i>Bölünmüş Metin</i>).</li><li>Yinelemenin içine <b>Girdiden Tarihleri Al</b> ekle → girdi: <i>Yineleme Öğesi</i>.</li><li>Sonra <b>Alarm Oluştur</b> (adı <i>Create an Alarm</i> / <i>Add Alarm</i> da olabilir; Saat) ekle → saat: <i>Tarihler</i>, etiket: "Bump Kitchen".</li><li>Bitti. Artık uygulamadaki "Alarmları kur" günün saatlerini gönderir, alarmlar Saat uygulamasında görünür.</li></ol><p class="small">Alarmlar çaldıktan sonra Saat uygulamasında kapalı olarak kalır. Hepsini tek seferde silmek için ikinci bir kestirme yap: <b>Alarmları Bul</b> (Etiket = "Bump Kitchen") → <b>Alarmları Sil</b>.</p>`};
   let h=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('settings')}</h2>
   <h3>${t('pregT')}</h3>
   <div class="field"><label>${t('dueL')}</label><input type="date" value="${st.due||''}" data-set-due></div>
@@ -1481,9 +1482,11 @@ function openSettings(){
   <h3>${t('alarmsFor')}</h3>
   <div class="field"><label>${t('aTests')}</label><input type="checkbox" data-set-bool="alarmTests" ${st.alarmTests?'checked':''}></div>
   <div class="field"><label>${t('aMeals')}</label><input type="checkbox" data-set-bool="alarmMeals" ${st.alarmMeals?'checked':''}></div>
-  <div class="field"><label>${t('scName')}</label><input type="text" value="${esc(scName())}" data-set-sc></div><p class="small" style="margin-top:-2px">${t('scHelp')}</p>
+  
   <h3>${t('syncTitle')}</h3><div id="syncBox"></div>
-  <details><summary>${t('setupTitle')}</summary>${L(guide)}</details>
+  <details ${scName()!=='Bump Alarms'?'open':''}><summary>${t('setupTitle')}</summary>${L(guide)}
+  <div class="field"><label>${t('scName')}</label><input type="text" value="${esc(scName())}" data-set-sc></div>
+  <div class="note" id="scWarn">⚠️ ${t('scWarn')}</div></details>
   <button class="btn" style="width:100%;color:var(--rose)" data-act="reset">${t('reset')}</button></div>`;
   $('#sheetIn').innerHTML=h;$('#sheet').classList.add('open');renderSyncBox();
 }
@@ -1608,7 +1611,7 @@ document.addEventListener('change',e=>{
   if(d.setGap!==undefined){edit('settings');S.settings.gap=+el.value;save();return}
   if(d.setFrom!==undefined){edit('settings');S.settings.fromStart=el.value==='1';save();openSettings();return}
   if(d.setMeallen!==undefined){edit('settings');S.settings.mealMins=+el.value;save();return}
-  if(d.setSc!==undefined){try{localStorage.setItem('bumpKitchen.sc',el.value.trim()||'Bump Alarms')}catch(e){}toast(t('scSaved'));return}
+  if(d.setSc!==undefined){const v=el.value.trim()||'Bump Alarms';try{localStorage.setItem('bumpKitchen.sc',v)}catch(e){}toast(t('scSaved').replace('{n}',v));return}
 });
 BK.household();
 migrateVotes();
