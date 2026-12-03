@@ -182,6 +182,7 @@ code{background:var(--bg);border-radius:6px;padding:1px 5px;font-size:13.5px}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div class="toast" id="toast"></div>
 <input type="file" id="photoIn" accept="image/*" hidden>
+<input type="file" id="restoreIn" accept="application/json,.json" hidden>
 
 <script>try{const s=JSON.parse(localStorage.getItem('bumpKitchen.v1')||'{}');const t=s.theme||'auto';if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <script>
@@ -781,6 +782,12 @@ const T = {
   scHelp:{en:'This phone only — must match the shortcut\'s name in the Shortcuts app on this phone.',tr:'Sadece bu telefon için — bu telefondaki Kestirmeler uygulamasındaki adla birebir aynı olmalı.'}, scSaved:{en:'Saved — now make sure the shortcut is called "{n}" in the Shortcuts app',tr:'Kaydedildi — şimdi Kestirmeler uygulamasındaki kestirmenin adının "{n}" olduğundan emin ol'},
   scWarn:{en:'Changing this name does NOT rename the shortcut. It must match the shortcut\'s name in the Shortcuts app on this phone exactly, otherwise "Set alarms" will say the shortcut can\'t be found. Only change it if your shortcut has a different name (e.g. "Bump Alarms 1"). This setting is for this phone only.',tr:'Bu adı değiştirmek kestirmenin adını DEĞİŞTİRMEZ. Bu telefondaki Kestirmeler uygulamasındaki kestirmenin adıyla birebir aynı olmalı; yoksa "Alarmları kur" kestirmenin bulunamadığını söyler. Sadece kestirmenin adı farklıysa değiştir (ör. "Bump Alarms 1"). Bu ayar sadece bu telefon içindir.'},
   eatJust:{en:'Something else — just remind me in 2 hours',tr:'Başka bir şey — sadece 2 saat sonra hatırlat'},
+  calToggle:{en:'Show "Add to Calendar" on Today (this phone)',tr:'Bugün ekranında "Takvime ekle" görünsün (bu telefon)'},
+  backupT:{en:'Backup',tr:'Yedekleme'}, backupSub:{en:'Saves your plans, own recipes, notes, kitchen and readings history as a file you can keep in Files or iCloud. Photos are not included.',tr:'Planlarınızı, kendi tariflerinizi, notları, mutfağı ve ölçüm geçmişini bir dosya olarak kaydeder; Dosyalar\'a ya da iCloud\'a koyabilirsin. Fotoğraflar dahil değildir.'},
+  backupBtn:{en:'💾 Save a backup',tr:'💾 Yedek al'}, restoreBtn:{en:'↩️ Restore from a backup',tr:'↩️ Yedekten geri yükle'},
+  backupDone:{en:'Backup ready — choose "Save to Files"',tr:'Yedek hazır — "Dosyalar\'a Kaydet"i seç'}, restoreBad:{en:'That file isn\'t a Bump Kitchen backup',tr:'Bu dosya bir Bump Kitchen yedeği değil'},
+  restoreQ:{en:'Restore the backup from {d}? This replaces the current plans, recipes and history on both phones.',tr:'{d} tarihli yedek geri yüklensin mi? Bu, iki telefondaki mevcut planların, tariflerin ve geçmişin yerine geçer.'},
+  restoreYes:{en:'Yes, restore',tr:'Evet, geri yükle'}, restoreDone:{en:'Backup restored',tr:'Yedek geri yüklendi'},
   choose:{en:'Choose',tr:'Seç'}, surprise:{en:'🎲 Surprise me',tr:'🎲 Rastgele seç'}, search:{en:'Search recipes…',tr:'Tarif ara…'},
   current:{en:'Current',tr:'Şu anki'}, notForMe:{en:'Didn\'t suit her',tr:'Ona uymadı'}, chosen:{en:'Updated',tr:'Güncellendi'},
   days:{en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],tr:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']},
@@ -1241,6 +1248,35 @@ function postnatalCard(){
   return `<div class="tip warn"><h4>🩸 ${t('pnTitle')}</h4><p>${state}</p><p class="small">${t('pnMore')}</p></div>`;
 }
 
+// ---------- calendar button visibility (per phone) ----------
+function showCal(){try{return localStorage.getItem('bumpKitchen.cal')==='1'}catch(e){return false}}
+
+// ---------- backup & restore ----------
+function backup(){
+  const data={app:'bump-kitchen',version:1,saved:new Date().toISOString(),data:sharedData()};
+  const name='bump-kitchen-backup-'+todayISO()+'.json';
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
+  try{const f=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});toast(t('backupDone'));return}}catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast(t('backupDone'));
+}
+let pendingRestore=null;
+document.getElementById('restoreIn').addEventListener('change',e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  f.text().then(txt=>{let o;try{o=JSON.parse(txt)}catch(x){o=null}
+    if(!o||o.app!=='bump-kitchen'||!o.data){toast(t('restoreBad'));return}
+    pendingRestore=o;sheetMode='restore';openId=null;
+    $('#sheetIn').innerHTML=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('restoreBtn')}</h2><div class="note">⚠️ ${t('restoreQ').replace('{d}',fmtD(String(o.saved).slice(0,10)))}</div><button class="btn primary" style="width:100%" data-act="restoreyes">${t('restoreYes')}</button></div>`;
+    $('#sheet').classList.add('open');$('#sheetIn').scrollTop=0;
+  });
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="restoreyes"]');if(!b||!pendingRestore)return;
+  const d=pendingRestore.data;pendingRestore=null;
+  for(const k of SHARED){if(d[k]!==undefined&&d[k]!==null){S[k]=d[k];edit(k)}}
+  S.settings=Object.assign(JSON.parse(JSON.stringify(DEF.settings)),S.settings||{});S.settings.times=Object.assign({},DEF.settings.times,S.settings.times||{});
+  save();pushNow();toast(t('restoreDone'));closeSheet();
+});
+
 let viewDate=todayISO();
 
 // ---------- photos ----------
@@ -1339,7 +1375,7 @@ function rToday(){
   h+=pregChip();
   h+=postnatalCard();
   h+=nextCard();
-  h+=`<div class="actions"><button class="btn primary" data-act="alarms">${t('setAlarms')}</button><button class="btn" data-act="cal">${t('addCal')}</button>${isToday?`<button class="btn sage full" data-act="eating">${S.settings.fromStart?t('eatingNow'):t('finishedNow')}</button>`:''}</div>`;
+  h+=`<div class="actions"><button class="btn primary ${showCal()?'':'full'}" data-act="alarms">${t('setAlarms')}</button>${showCal()?`<button class="btn" data-act="cal">${t('addCal')}</button>`:''}${isToday?`<button class="btn sage full" data-act="eating">${S.settings.fromStart?t('eatingNow'):t('finishedNow')}</button>`:''}</div>`;
   h+=`<button class="chip ${S.settings.mildOnly?'on':''}" style="margin:0 0 10px" data-act="mild">${S.settings.mildOnly?'✓ ':''}${t('mildToggle')}</button>`;
   let hs=false;try{hs=localStorage.getItem('bumpKitchen.hint')==='1'}catch(e){}
   if(!hs)h+=`<p class="sub">${t('allPlans')} <button class="small" data-act="hidehint" style="text-decoration:underline">${t('hintHide')}</button></p>`;
@@ -1493,7 +1529,11 @@ function openSettings(){
   <div class="field"><label>${t('aTests')}</label><input type="checkbox" data-set-bool="alarmTests" ${st.alarmTests?'checked':''}></div>
   <div class="field"><label>${t('aMeals')}</label><input type="checkbox" data-set-bool="alarmMeals" ${st.alarmMeals?'checked':''}></div>
   
+  <div class="field"><label>${t('calToggle')}</label><input type="checkbox" data-set-cal ${showCal()?'checked':''}></div>
   <h3>${t('syncTitle')}</h3><div id="syncBox"></div>
+  <h3>💾 ${t('backupT')}</h3><p class="small" style="margin:-4px 0 8px">${t('backupSub')}</p>
+  <button class="btn sage" style="width:100%" data-act="backup">${t('backupBtn')}</button>
+  <button class="btn" style="width:100%;margin-top:8px" data-act="restore">${t('restoreBtn')}</button>
   <details ${scName()!=='Bump Alarms'?'open':''}><summary>${t('setupTitle')}</summary>${L(guide)}
   <div class="field"><label>${t('scName')}</label><input type="text" value="${esc(scName())}" data-set-sc></div>
   <div class="note" id="scWarn">⚠️ ${t('scWarn')}</div></details>
@@ -1572,6 +1612,8 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-open]');if(!b)return;const d=b.dataset;
   if(kitchenClick(d,b))return;
   if(d.check){setCheck(d.check);return}
+  if(d.act==='backup'){backup();return}
+  if(d.act==='restore'){$('#restoreIn').click();return}
   if(d.act==='noteedit'){$('#noteEdit').style.display='block';const v=$('#noteView');if(v)v.style.display='none';$('#noteTa').focus();return}
   if(d.act==='notesave'){const v=$('#noteTa').value.trim();S.notes=S.notes||{};if(v)S.notes[openId]=v;else delete S.notes[openId];edit('notes',openId);save();toast(t('noteSaved'));openRecipe(openId);return}
   if(d.skip){S.skips=S.skips||{};S.skips[d.skip]=true;edit('skips',d.skip);save();closeSheet();toast(t('skipDone'));return}
@@ -1635,6 +1677,7 @@ document.addEventListener('change',e=>{
   if(d.setDue!==undefined){edit('settings');S.settings.due=el.value||null;save();return}
   if(d.setBirth!==undefined){edit('settings');S.settings.birth=el.value||todayISO();save();return}
   if(d.setSlot!==undefined){edit('settings');const s=d.setSlot;if(s==='snack3'){S.settings.snack3=el.checked}else{S.settings.slotsOff=Object.assign({},S.settings.slotsOff||{});if(el.checked)delete S.settings.slotsOff[s];else S.settings.slotsOff[s]=true}save();openSettings();return}
+  if(d.setCal!==undefined){try{localStorage.setItem('bumpKitchen.cal',el.checked?'1':'0')}catch(e){}return}
   if(d.setTheme!==undefined){S.theme=el.value;save();applyTheme();return}
   if(d.setGap!==undefined){edit('settings');S.settings.gap=+el.value;save();return}
   if(d.setFrom!==undefined){edit('settings');S.settings.fromStart=el.value==='1';save();openSettings();return}
