@@ -772,7 +772,11 @@ const T = {
   mainOffWarn:{en:'A main meal is switched off. Regular main meals are usually recommended with gestational diabetes — worth checking with the diabetes team or dietitian.',tr:'Bir ana öğün kapalı. Gebelik şekerinde genelde düzenli ana öğünler öneriliyor — diyabet ekibine ya da diyetisyene danışmakta fayda var.'},
   ourVersion:{en:'Our version',tr:'Bizim versiyonumuz'}, notePh:{en:'What did you change? e.g. tinned tomatoes instead of paste; cumin, thyme, pul biber',tr:'Neyi değiştirdiniz? ör. salça yerine konserve domates; kimyon, kekik, pul biber'}, noteSaved:{en:'Note saved',tr:'Not kaydedildi'},
   finishedNow:{en:'🍽️ I\'ve just finished eating — remind me to test',tr:'🍽️ Yemeği bitirdim — ölçümü hatırlat'},
-  mealLen:{en:'My meals usually take',tr:'Yemeklerim genelde sürer'}, mealLenHelp:{en:'Used to place the planned test times; the button above uses the actual time you tap it.',tr:'Planlanan ölçüm saatlerini yerleştirmek için kullanılır; yukarıdaki düğme ise dokunduğun gerçek anı kullanır.'},
+  whichMeal:{en:'Which meal is this?',tr:'Hangi öğün?'}, eatTitle:{en:'Test reminder',tr:'Ölçüm hatırlatma'},
+  eatMoved:{en:'{meal} updated to {s} · test at {t}',tr:'{meal} saati {s} olarak güncellendi · ölçüm {t}'},
+  eatOld:{en:'You set alarms earlier today, so the old {o} test alarm is still in the Clock app. Delete it there after setting the new one.',tr:'Bugün daha önce alarm kurdun; eski {o} ölçüm alarmı hâlâ Saat uygulamasında. Yenisini kurduktan sonra eskisini oradan sil.'},
+  eatGo:{en:'⏰ Set alarm for {t}',tr:'⏰ {t} için alarm kur'},
+  mealLen:{en:'My meals usually take',tr:'Yemeklerim genelde sürer'}, mealLenHelp:{en:'Used to place the planned test times. The button on the Today page uses the moment you tap it and updates that meal\'s time.',tr:'Planlanan ölçüm saatlerini yerleştirmek için kullanılır. Bugün sayfasındaki düğme ise dokunduğun anı kullanır ve o öğünün saatini günceller.'},
   fromHelp:{en:'Use whatever the diabetes team told you — and do it the same way every time so readings can be compared.',tr:'Diyabet ekibi ne dediyse onu kullan — ve ölçümler karşılaştırılabilsin diye her seferinde aynı şekilde yap.'},
   scHelp:{en:'This phone only — must match the shortcut\'s name in the Shortcuts app on this phone.',tr:'Sadece bu telefon için — bu telefondaki Kestirmeler uygulamasındaki adla birebir aynı olmalı.'}, scSaved:{en:'Saved — now make sure the shortcut is called "{n}" in the Shortcuts app',tr:'Kaydedildi — şimdi Kestirmeler uygulamasındaki kestirmenin adının "{n}" olduğundan emin ol'},
   scWarn:{en:'Changing this name does NOT rename the shortcut. It must match the shortcut\'s name in the Shortcuts app on this phone exactly, otherwise "Set alarms" will say the shortcut can\'t be found. Only change it if your shortcut has a different name (e.g. "Bump Alarms 1"). This setting is for this phone only.',tr:'Bu adı değiştirmek kestirmenin adını DEĞİŞTİRMEZ. Bu telefondaki Kestirmeler uygulamasındaki kestirmenin adıyla birebir aynı olmalı; yoksa "Alarmları kur" kestirmenin bulunamadığını söyler. Sadece kestirmenin adı farklıysa değiştir (ör. "Bump Alarms 1"). Bu ayar sadece bu telefon içindir.'},
@@ -1140,7 +1144,7 @@ setCheck=function(spec){
   const rid=(S.plan[date]||{})[slot];
   if(prev&&prev.rid&&prev.rid!=='out')bump(prev.rid,prev.v===1?'u':'d',-1);
   edit('log',k);
-  if(val){S.log[k]={v:val,rid:rid||null};if(rid&&rid!=='out')bump(rid,val===1?'u':'d',1)}else delete S.log[k];
+  if(val){S.log[k]={v:val,rid:rid||null,at:(times(date)[slot]||null)};if(rid&&rid!=='out')bump(rid,val===1?'u':'d',1)}else delete S.log[k];
   save();if(val)toast(t('thanks'));render();
 };
 
@@ -1520,7 +1524,23 @@ function setAlarms(){const l=alarmList(viewDate);if(!l.length){toast(t('noAlarms
 function alarmGo(){const sel=[...document.querySelectorAll('[data-alarm]')].filter(x=>x.checked).map(x=>+x.dataset.alarm);if(!sel.length){toast(t('alarmNone'));return}
   const log=alarmLog();const n=new Date();log[viewDate]=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');const lim=addDays(todayISO(),-7);for(const k of Object.keys(log))if(k<lim)delete log[k];try{localStorage.setItem(AKEY,JSON.stringify(log))}catch(e){}
   closeSheet();runShortcut(sel.map(ampm))}
-function eatingNow(){const m=nowMin()+S.settings.gap;toast(t('eatSet').replace('{t}',toHM(m)));setTimeout(()=>runShortcut([ampm(m)]),700)}
+// "I'm eating now / finished": move that meal's time in today's plan, then set one alarm for the test
+function eatOptions(){const td=todayISO(),nm=nowMin(),tm=times(td);return MAIN.filter(s=>slotOn(s)&&!skipped(td,s)).map(s=>({s,d:Math.abs(toMin(tm[s])-nm)})).sort((a,b)=>a.d-b.d)}
+function eatingNow(){const c=eatOptions();
+  if(!c.length){const m=nowMin()+S.settings.gap;toast(t('eatSet').replace('{t}',toHM(m)));setTimeout(()=>runShortcut([ampm(m)]),700);return}
+  if(c[0].d<=120&&(c.length<2||c[1].d-c[0].d>=30)){eatApply(c[0].s);return}
+  const tm=times(todayISO());sheetMode='eat';openId=null;
+  $('#sheetIn').innerHTML=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('whichMeal')}</h2><div style="display:grid;gap:8px">${c.map(x=>`<button class="btn" data-eatslot="${x.s}">${t(x.s)} · ${tm[x.s]}</button>`).join('')}</div></div>`;
+  $('#sheet').classList.add('open');$('#sheetIn').scrollTop=0}
+function eatApply(s){const td=todayISO(),st=S.settings,extra=st.fromStart?0:(st.mealMins||30),nm=nowMin();
+  const oldTest=toMin(times(td)[s])+st.gap+extra,start=Math.max(0,nm-extra),m=nm+st.gap;
+  edit('dayTimes',td);S.dayTimes[td]=S.dayTimes[td]||{};S.dayTimes[td][s]=toHM(start);save();
+  const msg=t('eatMoved').replace('{meal}',t(s)).replace('{s}',toHM(start)).replace('{t}',toHM(m));
+  const old=alarmLog()[td]&&st.alarmTests&&oldTest>nm&&Math.abs(oldTest-m)>=5;
+  if(old){sheetMode='eat';openId=null;
+    $('#sheetIn').innerHTML=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('eatTitle')}</h2><p style="font-size:15px">${esc(msg)}</p><div class="note">${t('eatOld').replace('{o}',toHM(oldTest))}</div><button class="btn primary" style="width:100%" data-eatgo="${m}">${t('eatGo').replace('{t}',toHM(m))}</button></div>`;
+    $('#sheet').classList.add('open');$('#sheetIn').scrollTop=0;render();return}
+  render();toast(msg);setTimeout(()=>runShortcut([ampm(m)]),1200)}
 function calendar(){
   const ev=timeline(viewDate),d=viewDate.replace(/-/g,'');
   const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
@@ -1554,6 +1574,8 @@ document.addEventListener('click',e=>{
   if(d.act==='hidehint'){try{localStorage.setItem('bumpKitchen.hint','1')}catch(e){}render();return}
   if(d.tab){S.tab=d.tab;if(d.tab==='today')viewDate=todayISO();save();render();window.scrollTo(0,0);return}
   if(d.day){viewDate=addDays(viewDate,+d.day);render();return}
+  if(d.eatslot){closeSheet();eatApply(d.eatslot);return}
+  if(d.eatgo){closeSheet();runShortcut([ampm(+d.eatgo)]);return}
   if(d.open){openRecipe(d.open);return}
   if(d.dice){const [dt,sl]=d.dice.split('|');swap(dt,sl);render();return}
   if(d.pick){const [dt,sl]=d.pick.split('|');openPicker(dt,sl);return}
