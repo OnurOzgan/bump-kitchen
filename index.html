@@ -770,7 +770,8 @@ const T = {
   equipT:{en:'I can cook with',tr:'Pişirme imkânlarım'}, eq_hob:{en:'Hob',tr:'Ocak'}, eq_oven:{en:'Oven',tr:'Fırın'}, eq_air:{en:'Air fryer',tr:'Airfryer'}, eq_micro:{en:'Microwave',tr:'Mikrodalga'},
   g_v:{en:'Vegetables',tr:'Sebzeler'}, g_f:{en:'Fruit',tr:'Meyve'}, g_s:{en:'Pulses, nuts & other',tr:'Baklagil, kuruyemiş & diğer'},
   otherT:{en:'Something else?',tr:'Başka bir şey?'}, otherPh:{en:'e.g. sweet potato',tr:'ör. tatlı patates'}, add:{en:'Add',tr:'Ekle'},
-  planKitchen:{en:'✨ Plan the week with my kitchen',tr:'✨ Haftayı mutfağıma göre planla'}, kitchenOn:{en:'🧺 Plans favour what\'s in your kitchen',tr:'🧺 Plan, mutfağında olanlara göre yapılıyor'}, kitchenOff:{en:'Stop planning from my kitchen',tr:'Planı mutfağa göre yapmayı bırak'},
+  planKitchen:{en:'✨ Plan the week with my kitchen',tr:'✨ Haftayı mutfağıma göre planla'}, strictL:{en:'Only plan with what\'s at home',tr:'Sadece evdekilerle planla'}, strictHelp:{en:'On: only recipes you can make with what\'s ticked (if none fit, the closest one). Off: recipes with what you have are just more likely, so there\'s more variety.',tr:'Açık: sadece işaretli malzemelerle yapılabilen tarifler (hiçbiri uymazsa en yakını). Kapalı: evdekilerle yapılanlar sadece daha sık seçilir, çeşit daha fazla olur.'}, kitchenStrict:{en:'🧺 Plans use only what\'s in your kitchen',tr:'🧺 Plan sadece mutfağındakilerle yapılıyor'},
+  kitchenOn:{en:'🧺 Plans favour what\'s in your kitchen',tr:'🧺 Plan, mutfağında olanlara göre yapılıyor'}, kitchenOff:{en:'Stop planning from my kitchen',tr:'Planı mutfağa göre yapmayı bırak'},
   askClaude:{en:'🤖 Ask Claude for new recipes',tr:'🤖 Claude\'dan yeni tarif iste'},
   askHelp:{en:'A request with your ingredients was copied. Open the Claude app, paste it and send. Then copy Claude\'s answer and tap "Paste recipe" below.',tr:'Malzemelerinle bir istek kopyalandı. Claude uygulamasını aç, yapıştırıp gönder. Sonra Claude\'un cevabını kopyala ve aşağıdaki "Tarif yapıştır"a dokun.'},
   pasteRecipe:{en:'📋 Paste recipe from Claude',tr:'📋 Claude\'dan tarif yapıştır'}, clearKitchen:{en:'Clear my kitchen list',tr:'Mutfak listemi temizle'},
@@ -848,7 +849,7 @@ const T = {
 
 // ---------- state ----------
 const KEY='bumpKitchen.v1';
-const DEF={theme:'auto',lang:'en',pins:{},notes:{},skips:{},checks:{},hist:{},log:{},block:{},shopHide:{},custom:{},pantry:{},equip:{hob:true,oven:true,air:true,micro:true,blend:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,mildOnly:false,mealMins:30,due:'2027-02-23',birth:null,keepTests:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
+const DEF={theme:'auto',lang:'en',pins:{},notes:{},skips:{},checks:{},hist:{},log:{},block:{},shopHide:{},custom:{},pantry:{},equip:{hob:true,oven:true,air:true,micro:true,blend:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,strictPantry:false,mildOnly:false,mealMins:30,due:'2027-02-23',birth:null,keepTests:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
@@ -1061,6 +1062,7 @@ function openKitchen(keepScroll){
   h+=`<h3>${t('otherT')}</h3><div class="chips wrap">${xs.map(k=>`<button class="chip on" data-pan="${esc(k)}">${esc(k.slice(2))} ✕</button>`).join('')}</div>
   <div class="field"><input type="text" id="panX" placeholder="${t('otherPh')}" style="flex:1;width:auto"><button class="btn" data-act="panadd" style="padding:8px 14px">${t('add')}</button></div>
   <div style="display:grid;gap:8px;margin-top:14px">
+  <div class="field" style="border:0;padding:4px 0"><label><b>${t('strictL')}</b></label><input type="checkbox" data-set-strict ${S.settings.strictPantry?'checked':''}></div><p class="small" style="margin:-4px 0 4px">${t('strictHelp')}</p>
   <button class="btn primary" data-act="plankitchen">${t('planKitchen')}</button><p class="small" style="margin:0">${t('freshHelp')}</p>
   ${S.settings.usePantry?`<button class="btn" data-act="pantryoff">${t('kitchenOff')}</button>`:''}
   <button class="btn sage" data-act="askclaude">${t('askClaude')}</button>
@@ -1368,6 +1370,7 @@ function pick(date,slot,avoid=[]){
   if(!c.length)c=pool;
   if(slot==='lunch'){const q=c.filter(r=>r.time<=20);if(q.length>=2)c=q}
   if(S.settings.mildOnly){const m=c.filter(r=>r.tags.includes('mild'));if(m.length)c=m}
+  if(S.settings.usePantry&&S.settings.strictPantry&&hasPantry()){const full=c.filter(r=>pantryScore(r)>=0.999);if(full.length)c=full;else{const best=Math.max(...c.map(pantryScore));c=c.filter(r=>pantryScore(r)>=best-0.001)}}
   const usePan=S.settings.usePantry&&hasPantry();const w=c.map(r=>(S.favs[r.id]?3:1)*(goodR(r)?3:1)*(usePan?0.15+6*Math.pow(pantryScore(r),3):1));
   let tot=w.reduce((a,b)=>a+b,0),x=Math.random()*tot;
   for(let i=0;i<c.length;i++){x-=w[i];if(x<=0)return c[i].id}
@@ -1456,7 +1459,7 @@ function rToday(){
   $('#main').innerHTML=h;
 }
 function rWeek(){
-  const td=todayISO();let h=`<h2>${t('weekTitle')}</h2><p class="sub">${t('weekSub')}</p><button class="btn sage" style="width:100%;margin-bottom:${S.settings.usePantry&&hasPantry()?'4':'12'}px" data-act="kitchen">${t('kitchen')}</button>${S.settings.usePantry&&hasPantry()?`<p class="small" style="text-align:center;margin:0 0 12px">${t('kitchenOn')}</p>`:''}<button class="btn" style="width:100%;margin-bottom:12px" data-act="report">${t('repBtn')}</button>`;
+  const td=todayISO();let h=`<h2>${t('weekTitle')}</h2><p class="sub">${t('weekSub')}</p><button class="btn sage" style="width:100%;margin-bottom:${S.settings.usePantry&&hasPantry()?'4':'12'}px" data-act="kitchen">${t('kitchen')}</button>${S.settings.usePantry&&hasPantry()?`<p class="small" style="text-align:center;margin:0 0 12px">${S.settings.strictPantry?t('kitchenStrict'):t('kitchenOn')}</p>`:''}<button class="btn" style="width:100%;margin-bottom:12px" data-act="report">${t('repBtn')}</button>`;
   for(let i=0;i<7;i++){
     const d=addDays(td,i),p=ensure(d),lb=label(d);
     h+=`<div class="day"><div class="dh"><strong>${lb.rel||lb.short}</strong><small>${lb.long}</small></div>`;
@@ -1745,6 +1748,7 @@ document.addEventListener('change',e=>{
   if(d.setBirth!==undefined){edit('settings');S.settings.birth=el.value||todayISO();save();return}
   if(d.setSlot!==undefined){edit('settings');const s=d.setSlot;if(s==='snack3'){S.settings.snack3=el.checked}else{S.settings.slotsOff=Object.assign({},S.settings.slotsOff||{});if(el.checked)delete S.settings.slotsOff[s];else S.settings.slotsOff[s]=true}save();openSettings();return}
   if(d.setCal!==undefined){try{localStorage.setItem('bumpKitchen.cal',el.checked?'1':'0')}catch(e){}return}
+  if(d.setStrict!==undefined){edit('settings');S.settings.strictPantry=el.checked;save();return}
   if(d.setTheme!==undefined){S.theme=el.value;save();applyTheme();return}
   if(d.setGap!==undefined){edit('settings');S.settings.gap=+el.value;save();return}
   if(d.setFrom!==undefined){edit('settings');S.settings.fromStart=el.value==='1';save();openSettings();return}
