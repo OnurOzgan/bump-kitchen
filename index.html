@@ -771,6 +771,9 @@ const T = {
   mealsIHave:{en:'Meals in my day',tr:'Günümdeki öğünler'}, mealsIHaveSub:{en:'Untick a meal to leave it out of every day\'s plan (to skip just one day, use ☰ on that meal).',tr:'Bir öğünü her günün planından çıkarmak için işaretini kaldır (sadece bir gün atlamak için o öğünde ☰\'yi kullan).'},
   mainOffWarn:{en:'A main meal is switched off. Regular main meals are usually recommended with gestational diabetes — worth checking with the diabetes team or dietitian.',tr:'Bir ana öğün kapalı. Gebelik şekerinde genelde düzenli ana öğünler öneriliyor — diyabet ekibine ya da diyetisyene danışmakta fayda var.'},
   ourVersion:{en:'Our version',tr:'Bizim versiyonumuz'}, notePh:{en:'What did you change? e.g. tinned tomatoes instead of paste; cumin, thyme, pul biber',tr:'Neyi değiştirdiniz? ör. salça yerine konserve domates; kimyon, kekik, pul biber'}, noteSaved:{en:'Note saved',tr:'Not kaydedildi'},
+  finishedNow:{en:'🍽️ I\'ve just finished eating — remind me to test',tr:'🍽️ Yemeği bitirdim — ölçümü hatırlat'},
+  mealLen:{en:'My meals usually take',tr:'Yemeklerim genelde sürer'}, mealLenHelp:{en:'Used to place the planned test times; the button above uses the actual time you tap it.',tr:'Planlanan ölçüm saatlerini yerleştirmek için kullanılır; yukarıdaki düğme ise dokunduğun gerçek anı kullanır.'},
+  fromHelp:{en:'Use whatever the diabetes team told you — and do it the same way every time so readings can be compared.',tr:'Diyabet ekibi ne dediyse onu kullan — ve ölçümler karşılaştırılabilsin diye her seferinde aynı şekilde yap.'},
   choose:{en:'Choose',tr:'Seç'}, surprise:{en:'🎲 Surprise me',tr:'🎲 Rastgele seç'}, search:{en:'Search recipes…',tr:'Tarif ara…'},
   current:{en:'Current',tr:'Şu anki'}, notForMe:{en:'Didn\'t suit her',tr:'Ona uymadı'}, chosen:{en:'Updated',tr:'Güncellendi'},
   days:{en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],tr:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']},
@@ -781,7 +784,7 @@ const T = {
 
 // ---------- state ----------
 const KEY='bumpKitchen.v1';
-const DEF={theme:'auto',lang:'en',notes:{},skips:{},checks:{},hist:{},log:{},block:{},shopHide:{},custom:{},pantry:{},equip:{hob:true,oven:true,air:true,micro:true,blend:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,mildOnly:false,due:'2027-02-23',birth:null,keepTests:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
+const DEF={theme:'auto',lang:'en',notes:{},skips:{},checks:{},hist:{},log:{},block:{},shopHide:{},custom:{},pantry:{},equip:{hob:true,oven:true,air:true,micro:true,blend:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,mildOnly:false,mealMins:30,due:'2027-02-23',birth:null,keepTests:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
@@ -1294,7 +1297,7 @@ function timeline(date){
     if(!slotOn(s))continue;
     const at=toMin(tm[s]);
     if(skipped(date,s)){ev.push({k:'skip',slot:s,at});continue}
-    const extra=S.settings.fromStart?0:20,main=['breakfast','lunch','dinner'].includes(s);
+    const extra=S.settings.fromStart?0:(S.settings.mealMins||30),main=['breakfast','lunch','dinner'].includes(s);
     ev.push({k:s.startsWith('snack')?'snack':'meal',slot:s,at,rid:p[s],edit:s,testAt:main&&tests?at+g+extra:null});
     if(main&&tests){
       ev.push({k:'test',slot:'t_'+s,at:at+g+extra,title:t('testAfter')+' · '+(g/60)+t('h')+' '+t('after'),sub:t(s)});
@@ -1324,7 +1327,7 @@ function rToday(){
   h+=pregChip();
   h+=postnatalCard();
   h+=nextCard();
-  h+=`<div class="actions"><button class="btn primary" data-act="alarms">${t('setAlarms')}</button><button class="btn" data-act="cal">${t('addCal')}</button>${isToday?`<button class="btn sage full" data-act="eating">${t('eatingNow')}</button>`:''}</div>`;
+  h+=`<div class="actions"><button class="btn primary" data-act="alarms">${t('setAlarms')}</button><button class="btn" data-act="cal">${t('addCal')}</button>${isToday?`<button class="btn sage full" data-act="eating">${S.settings.fromStart?t('eatingNow'):t('finishedNow')}</button>`:''}</div>`;
   h+=`<button class="chip ${S.settings.mildOnly?'on':''}" style="margin:0 0 10px" data-act="mild">${S.settings.mildOnly?'✓ ':''}${t('mildToggle')}</button>`;
   let hs=false;try{hs=localStorage.getItem('bumpKitchen.hint')==='1'}catch(e){}
   if(!hs)h+=`<p class="sub">${t('allPlans')} <button class="small" data-act="hidehint" style="text-decoration:underline">${t('hintHide')}</button></p>`;
@@ -1472,6 +1475,8 @@ function openSettings(){
   <h3>${t('gap')}</h3>
   <div class="field"><label>${t('gap')}</label><select data-set-gap><option value="60" ${st.gap==60?'selected':''}>${t('gap1')}</option><option value="120" ${st.gap==120?'selected':''}>${t('gap2')}</option></select></div>
   <div class="field"><label>${t('from')}</label><select data-set-from><option value="1" ${st.fromStart?'selected':''}>${t('fromStart')}</option><option value="0" ${!st.fromStart?'selected':''}>${t('fromEnd')}</option></select></div>
+  ${!st.fromStart?`<div class="field"><label>${t('mealLen')}</label><select data-set-meallen>${[15,20,30,40,50,60].map(n=>`<option value="${n}" ${(st.mealMins||30)==n?'selected':''}>${n} ${t('min')}</option>`).join('')}</select></div><p class="small">${t('mealLenHelp')}</p>`:''}
+  <p class="small">${t('fromHelp')}</p>
   <h3>${t('alarmsFor')}</h3>
   <div class="field"><label>${t('aTests')}</label><input type="checkbox" data-set-bool="alarmTests" ${st.alarmTests?'checked':''}></div>
   <div class="field"><label>${t('aMeals')}</label><input type="checkbox" data-set-bool="alarmMeals" ${st.alarmMeals?'checked':''}></div>
@@ -1510,7 +1515,7 @@ function setAlarms(){const l=alarmList(viewDate);if(!l.length){toast(t('noAlarms
 function alarmGo(){const sel=[...document.querySelectorAll('[data-alarm]')].filter(x=>x.checked).map(x=>+x.dataset.alarm);if(!sel.length){toast(t('alarmNone'));return}
   const log=alarmLog();const n=new Date();log[viewDate]=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');const lim=addDays(todayISO(),-7);for(const k of Object.keys(log))if(k<lim)delete log[k];try{localStorage.setItem(AKEY,JSON.stringify(log))}catch(e){}
   closeSheet();runShortcut(sel.map(ampm))}
-function eatingNow(){const m=nowMin()+S.settings.gap+(S.settings.fromStart?0:20);toast(t('eatSet').replace('{t}',toHM(m)));setTimeout(()=>runShortcut([ampm(m)]),700)}
+function eatingNow(){const m=nowMin()+S.settings.gap;toast(t('eatSet').replace('{t}',toHM(m)));setTimeout(()=>runShortcut([ampm(m)]),700)}
 function calendar(){
   const ev=timeline(viewDate),d=viewDate.replace(/-/g,'');
   const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
@@ -1599,7 +1604,8 @@ document.addEventListener('change',e=>{
   if(d.setSlot!==undefined){edit('settings');const s=d.setSlot;if(s==='snack3'){S.settings.snack3=el.checked}else{S.settings.slotsOff=Object.assign({},S.settings.slotsOff||{});if(el.checked)delete S.settings.slotsOff[s];else S.settings.slotsOff[s]=true}save();openSettings();return}
   if(d.setTheme!==undefined){S.theme=el.value;save();applyTheme();return}
   if(d.setGap!==undefined){edit('settings');S.settings.gap=+el.value;save();return}
-  if(d.setFrom!==undefined){edit('settings');S.settings.fromStart=el.value==='1';save();return}
+  if(d.setFrom!==undefined){edit('settings');S.settings.fromStart=el.value==='1';save();openSettings();return}
+  if(d.setMeallen!==undefined){edit('settings');S.settings.mealMins=+el.value;save();return}
   if(d.setSc!==undefined){edit('settings');S.settings.shortcut=el.value.trim()||'Bump Alarms';save();return}
 });
 BK.household();
