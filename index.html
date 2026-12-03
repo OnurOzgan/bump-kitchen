@@ -1048,9 +1048,12 @@ function checkRow(date,slot,rid,testAt){
 }
 function setCheck(spec){
   const [date,slot,v]=spec.split('|');const k=date+'|'+slot;const val=+v;
-  S.checks=S.checks||{};edit('checks',k);if(val)S.checks[k]=val;else delete S.checks[k];
+  S.checks=S.checks||{};const prev=S.checks[k]||0;edit('checks',k);if(val)S.checks[k]=val;else delete S.checks[k];
   const rid=(S.plan[date]||{})[slot];
-  if(val&&rid&&rid!=='out'){edit('votes',rid);S.votes[rid]=val}
+  if(rid&&rid!=='out'){
+    if(val){edit('votes',rid);S.votes[rid]=val}
+    else if(prev&&S.votes[rid]===prev){edit('votes',rid);S.votes[rid]=0}   // undo also clears the vote it set
+  }
   save();if(val)toast(t('thanks'));render();
 }
 function toggleMild(){
