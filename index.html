@@ -690,11 +690,11 @@ RECIPES.push(
   why:{en:'The lowest-carb version of the family — good for an evening after a higher reading. A little bulgur on the side keeps the plate balanced.', tr:'Ailenin en az karbonhidratlı versiyonu — yüksek bir ölçümden sonraki akşam için iyi. Yanında biraz bulgur tabağı dengeler.'},
   note:{en:'Cauliflower can smell while cooking — open a window or keep the lid on. Mince must be cooked through.', tr:'Karnabahar pişerken kokabilir — pencereyi açın ya da kapağı kapalı tutun. Kıyma tamamen pişmeli.'} },
 { id:'b17', cat:'breakfast', emoji:'🫐', c1:'#BFC6EE', c2:'#5E68B8', time:5, tags:['dairy','mild'], plate:[15,55,30],
-  name:{en:'Her blueberry protein smoothie', tr:'Onun yaban mersinli protein smoothiesi'},
+  name:{en:'Blueberry protein smoothie', tr:'Yaban mersinli protein smoothiesi'},
   ing:[I('Handful of frozen blueberries','Bir avuç dondurulmuş yaban mersini','v'), I('1 tbsp chia seeds','1 yemek kaşığı chia tohumu','s'), I('1 tbsp porridge oats','1 yemek kaşığı yulaf','g'), I('1 scoop protein powder (whey, vanilla)','1 ölçek protein tozu (whey, vanilyalı)','s'), I('About 200ml milk','Yaklaşık 200ml süt','d'), I('1 tsp peanut butter','1 tatlı kaşığı fıstık ezmesi','s')],
   steps:{en:['Put everything in a jug and blend with the hand blender until smooth.','Drink it slowly, like a meal, rather than in a few gulps.'],
          tr:['Hepsini bir kaba koyup el blenderıyla pürüzsüz olana kadar çekin.','Birkaç yudumda değil, bir öğün gibi yavaş yavaş için.']},
-  why:{en:'Her own recipe — it stayed well on target (2-hour reading 4.2). Little fruit, lots of protein, and fat and fibre from chia and peanut butter.', tr:'Kendi tarifi — hedefte kaldı (2 saat sonra 4.2). Az meyve, bol protein; chia ve fıstık ezmesinden yağ ve lif.'},
+  why:{en:'A tried-and-tested favourite. Little fruit, lots of protein, and fat and fibre from chia and peanut butter.', tr:'Denenmiş bir favori. Az meyve, bol protein; chia ve fıstık ezmesinden yağ ve lif.'},
   note:{en:'Smoothies can raise sugar faster than food you chew. Keep the fruit to one handful and check the reading after.', tr:'Smoothie şekeri çiğnenen yiyecekten daha hızlı yükseltebilir. Meyveyi bir avuçla sınırlayın ve sonrasındaki ölçüme bakın.'} },
 { id:'b18', cat:'breakfast', emoji:'🍫', c1:'#D4A9A2', c2:'#8C4B45', time:5, tags:['dairy','mild'], plate:[15,55,30],
   name:{en:'Raspberry cacao protein smoothie', tr:'Ahududulu kakaolu protein smoothiesi'},
@@ -849,7 +849,7 @@ const T = {
 
 // ---------- state ----------
 const KEY='bumpKitchen.v1';
-const DEF={theme:'auto',lang:'en',pins:{},notes:{},skips:{},checks:{},hist:{},log:{},block:{},shopHide:{},custom:{},pantry:{},equip:{hob:true,oven:true,air:true,micro:true,blend:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,strictPantry:false,mildOnly:false,mealMins:30,due:'2027-02-23',birth:null,keepTests:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
+const DEF={theme:'auto',lang:'en',pins:{},notes:{},skips:{},checks:{},hist:{},log:{},block:{},shopHide:{},custom:{},pantry:{},equip:{hob:true,oven:true,air:true,micro:true,blend:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,strictPantry:false,mildOnly:false,mealMins:30,due:null,birth:null,keepTests:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
