@@ -68,8 +68,9 @@ h3{font-size:17px;margin:18px 0 8px}
 .art.photo:before,.art.photo:after{display:none}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
 .chip{flex:none;border-radius:999px;padding:7px 14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+
 .next{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--peach);border-radius:16px;padding:10px 12px;margin:0 0 10px}
-.next .nx{flex:1;min-width:0}.next .nx small{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}.next .nx span{font-size:15px}
+.next .nx{flex:1;min-width:0}.next .nx small{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}.next .nx span{font-size:15px}.nx small.nxl{margin-top:3px;font-size:12.5px;font-weight:500;text-transform:none;letter-spacing:0}
 .next .cd{flex:none;font-weight:700;color:var(--peach);font-size:14px}.next .btn{padding:8px 12px;font-size:14px}
 .check{display:flex;align-items:center;gap:6px;margin-top:6px;background:var(--sage2);border-radius:12px;padding:6px 6px 6px 12px;font-size:14px}
 .check span{flex:1}.check button{width:40px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:17px}.check.done{background:var(--bg);border:1px dashed var(--line)}
@@ -785,7 +786,7 @@ const T = {
   edNeedName:{en:'Please write a name',tr:'Lütfen bir ad yaz'}, edSaved:{en:'Recipe saved',tr:'Tarif kaydedildi'}, edMany:{en:'{n} recipes added to My recipes',tr:'{n} tarif Tariflerim\'e eklendi'}, edNone:{en:'No recipe found in the text',tr:'Metinde tarif bulunamadı'}, edFilled:{en:'Filled in — check and save',tr:'Dolduruldu — kontrol edip kaydet'},
   editBtn:{en:'✏️ Edit',tr:'✏️ Düzenle'}, delBtn:{en:'🗑 Delete',tr:'🗑 Sil'}, delQ:{en:'Tap again to delete',tr:'Silmek için tekrar dokun'}, deleted:{en:'Deleted',tr:'Silindi'},
   atHome:{en:'🏠 Already at home',tr:'🏠 Evde var'}, match:{en:'🧺 {p}% at home',tr:'🧺 %{p} evde'}, noEquip:{en:'needs equipment you didn\'t tick',tr:'işaretlemediğin bir alet gerekiyor'},
-  next:{en:'Next up',tr:'Sıradaki'}, inMin:{en:'in {m}',tr:'{m} sonra'}, now:{en:'now',tr:'şimdi'}, doneToday:{en:'✅ All done for today',tr:'✅ Bugünlük hepsi tamam'}, seeTomorrow:{en:'Tomorrow →',tr:'Yarın →'},
+  next:{en:'Next up',tr:'Sıradaki'}, afterTest:{en:'{m} ({t}) — wait until after the test',tr:'{m} ({t}) — testten sonraya bırak'}, inMin:{en:'in {m}',tr:'{m} sonra'}, now:{en:'now',tr:'şimdi'}, doneToday:{en:'✅ All done for today',tr:'✅ Bugünlük hepsi tamam'}, seeTomorrow:{en:'Tomorrow →',tr:'Yarın →'},
   checkQ:{en:'{t} test — on target?',tr:'{t} ölçümü hedefte miydi?'}, checkUp:{en:'👍 Noted: on target',tr:'👍 Not edildi: hedefte'}, checkDown:{en:'👎 Noted: was high',tr:'👎 Not edildi: yüksek'},
   mildToggle:{en:'👃 Smell-sensitive today',tr:'👃 Bugün kokulara hassasım'}, mildOnMsg:{en:'Today\'s upcoming meals switched to gentle-smell options',tr:'Bugünün kalan öğünleri hafif kokulu seçeneklerle değişti'}, mildOn:{en:'Only gentle-smell meals will be suggested',tr:'Sadece hafif kokulu yemekler önerilecek'},
   mildChip:{en:'👃 Gentle smell',tr:'👃 Hafif kokulu'}, mildTag:{en:'👃 gentle smell',tr:'👃 hafif kokulu'},
@@ -1143,13 +1144,23 @@ const OUT={id:'out',out:true,cat:'any',emoji:'🍽️',c1:'#D9D3E8',c2:'#8C7BB0'
 const OUT_TIPS={en:['Ask for the bread basket to stay small — one slice at most, or skip it.','Grilled is your friend: şiş, ızgara köfte, grilled chicken or fish with salad or veg.','Swap rice, chips or pasta for salad or extra veg — or keep the carb to a quarter of the plate.','Pide or lahmacun: half a portion with plenty of salad and ayran.','Start with salad, soup or cacık; eat the carbs last.','Water, sparkling water or ayran rather than juice or fizzy drinks.','Dessert: share it, or have fresh fruit or a small portion of plain yoghurt.','Pregnancy safety: well-done meat, no raw fish or sushi, no unpasteurised cheese, eggs fully cooked unless British Lion.','Take your meter and test as usual, 2 hours after you start eating. A short walk afterwards helps.'],
  tr:['Ekmek sepetini küçük tut — en fazla bir dilim ya da hiç.','Izgara en iyi seçenek: şiş, ızgara köfte, tavuk ya da balık; yanında salata veya sebze.','Pilav, patates kızartması ya da makarna yerine salata veya ekstra sebze iste — ya da karbonhidratı tabağın çeyreğinde tut.','Pide veya lahmacun: yarım porsiyon, bol salata ve ayranla.','Önce salata, çorba ya da cacıkla başla; karbonhidratı en sona bırak.','Meyve suyu ya da gazlı içecek yerine su, maden suyu veya ayran.','Tatlı: paylaş, ya da taze meyve veya biraz sade yoğurt tercih et.','Hamilelikte güvenlik: et iyi pişmiş olsun, çiğ balık ve suşi yok, pastörize olmayan peynir yok, yumurta tam pişmiş (British Lion değilse).','Ölçüm cihazını yanına al, yemeğe başladıktan 2 saat sonra her zamanki gibi ölç. Sonrasında kısa bir yürüyüş iyi gelir.']};
 function fmtIn(m){if(m<=0)return t('now');const h=Math.floor(m/60),mm=m%60;const s=S.lang==='tr'?(h?h+' sa ':'')+(mm||!h?mm+' dk':''):(h?h+'h ':'')+(mm||!h?mm+' min':'');return t('inMin').replace('{m}',s.trim())}
+function manualTests(d){try{return (JSON.parse(localStorage.getItem('bumpKitchen.mtest')||'{}')[d])||[]}catch(e){return []}}
+function addManualTest(m){try{const o=JSON.parse(localStorage.getItem('bumpKitchen.mtest')||'{}'),d=todayISO();for(const k of Object.keys(o))if(k<d)delete o[k];o[d]=[...(o[d]||[]),m];localStorage.setItem('bumpKitchen.mtest',JSON.stringify(o))}catch(e){}}
 function nextCard(){
   if(viewDate!==todayISO())return '';
   const nm=nowMin(),ev=timeline(viewDate).filter(e=>e.at>=nm-5&&e.k!=='skip');
+  // tests set by hand ("just set an alarm") join the list
+  for(const m of manualTests(viewDate))if(m>=nm-5&&!ev.some(e=>e.k==='test'&&Math.abs(e.at-m)<10))ev.push({k:'test',slot:'t_manual',at:m,title:t('testAfter')+' · '+(S.settings.gap/60)+t('h')+' '+t('after'),sub:''});
+  ev.sort((a,b)=>a.at-b.at);
+  // never put food first while a test is still pending for a meal already eaten
+  let later='';
+  if(ev.length&&ev[0].k!=='test'){const T=ev.find(e=>e.k==='test'&&e.slot!=='fast');
+    if(T&&T.slot!=='t_'+ev[0].slot&&!ev.slice(0,ev.indexOf(T)).some(e=>'t_'+e.slot===T.slot)){const F=ev[0],fr=F.rid?rec(F.rid):null;
+      later=`<small class="nxl">${t('afterTest').replace('{m}',(fr?fr.emoji+' ':'')+t(F.slot)).replace('{t}',toHM(F.at))}</small>`;ev.splice(ev.indexOf(T),1);ev.unshift(T)}}
   if(!ev.length)return `<div class="next" id="nextCard"><div class="nx"><b>${t('doneToday')}</b></div><button class="btn" data-day="1">${t('seeTomorrow')}</button></div>`;
   const e=ev[0],r=e.rid?rec(e.rid):null;
   const what=e.k==='test'?`🩸 ${esc(e.title)}${e.sub&&e.slot!=='fast'?' — '+esc(e.sub):''}`:`${r.emoji} ${esc(t(e.slot))}: <b>${esc(L(r.name))}</b>`;
-  return `<button class="next" id="nextCard" ${r?`data-open="${r.id}"`:''}><div class="nx"><small>${t('next')} · ${toHM(e.at)}</small><span>${what}</span></div><div class="cd">${fmtIn(e.at-nm)}</div></button>`;
+  return `<button class="next" id="nextCard" ${r?`data-open="${r.id}"`:''}><div class="nx"><small>${t('next')} · ${toHM(e.at)}</small><span>${what}</span>${later}</div><div class="cd">${fmtIn(e.at-nm)}</div></button>`;
 }
 setInterval(()=>{const el=document.getElementById('nextCard');if(el&&S.tab==='today'&&!$('#sheet').classList.contains('open'))el.outerHTML=nextCard()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.tab==='today'&&!$('#sheet').classList.contains('open')){if(viewDate<todayISO())viewDate=todayISO();render()}});
@@ -1648,7 +1659,7 @@ function alarmGo(){const sel=[...document.querySelectorAll('[data-alarm]')].filt
 // "I'm eating now / finished": move that meal's time in today's plan, then set one alarm for the test
 function eatOptions(){const td=todayISO(),nm=nowMin(),tm=times(td);return MAIN.filter(s=>slotOn(s)&&!skipped(td,s)).map(s=>({s,d:Math.abs(toMin(tm[s])-nm)})).sort((a,b)=>a.d-b.d)}
 function eatingNow(){const c=eatOptions();
-  if(!c.length){const m=nowMin()+S.settings.gap;toast(t('eatSet').replace('{t}',toHM(m)));setTimeout(()=>runShortcut([ampm(m)]),700);return}
+  if(!c.length){const m=nowMin()+S.settings.gap;addManualTest(m);toast(t('eatSet').replace('{t}',toHM(m)));setTimeout(()=>runShortcut([ampm(m)]),700);return}
   if(c[0].d<=120&&(c.length<2||c[1].d-c[0].d>=30)){eatApply(c[0].s);return}
   const tm=times(todayISO());sheetMode='eat';openId=null;
   $('#sheetIn').innerHTML=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('whichMeal')}</h2><div style="display:grid;gap:8px">${c.map(x=>`<button class="btn" data-eatslot="${x.s}">${t(x.s)} · ${tm[x.s]}</button>`).join('')}<button class="btn" style="color:var(--muted)" data-eatgo="${nowMin()+S.settings.gap}">${t('eatJust')}</button></div></div>`;
@@ -1698,7 +1709,7 @@ document.addEventListener('click',e=>{
   if(d.tab){S.tab=d.tab;if(d.tab==='today')viewDate=todayISO();save();render();window.scrollTo(0,0);return}
   if(d.day){viewDate=addDays(viewDate,+d.day);render();return}
   if(d.eatslot){closeSheet();eatApply(d.eatslot);return}
-  if(d.eatgo){closeSheet();runShortcut([ampm(+d.eatgo)]);return}
+  if(d.eatgo){addManualTest(+d.eatgo);closeSheet();runShortcut([ampm(+d.eatgo)]);return}
   if(d.open){openRecipe(d.open);return}
   if(d.dice){const [dt,sl]=d.dice.split('|');swap(dt,sl);render();return}
   if(d.pick){const [dt,sl]=d.pick.split('|');openPicker(dt,sl);return}
