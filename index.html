@@ -729,7 +729,7 @@ const T = {
   allPlans:{en:'Tap a meal to see the recipe, 🎲 for a random new idea, ☰ to pick from the list. Tap a time to change it just for this day.',tr:'Tarifi görmek için öğüne, rastgele yeni öneri için 🎲\'ya, listeden seçmek için ☰\'ye dokun. Saati sadece bu gün için değiştirmek için saate dokun.'},
   weekTitle:{en:'Next 7 days',tr:'Önümüzdeki 7 gün'}, weekSub:{en:'Swap anything you don\'t fancy. The shopping list follows this plan.',tr:'Canının istemediğini değiştir. Alışveriş listesi bu plana göre oluşur.'},
   newWeek:{en:'✨ Suggest a fresh week',tr:'✨ Yeni bir hafta öner'},
-  all:{en:'All',tr:'Hepsi'}, mains:{en:'Lunch & dinner',tr:'Öğle & akşam'}, snacks:{en:'Snacks',tr:'Atıştırmalık'}, favs:{en:'♥ Favourites',tr:'♥ Favoriler'}, quick:{en:'⚡ Under 15 min',tr:'⚡ 15 dk altı'}, good:{en:'👍 Good for me',tr:'👍 Bana uyanlar'},
+  all:{en:'All',tr:'Hepsi'}, fitsMeal:{en:'For this meal',tr:'Bu öğüne uygun'}, searchAll:{en:'Search all recipes…',tr:'Tüm tariflerde ara…'}, mains:{en:'Lunch & dinner',tr:'Öğle & akşam'}, snacks:{en:'Snacks',tr:'Atıştırmalık'}, favs:{en:'♥ Favourites',tr:'♥ Favoriler'}, quick:{en:'⚡ Under 15 min',tr:'⚡ 15 dk altı'}, good:{en:'👍 Good for me',tr:'👍 Bana uyanlar'},
   ingredients:{en:'Ingredients',tr:'Malzemeler'}, method:{en:'Method',tr:'Hazırlanışı'},
   plate:{en:'Plate guide',tr:'Tabak rehberi'}, veg:{en:'Veg & salad',tr:'Sebze & salata'}, protein:{en:'Protein',tr:'Protein'}, carb:{en:'Carbs',tr:'Karbonhidrat'},
   sugarQ:{en:'After this meal, was her reading on target?',tr:'Bu öğünden sonra ölçüm hedefte miydi?'},
@@ -1527,7 +1527,9 @@ const TIPS=[
 function rTips(){$('#main').innerHTML=`<h2>${t('tips')}</h2>`+TIPS.map(x=>`<div class="tip ${x.cls||''}"><h4>${L(x.h)}</h4>${L(x.b)}</div>`).join('')}
 
 // ---------- recipe sheet ----------
-let openId=null,sheetMode=null,pickCtx=null;
+let openId=null,sheetMode=null,pickCtx=null,pickCat=null;
+function pickFilter(){const q=(($('.psearch')||{}).value||'').toLowerCase().trim(),pc=pickCtx.cat;
+  document.querySelectorAll('.pitem').forEach(x=>{x.style.display=(q?x.dataset.name.includes(q):(pc==='all'||x.dataset.cat===pc))?'':'none'})}
 function plateSVG(p){
   const cols=['#7FB08E','#E8835E','#E2B33A'];let a=-90,s='';const r=42,cx=50,cy=50;
   p.forEach((v,i)=>{const a2=a+v*3.6;const la=v>50?1:0;const x1=cx+r*Math.cos(a*Math.PI/180),y1=cy+r*Math.sin(a*Math.PI/180),x2=cx+r*Math.cos(a2*Math.PI/180),y2=cy+r*Math.sin(a2*Math.PI/180);s+=`<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${la} 1 ${x2},${y2} Z" fill="${cols[i]}" stroke="var(--card)" stroke-width="2"/>`;a=a2});
@@ -1561,14 +1563,17 @@ function openPicker(date,slot,q=''){
   const cat=slotCat(slot),cur=(S.plan[date]||{})[slot];
   const oilyFull=windowCount(date,'oily',slot)>=2;
   const score=r=>(r.id===cur?-100:0)-(S.settings.mildOnly&&r.tags.includes('mild')?8:0)-(S.favs[r.id]?10:0)-(goodR(r)?5:0)+(excluded(r)?20:0);
-  const list=allRecipes().filter(r=>r.cat===cat).sort((a,b)=>score(a)-score(b)||L(a.name).localeCompare(L(b.name)));
+  const list=allRecipes().sort((a,b)=>(a.cat!==cat)-(b.cat!==cat)||score(a)-score(b)||L(a.name).localeCompare(L(b.name)));
+  const pc=pickCtx.cat=pickCat||cat;pickCat=null;
+  const catChip=(c,lab)=>`<button class="chip ${pc===c?'on':''}" data-pcat="${c}">${lab}</button>`;
   let h=`${sbar()}<div class="pad" style="padding-top:56px"><h2>${t('choose')}: ${t(slot)}</h2><p class="sub">${label(date).long}</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn sage" data-act="writeown">${t('writeOwn')}</button><button class="btn ${cur==='out'?'primary':''}" data-choose="out">${t('eatOut')}</button></div>
   <button class="btn" style="width:100%;margin-top:8px" data-skip="${date}|${slot}">${t('skipBtn')}</button>${MAIN.includes(slot)?`<p class="small" style="margin:6px 2px 0">⚠️ ${t('skipWarn')}</p>`:''}
-  <input class="psearch" type="search" placeholder="${t('search')}" data-search value="${esc(q)}"><div class="plist">`;
+  <input class="psearch" type="search" placeholder="${t('searchAll')}" data-search value="${esc(q)}">
+  <div class="chips fchips">${catChip(cat,'✓ '+t('fitsMeal'))}${['breakfast','main','snack'].filter(c=>c!==cat).map(c=>catChip(c,t(c==='main'?'mains':c==='snack'?'snacks':'breakfast'))).join('')}${catChip('all',t('all'))}</div><div class="plist">`;
   for(const r of list){
     const flags=[];if(r.id===cur)flags.push(t('current'));if(S.favs[r.id])flags.push('♥');if(goodR(r))flags.push('👍');if(excluded(r))flags.push('👎 '+t('notForMe'));if(r.tags.includes('oily')&&oilyFull)flags.push('⚠️ '+t('oilyNote'));if(r.tags.includes('mild'))flags.push('👃');
-    h+=`<button class="pitem ${r.id===cur?'cur':''} ${excluded(r)?'dim':''}" data-choose="${r.id}" data-name="${esc((r.name.en+' '+r.name.tr).toLowerCase())}">${art(r)}<span class="tx"><b>${r.custom?'✍️ ':''}${esc(L(r.name))}</b><small>⏱ ${r.time} ${t('min')}${hasPantry()?' · '+t('match').replace('{p}',Math.round(pantryScore(r)*100)):''}${!canCook(r)?' · '+t('noEquip'):''}${flags.length?' · '+flags.join(' · '):''}</small></span></button>`;
+    h+=`<button class="pitem ${r.id===cur?'cur':''} ${excluded(r)?'dim':''}" data-choose="${r.id}" data-cat="${r.cat}" ${pc!=='all'&&r.cat!==pc?'style="display:none"':''} data-name="${esc((r.name.en+' '+r.name.tr).toLowerCase())}">${art(r)}<span class="tx"><b>${r.custom?'✍️ ':''}${esc(L(r.name))}</b><small>⏱ ${r.time} ${t('min')}${hasPantry()?' · '+t('match').replace('{p}',Math.round(pantryScore(r)*100)):''}${!canCook(r)?' · '+t('noEquip'):''}${flags.length?' · '+flags.join(' · '):''}</small></span></button>`;
   }
   h+='</div></div>';
   $('#sheetIn').innerHTML=h;$('#sheet').classList.add('open');$('#sheetIn').scrollTop=0;
@@ -1698,6 +1703,7 @@ document.addEventListener('click',e=>{
   if(d.dice){const [dt,sl]=d.dice.split('|');swap(dt,sl);render();return}
   if(d.pick){const [dt,sl]=d.pick.split('|');openPicker(dt,sl);return}
   if(d.choose){const {date,slot}=pickCtx;edit('plan',date+'|'+slot);S.plan[date][slot]=d.choose;pin(date,slot,true);save();closeSheet();toast(t('chosen'));return}
+  if(d.pcat){pickCtx.cat=d.pcat;document.querySelectorAll('[data-pcat]').forEach(x=>x.classList.toggle('on',x.dataset.pcat===d.pcat));pickFilter();return}
   if(d.act==='surprise'){const {date,slot}=pickCtx;swap(date,slot);closeSheet();return}
   if(d.filter){const F=getFilters();if(d.filter==='all')S.filters=[];else{const i=F.indexOf(d.filter);if(i>=0)F.splice(i,1);else F.push(d.filter)}save();render();return}
   if(d.rec){bump(openId,d.rec==='1'?'u':'d',1);save();toast(t('thanks'));openRecipe(openId);return}
@@ -1730,12 +1736,11 @@ document.addEventListener('click',e=>{
   }
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-function toggleLang(){S.lang=S.lang==='en'?'tr':'en';save();render();if($('#sheet').classList.contains('open')){if(sheetMode==='recipe')openRecipe(openId);else if(sheetMode==='alarms')setAlarms();else if(sheetMode==='kitchen')openKitchen(true);else if(sheetMode==='report')openReport();else if(sheetMode==='editor'){}else if(sheetMode==='picker')openPicker(pickCtx.date,pickCtx.slot);else openSettings()}}
+function toggleLang(){S.lang=S.lang==='en'?'tr':'en';save();render();if($('#sheet').classList.contains('open')){if(sheetMode==='recipe')openRecipe(openId);else if(sheetMode==='alarms')setAlarms();else if(sheetMode==='kitchen')openKitchen(true);else if(sheetMode==='report')openReport();else if(sheetMode==='editor'){}else if(sheetMode==='picker'){pickCat=pickCtx.cat;openPicker(pickCtx.date,pickCtx.slot)}else openSettings()}}
 $('#langBtn').onclick=toggleLang;
 $('#setBtn').onclick=openSettings;
 document.addEventListener('input',e=>{
-  if(e.target.dataset.search===undefined)return;const q=e.target.value.toLowerCase().trim();
-  document.querySelectorAll('.pitem').forEach(x=>{x.style.display=!q||x.dataset.name.includes(q)?'':'none'});
+  if(e.target.dataset.search===undefined)return;pickFilter();
 });
 document.addEventListener('change',e=>{
   const el=e.target,d=el.dataset;
