@@ -715,6 +715,12 @@ RECIPES.push(
   ing:[I('½ scoop protein powder (whey, vanilla)','½ ölçek protein tozu (whey, vanilyalı)','s'), I('150ml milk','150ml süt','d'), I('1 tsp cacao powder','1 tatlı kaşığı kakao','s'), I('Pinch of cinnamon','Bir tutam tarçın','s')],
   steps:{en:['Blend or shake everything together.'], tr:['Hepsini blenderdan geçirin ya da çalkalayın.']},
   why:{en:'A small, nearly fruit-free shake for a chocolate craving between meals.', tr:'Öğün arası çikolata isteği için küçük, neredeyse meyvesiz bir shake.'} },
+{ id:'s24', cat:'snack', emoji:'🥝', c1:'#C9DFA0', c2:'#7FA34E', time:3, tags:['mild','quick'],
+  name:{en:'Kiwi with tahini & pumpkin seeds', tr:'Tahinli, kabak çekirdekli kivi'},
+  ing:[I('2 kiwis, peeled and sliced','2 kivi, soyulmuş ve dilimlenmiş','v'), I('1 tsp tahini','1 tatlı kaşığı tahin','s'), I('Small handful of pumpkin seeds','Küçük bir avuç kabak çekirdeği','s')],
+  steps:{en:['Slice the kiwis into a bowl.','Drizzle the tahini over and scatter the pumpkin seeds.'],
+         tr:['Kivileri bir kâseye dilimleyin.','Üzerine tahini gezdirin, kabak çekirdeğini serpin.']},
+  why:{en:'A good bedtime snack: a little fruit carb, slowed by the fat and protein in tahini and seeds, to carry you through the night. If the next fasting reading is high, use one kiwi.', tr:'İyi bir gece atıştırmalığı: biraz meyve karbonhidratı, tahin ve çekirdekteki yağ ve protein sayesinde yavaş emilir, geceyi destekler. Ertesi sabah açlık yüksek çıkarsa tek kivi yapın.'} },
 );
 
 
@@ -786,7 +792,7 @@ const T = {
   edNeedName:{en:'Please write a name',tr:'Lütfen bir ad yaz'}, edSaved:{en:'Recipe saved',tr:'Tarif kaydedildi'}, edMany:{en:'{n} recipes added to My recipes',tr:'{n} tarif Tariflerim\'e eklendi'}, edNone:{en:'No recipe found in the text',tr:'Metinde tarif bulunamadı'}, edFilled:{en:'Filled in — check and save',tr:'Dolduruldu — kontrol edip kaydet'},
   editBtn:{en:'✏️ Edit',tr:'✏️ Düzenle'}, delBtn:{en:'🗑 Delete',tr:'🗑 Sil'}, delQ:{en:'Tap again to delete',tr:'Silmek için tekrar dokun'}, deleted:{en:'Deleted',tr:'Silindi'},
   atHome:{en:'🏠 Already at home',tr:'🏠 Evde var'}, match:{en:'🧺 {p}% at home',tr:'🧺 %{p} evde'}, noEquip:{en:'needs equipment you didn\'t tick',tr:'işaretlemediğin bir alet gerekiyor'},
-  next:{en:'Next up',tr:'Sıradaki'}, afterTest:{en:'{m} ({t}) — wait until after the test',tr:'{m} ({t}) — testten sonraya bırak'}, inMin:{en:'in {m}',tr:'{m} sonra'}, now:{en:'now',tr:'şimdi'}, doneToday:{en:'✅ All done for today',tr:'✅ Bugünlük hepsi tamam'}, seeTomorrow:{en:'Tomorrow →',tr:'Yarın →'},
+  next:{en:'Next up',tr:'Sıradaki'}, movedTest:{en:'moved after the test',tr:'testten sonraya alındı'}, afterTest:{en:'{m} ({t}) — wait until after the test',tr:'{m} ({t}) — testten sonraya bırak'}, inMin:{en:'in {m}',tr:'{m} sonra'}, now:{en:'now',tr:'şimdi'}, doneToday:{en:'✅ All done for today',tr:'✅ Bugünlük hepsi tamam'}, seeTomorrow:{en:'Tomorrow →',tr:'Yarın →'},
   checkQ:{en:'{t} test — on target?',tr:'{t} ölçümü hedefte miydi?'}, checkUp:{en:'👍 Noted: on target',tr:'👍 Not edildi: hedefte'}, checkDown:{en:'👎 Noted: was high',tr:'👎 Not edildi: yüksek'},
   mildToggle:{en:'👃 Smell-sensitive today',tr:'👃 Bugün kokulara hassasım'}, mildOnMsg:{en:'Today\'s upcoming meals switched to gentle-smell options',tr:'Bugünün kalan öğünleri hafif kokulu seçeneklerle değişti'}, mildOn:{en:'Only gentle-smell meals will be suggested',tr:'Sadece hafif kokulu yemekler önerilecek'},
   mildChip:{en:'👃 Gentle smell',tr:'👃 Hafif kokulu'}, mildTag:{en:'👃 gentle smell',tr:'👃 hafif kokulu'},
@@ -1422,11 +1428,18 @@ function timeline(date){
     const at=toMin(tm[s]);
     if(skipped(date,s)){ev.push({k:'skip',slot:s,at});continue}
     const extra=S.settings.fromStart?0:(S.settings.mealMins||30),main=['breakfast','lunch','dinner'].includes(s);
-    ev.push({k:s.startsWith('snack')?'snack':'meal',slot:s,at,rid:p[s],edit:s,testAt:main&&tests?at+g+extra:null});
+    const fe={k:s.startsWith('snack')?'snack':'meal',slot:s,at,rid:p[s],edit:s,testAt:main&&tests?at+g+extra:null};ev.push(fe);
     if(main&&tests){
-      ev.push({k:'test',slot:'t_'+s,at:at+g+extra,title:t('testAfter')+' · '+(g/60)+t('h')+' '+t('after'),sub:t(s)});
+      fe.testEv={k:'test',slot:'t_'+s,at:at+g+extra,title:t('testAfter')+' · '+(g/60)+t('h')+' '+t('after'),sub:t(s)};ev.push(fe.testEv);
     }
   }
+  // no food between a main meal and its test: anything planned in that window moves to 15 min after the test
+  if(tests){const BUF=15,wins=[],extra=S.settings.fromStart?0:(S.settings.mealMins||30);
+    if(date===todayISO())for(const m of manualTests(date))wins.push({from:m-g,to:m,s:null,snackOnly:true});
+    for(const f of ev.filter(e=>e.k==='meal'||e.k==='snack').sort((a,b)=>a.at-b.at)){
+      for(const w of wins)if(w.s!==f.slot&&!(w.snackOnly&&f.k!=='snack')&&f.at>w.from&&f.at<w.to+BUF){f.at=w.to+BUF;f.moved=true}
+      if(f.testEv){if(f.moved){f.testAt=f.at+g+extra;f.testEv.at=f.testAt}wins.push({from:f.at,to:f.testEv.at,s:f.slot})}
+    }}
   return ev.sort((a,b)=>a.at-b.at);
 }
 
@@ -1463,7 +1476,7 @@ function rToday(){
     if(e.k==='test'){h+=`<div class="ev k-test${past}"><div class="when">${when}</div><div class="testcard">🩸<div>${esc(e.title)}<small>${esc(e.sub)}</small></div></div></div>`;continue}
     const r=rec(e.rid);
     h+=`<div class="ev k-${e.k}${past}"><div class="when">${when}</div><div class="meal">
-      <button style="display:contents" data-open="${r.id}">${art(r)}<div class="info"><div class="k">${t(e.slot)}</div><div class="n">${esc(L(r.name))}</div><div class="m">${r.time?'⏱ '+r.time+' '+t('min'):''}${r.tags.includes('mild')?' · 👃':''}${S.favs[r.id]?' · ♥':''}${goodR(r)?' · 👍':''}${pinned(viewDate,e.slot)?' · 📌':''}</div></div></button>
+      <button style="display:contents" data-open="${r.id}">${art(r)}<div class="info"><div class="k">${t(e.slot)}</div><div class="n">${esc(L(r.name))}</div><div class="m">${r.time?'⏱ '+r.time+' '+t('min'):''}${r.tags.includes('mild')?' · 👃':''}${S.favs[r.id]?' · ♥':''}${goodR(r)?' · 👍':''}${pinned(viewDate,e.slot)?' · 📌':''}${e.moved?' · ⏩ '+t('movedTest'):''}</div></div></button>
       <div class="btns"><button class="swap" data-dice="${viewDate}|${e.slot}" aria-label="random">🎲</button><button class="swap" data-pick="${viewDate}|${e.slot}" aria-label="choose">☰</button></div></div>${e.testAt!==null&&(viewDate<todayISO()||(isToday&&nm>=e.testAt))?checkRow(viewDate,e.slot,r.id,e.testAt):''}</div>`;
   }
   h+='</div>';
