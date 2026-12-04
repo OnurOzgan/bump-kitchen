@@ -1424,7 +1424,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function art(r,cls=''){const ph=getPhoto(r.id);if(ph)return `<div class="art photo ${cls}" style="background-image:url('${ph}')"></div>`;return `<div class="art ${cls}" style="background:linear-gradient(135deg,${r.c1},${r.c2})"><span class="e">${r.emoji}</span></div>`}
 const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
-function applyTheme(){const dark=S.theme==='dark'||(S.theme==='auto'&&mq&&mq.matches);document.documentElement.dataset.theme=dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#1B1917':'#FBF6F0'}
+function applyTheme(){const dark=S.theme==='dark'||(S.theme==='auto'&&mq&&mq.matches);document.documentElement.dataset.theme=dark?'dark':'light';const c=dark?'#1B1917':'#FBF6F0';document.querySelectorAll('meta[name=theme-color]').forEach(x=>x.remove());const m=document.createElement('meta');m.name='theme-color';m.content=c;document.head.appendChild(m);document.documentElement.style.background=c}
 if(mq&&mq.addEventListener)mq.addEventListener('change',applyTheme);
 function render(){
   applyTheme();
