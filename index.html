@@ -1459,10 +1459,12 @@ function timeline(date){
   if(tests)ev.push({k:'test',slot:'fast',at:toMin(tm.fast),title:t('fast'),sub:t('fastSub'),edit:'fast'});
   for(const s of SLOTS){
     if(!slotOn(s))continue;
-    const at=toMin(tm[s]);
+    let at=toMin(tm[s]),mv=false;
+    // a later fasting test pushes breakfast back by the usual gap (unless breakfast time was set for the day)
+    if(s==='breakfast'&&tests&&!(S.dayTimes[date]||{}).breakfast){const f=toMin(tm.fast),gap0=Math.max(5,toMin(S.settings.times.breakfast)-toMin(S.settings.times.fast));if(at<f+gap0){at=f+gap0;mv=true}}
     if(skipped(date,s)){ev.push({k:'skip',slot:s,at});continue}
     const extra=S.settings.fromStart?0:(S.settings.mealMins||30),main=['breakfast','lunch','dinner'].includes(s);
-    const fe={k:s.startsWith('snack')?'snack':'meal',slot:s,at,rid:p[s],edit:s,testAt:main&&tests?at+g+extra:null};ev.push(fe);
+    const fe={k:s.startsWith('snack')?'snack':'meal',slot:s,at,rid:p[s],edit:s,testAt:main&&tests?at+g+extra:null,moved:mv};ev.push(fe);
     if(main&&tests){
       fe.testEv={k:'test',slot:'t_'+s,at:at+g+extra,title:t('testAfter')+' · '+(g/60)+t('h')+' '+t('after'),sub:t(s)};ev.push(fe.testEv);
     }
@@ -1800,9 +1802,12 @@ $('#setBtn').onclick=openSettings;
 document.addEventListener('input',e=>{
   if(e.target.dataset.search===undefined)return;pickFilter();
 });
+// time pickers: save when the picker closes, not on every wheel turn (iOS fires change while scrolling)
+function commitTime(el){const d=el.dataset,v=el.value;if(!v||v===el.defaultValue)return;edit('dayTimes',viewDate);S.dayTimes[viewDate]=S.dayTimes[viewDate]||{};S.dayTimes[viewDate][d.time]=v;save();render()}
+document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.time)commitTime(e.target)});
 document.addEventListener('change',e=>{
   const el=e.target,d=el.dataset;
-  if(d.time){edit('dayTimes',viewDate);S.dayTimes[viewDate]=S.dayTimes[viewDate]||{};S.dayTimes[viewDate][d.time]=el.value;save();render();return}
+  if(d.time){if(!el.value)return;if(document.activeElement!==el)commitTime(el);return}
   if(d.alarm!==undefined){const n=document.querySelectorAll('[data-alarm]:checked').length;const b=$('#alarmGo');if(b)b.textContent=t('alarmGo').replace('{n}',n);return}
   if(d.shop!==undefined){edit('shop',d.shop);S.shop[d.shop]=el.checked;save();render();return}
   if(d.setTime){edit('settings');S.settings.times[d.setTime]=el.value;save();return}
