@@ -826,7 +826,7 @@ const T = {
   edNeedName:{en:'Please write a name',tr:'Lütfen bir ad yaz'}, edSaved:{en:'Recipe saved',tr:'Tarif kaydedildi'}, edMany:{en:'{n} recipes added to My recipes',tr:'{n} tarif Tariflerim\'e eklendi'}, edNone:{en:'No recipe found in the text',tr:'Metinde tarif bulunamadı'}, edFilled:{en:'Filled in — check and save',tr:'Dolduruldu — kontrol edip kaydet'},
   editBtn:{en:'✏️ Edit',tr:'✏️ Düzenle'}, delBtn:{en:'🗑 Delete',tr:'🗑 Sil'}, delQ:{en:'Tap again to delete',tr:'Silmek için tekrar dokun'}, deleted:{en:'Deleted',tr:'Silindi'},
   atHome:{en:'🏠 Already at home',tr:'🏠 Evde var'}, match:{en:'🧺 {p}% at home',tr:'🧺 %{p} evde'}, noEquip:{en:'needs equipment you didn\'t tick',tr:'işaretlemediğin bir alet gerekiyor'},
-  next:{en:'Next up',tr:'Sıradaki'}, movedTest:{en:'moved after the test',tr:'testten sonraya alındı'}, afterTest:{en:'{m} ({t}) — wait until after the test',tr:'{m} ({t}) — testten sonraya bırak'}, inMin:{en:'in {m}',tr:'{m} sonra'}, now:{en:'now',tr:'şimdi'}, doneToday:{en:'✅ All done for today',tr:'✅ Bugünlük hepsi tamam'}, seeTomorrow:{en:'Tomorrow →',tr:'Yarın →'},
+  next:{en:'Next up',tr:'Sıradaki'}, manualTest:{en:'alarm set by hand',tr:'elle kurulan alarm'}, movedTest:{en:'moved after the test',tr:'testten sonraya alındı'}, afterTest:{en:'{m} ({t}) — wait until after the test',tr:'{m} ({t}) — testten sonraya bırak'}, inMin:{en:'in {m}',tr:'{m} sonra'}, now:{en:'now',tr:'şimdi'}, doneToday:{en:'✅ All done for today',tr:'✅ Bugünlük hepsi tamam'}, seeTomorrow:{en:'Tomorrow →',tr:'Yarın →'},
   checkQ:{en:'{t} test — on target?',tr:'{t} ölçümü hedefte miydi?'}, checkUp:{en:'👍 Noted: on target',tr:'👍 Not edildi: hedefte'}, checkDown:{en:'👎 Noted: was high',tr:'👎 Not edildi: yüksek'},
   mildToggle:{en:'👃 Smell-sensitive today',tr:'👃 Bugün kokulara hassasım'}, mildOnMsg:{en:'Today\'s upcoming meals switched to gentle-smell options',tr:'Bugünün kalan öğünleri hafif kokulu seçeneklerle değişti'}, mildOn:{en:'Only gentle-smell meals will be suggested',tr:'Sadece hafif kokulu yemekler önerilecek'},
   mildChip:{en:'👃 Gentle smell',tr:'👃 Hafif kokulu'}, mildTag:{en:'👃 gentle smell',tr:'👃 hafif kokulu'},
@@ -890,14 +890,14 @@ const T = {
 
 // ---------- state ----------
 const KEY='bumpKitchen.v1';
-const DEF={theme:'auto',lang:'en',pins:{},notes:{},skips:{},checks:{},hist:{},log:{},block:{},shopHide:{},custom:{},pantry:{},equip:{hob:true,oven:true,air:true,micro:true,blend:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,strictPantry:false,mildOnly:false,mealMins:30,due:null,birth:null,keepTests:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
+const DEF={theme:'auto',lang:'en',pins:{},mtests:{},notes:{},skips:{},checks:{},hist:{},log:{},block:{},shopHide:{},custom:{},pantry:{},equip:{hob:true,oven:true,air:true,micro:true,blend:true},tab:'today',settings:{times:{fast:'09:00',breakfast:'09:05',snack1:'11:30',lunch:'13:30',snack2:'16:30',dinner:'19:00',snack3:'21:30'},gap:120,fromStart:true,snack3:true,alarmTests:true,alarmMeals:false,usePantry:false,strictPantry:false,mildOnly:false,mealMins:30,due:null,birth:null,keepTests:false,shortcut:'Bump Alarms'},plan:{},dayTimes:{},votes:{},favs:{},shop:{},filter:'all'};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
 S.settings=Object.assign(JSON.parse(JSON.stringify(DEF.settings)),S.settings||{});
 S.settings.times=Object.assign({},DEF.settings.times,S.settings.times||{});
 // ---------- family sync (Firebase) ----------
-const SHARED=['plan','dayTimes','votes','favs','shop','settings','custom','pantry','equip','checks','hist','log','block','shopHide','skips','notes','pins'];
+const SHARED=['plan','dayTimes','votes','favs','shop','settings','custom','pantry','equip','checks','hist','log','block','shopHide','skips','notes','pins','mtests'];
 const HKEY='bumpKitchen.household';
 const BK=window.BK={synced:false,state:'connecting',push:null};
 BK.household=function(){
@@ -909,7 +909,7 @@ BK.household=function(){
   return c;
 };
 function sharedData(){const o={};for(const k of SHARED)o[k]=S[k];return JSON.parse(JSON.stringify(o))}
-function prune(){const lim=addDays(todayISO(),-14);for(const m of [S.plan,S.dayTimes,S.checks||{},S.skips||{},S.pins||{}])for(const k of Object.keys(m))if(k<lim)delete m[k];const l2=addDays(todayISO(),-90);for(const k of Object.keys(S.log||{}))if(k<l2)delete S.log[k]}
+function prune(){const lim=addDays(todayISO(),-14);for(const m of [S.plan,S.dayTimes,S.checks||{},S.skips||{},S.pins||{},S.mtests||{}])for(const k of Object.keys(m))if(k<lim)delete m[k];const l2=addDays(todayISO(),-90);for(const k of Object.keys(S.log||{}))if(k<l2)delete S.log[k]}
 let pushT=null;
 // Edits made on this phone that the other phone may not have yet (e.g. made offline).
 const DKEY='bumpKitchen.edits';
@@ -922,7 +922,7 @@ function save(){prune();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e)
 function pushNow(){if(!BK.push||!BK.synced)return;const ed=getEdits();try{BK.push(sharedData()).catch(e=>{console.warn(e);try{localStorage.setItem(DKEY,JSON.stringify(ed))}catch(x){}});setDirty(false)}catch(e){console.warn(e)}}
 function mergeLocal(local){
   const ed=getEdits();
-  for(const k of ['plan','dayTimes','votes','favs','shop','custom','pantry','checks','hist','log','block','shopHide','skips','notes','pins']){
+  for(const k of ['plan','dayTimes','votes','favs','shop','custom','pantry','checks','hist','log','block','shopHide','skips','notes','pins','mtests']){
     S[k]=Object.assign({},S[k]||{});
     if(ed[k]===true){S[k]=Object.assign(S[k],local[k]||{});continue}
     for(const sub of Object.keys(ed[k]||{})){
@@ -941,7 +941,7 @@ BK.remote=function(data,pending,fromCache){
   if(data){for(const k of SHARED){if(data[k]!==undefined&&data[k]!==null)S[k]=data[k]}
     if(local)mergeLocal(local);
     S.settings=Object.assign(JSON.parse(JSON.stringify(DEF.settings)),S.settings||{});S.settings.times=Object.assign({},DEF.settings.times,S.settings.times||{});
-    for(const k of ['plan','dayTimes','votes','favs','shop','custom','pantry','checks','hist','log','block','shopHide','skips','notes','pins'])if(typeof S[k]!=='object'||!S[k])S[k]={};
+    for(const k of ['plan','dayTimes','votes','favs','shop','custom','pantry','checks','hist','log','block','shopHide','skips','notes','pins','mtests'])if(typeof S[k]!=='object'||!S[k])S[k]={};
     if(typeof S.equip!=='object'||!S.equip)S.equip=Object.assign({},DEF.equip);
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
   migrateVotes();
@@ -1184,8 +1184,8 @@ const OUT={id:'out',out:true,cat:'any',emoji:'🍽️',c1:'#D9D3E8',c2:'#8C7BB0'
 const OUT_TIPS={en:['Ask for the bread basket to stay small — one slice at most, or skip it.','Grilled is your friend: şiş, ızgara köfte, grilled chicken or fish with salad or veg.','Swap rice, chips or pasta for salad or extra veg — or keep the carb to a quarter of the plate.','Pide or lahmacun: half a portion with plenty of salad and ayran.','Start with salad, soup or cacık; eat the carbs last.','Water, sparkling water or ayran rather than juice or fizzy drinks.','Dessert: share it, or have fresh fruit or a small portion of plain yoghurt.','Pregnancy safety: well-done meat, no raw fish or sushi, no unpasteurised cheese, eggs fully cooked unless British Lion.','Take your meter and test as usual, 2 hours after you start eating. A short walk afterwards helps.'],
  tr:['Ekmek sepetini küçük tut — en fazla bir dilim ya da hiç.','Izgara en iyi seçenek: şiş, ızgara köfte, tavuk ya da balık; yanında salata veya sebze.','Pilav, patates kızartması ya da makarna yerine salata veya ekstra sebze iste — ya da karbonhidratı tabağın çeyreğinde tut.','Pide veya lahmacun: yarım porsiyon, bol salata ve ayranla.','Önce salata, çorba ya da cacıkla başla; karbonhidratı en sona bırak.','Meyve suyu ya da gazlı içecek yerine su, maden suyu veya ayran.','Tatlı: paylaş, ya da taze meyve veya biraz sade yoğurt tercih et.','Hamilelikte güvenlik: et iyi pişmiş olsun, çiğ balık ve suşi yok, pastörize olmayan peynir yok, yumurta tam pişmiş (British Lion değilse).','Ölçüm cihazını yanına al, yemeğe başladıktan 2 saat sonra her zamanki gibi ölç. Sonrasında kısa bir yürüyüş iyi gelir.']};
 function fmtIn(m){if(m<=0)return t('now');const h=Math.floor(m/60),mm=m%60;const s=S.lang==='tr'?(h?h+' sa ':'')+(mm||!h?mm+' dk':''):(h?h+'h ':'')+(mm||!h?mm+' min':'');return t('inMin').replace('{m}',s.trim())}
-function manualTests(d){try{return (JSON.parse(localStorage.getItem('bumpKitchen.mtest')||'{}')[d])||[]}catch(e){return []}}
-function addManualTest(m){try{const o=JSON.parse(localStorage.getItem('bumpKitchen.mtest')||'{}'),d=todayISO();for(const k of Object.keys(o))if(k<d)delete o[k];o[d]=[...(o[d]||[]),m];localStorage.setItem('bumpKitchen.mtest',JSON.stringify(o))}catch(e){}}
+function manualTests(d){let a=((S.mtests||{})[d])||[];try{const o=JSON.parse(localStorage.getItem('bumpKitchen.mtest')||'{}');if(o[d])a=[...new Set([...a,...o[d]])]}catch(e){}return a}
+function addManualTest(m){const d=todayISO();S.mtests=S.mtests||{};edit('mtests',d);S.mtests[d]=[...new Set([...(S.mtests[d]||[]),m])];save()}
 function nextCard(){
   if(viewDate!==todayISO())return '';
   const nm=nowMin(),ev=timeline(viewDate).filter(e=>e.at>=nm-5&&e.k!=='skip');
@@ -1471,7 +1471,9 @@ function timeline(date){
   }
   // no food between a main meal and its test: anything planned in that window moves to 15 min after the test
   if(tests){const BUF=15,wins=[],extra=S.settings.fromStart?0:(S.settings.mealMins||30);
-    if(date===todayISO())for(const m of manualTests(date))wins.push({from:m-g,to:m,s:null,snackOnly:true});
+    for(const m of manualTests(date)){wins.push({from:m-g,to:m,s:null,snackOnly:true});
+      // a hand-set test that doesn't match a planned one gets its own row
+      if(!ev.some(e=>e.k==='test'&&Math.abs(e.at-m)<10))ev.push({k:'test',slot:'t_manual',at:m,title:t('testAfter')+' · '+(g/60)+t('h')+' '+t('after'),sub:t('manualTest')})}
     for(const f of ev.filter(e=>e.k==='meal'||e.k==='snack').sort((a,b)=>a.at-b.at)){
       for(const w of wins)if(w.s!==f.slot&&!(w.snackOnly&&f.k!=='snack')&&f.at>w.from&&f.at<w.to+BUF){f.at=w.to+BUF;f.moved=true}
       if(f.testEv){if(f.moved){f.testAt=f.at+g+extra;f.testEv.at=f.testAt}wins.push({from:f.at,to:f.testEv.at,s:f.slot})}
