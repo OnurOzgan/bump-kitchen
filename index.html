@@ -1471,12 +1471,17 @@ function timeline(date){
   }
   // no food between a main meal and its test: anything planned in that window moves to 15 min after the test
   if(tests){const BUF=15,wins=[],extra=S.settings.fromStart?0:(S.settings.mealMins||30);
+    const mains=ev.filter(e=>e.testEv).sort((a,b)=>a.at-b.at);
     for(const m of manualTests(date)){wins.push({from:m-g,to:m,s:null,snackOnly:true});
-      // a hand-set test that doesn't match a planned one gets its own row
-      if(!ev.some(e=>e.k==='test'&&Math.abs(e.at-m)<10))ev.push({k:'test',slot:'t_manual',at:m,title:t('testAfter')+' · '+(g/60)+t('h')+' '+t('after'),sub:t('manualTest')})}
+      if(ev.some(e=>e.k==='test'&&Math.abs(e.at-m)<10))continue;
+      // a hand-set test replaces the planned test of the main meal it most likely belongs to:
+      // a main meal that had started by the time eating finished and whose planned test was still to come
+      const end=m-g,f=mains.filter(x=>x.at<=end+10&&x.testEv.at>end).pop();
+      if(f&&!mains.some(x=>x.at>f.at&&x.at<=end)){f.testEv.at=f.testAt=m;f.testEv.manual=true;f.testEv.sub=t(f.slot)+' · '+t('manualTest');continue}
+      ev.push({k:'test',slot:'t_manual',at:m,title:t('testAfter')+' · '+(g/60)+t('h')+' '+t('after'),sub:t('manualTest')})}
     for(const f of ev.filter(e=>e.k==='meal'||e.k==='snack').sort((a,b)=>a.at-b.at)){
       for(const w of wins)if(w.s!==f.slot&&!(w.snackOnly&&f.k!=='snack')&&f.at>w.from&&f.at<w.to+BUF){f.at=w.to+BUF;f.moved=true}
-      if(f.testEv){if(f.moved){f.testAt=f.at+g+extra;f.testEv.at=f.testAt}wins.push({from:f.at,to:f.testEv.at,s:f.slot})}
+      if(f.testEv){if(f.moved&&!f.testEv.manual){f.testAt=f.at+g+extra;f.testEv.at=f.testAt}wins.push({from:f.at,to:f.testEv.at,s:f.slot})}
     }}
   return ev.sort((a,b)=>a.at-b.at);
 }
