@@ -826,7 +826,7 @@ const T = {
   edNeedName:{en:'Please write a name',tr:'Lütfen bir ad yaz'}, edSaved:{en:'Recipe saved',tr:'Tarif kaydedildi'}, edMany:{en:'{n} recipes added to My recipes',tr:'{n} tarif Tariflerim\'e eklendi'}, edNone:{en:'No recipe found in the text',tr:'Metinde tarif bulunamadı'}, edFilled:{en:'Filled in — check and save',tr:'Dolduruldu — kontrol edip kaydet'},
   editBtn:{en:'✏️ Edit',tr:'✏️ Düzenle'}, delBtn:{en:'🗑 Delete',tr:'🗑 Sil'}, delQ:{en:'Tap again to delete',tr:'Silmek için tekrar dokun'}, deleted:{en:'Deleted',tr:'Silindi'},
   atHome:{en:'🏠 Already at home',tr:'🏠 Evde var'}, match:{en:'🧺 {p}% at home',tr:'🧺 %{p} evde'}, noEquip:{en:'needs equipment you didn\'t tick',tr:'işaretlemediğin bir alet gerekiyor'},
-  next:{en:'Next up',tr:'Sıradaki'}, manualTest:{en:'alarm set by hand',tr:'elle kurulan alarm'}, movedTest:{en:'moved after the test',tr:'testten sonraya alındı'}, afterTest:{en:'{m} ({t}) — wait until after the test',tr:'{m} ({t}) — testten sonraya bırak'}, inMin:{en:'in {m}',tr:'{m} sonra'}, now:{en:'now',tr:'şimdi'}, doneToday:{en:'✅ All done for today',tr:'✅ Bugünlük hepsi tamam'}, seeTomorrow:{en:'Tomorrow →',tr:'Yarın →'},
+  next:{en:'Next up',tr:'Sıradaki'}, version:{en:'App version (should match on both phones)',tr:'Uygulama sürümü (iki telefonda aynı olmalı)'}, manualTest:{en:'alarm set by hand',tr:'elle kurulan alarm'}, movedTest:{en:'moved after the test',tr:'testten sonraya alındı'}, afterTest:{en:'{m} ({t}) — wait until after the test',tr:'{m} ({t}) — testten sonraya bırak'}, inMin:{en:'in {m}',tr:'{m} sonra'}, now:{en:'now',tr:'şimdi'}, doneToday:{en:'✅ All done for today',tr:'✅ Bugünlük hepsi tamam'}, seeTomorrow:{en:'Tomorrow →',tr:'Yarın →'},
   checkQ:{en:'{t} test — on target?',tr:'{t} ölçümü hedefte miydi?'}, checkUp:{en:'👍 Noted: on target',tr:'👍 Not edildi: hedefte'}, checkDown:{en:'👎 Noted: was high',tr:'👎 Not edildi: yüksek'},
   mildToggle:{en:'👃 Smell-sensitive today',tr:'👃 Bugün kokulara hassasım'}, mildOnMsg:{en:'Today\'s upcoming meals switched to gentle-smell options',tr:'Bugünün kalan öğünleri hafif kokulu seçeneklerle değişti'}, mildOn:{en:'Only gentle-smell meals will be suggested',tr:'Sadece hafif kokulu yemekler önerilecek'},
   mildChip:{en:'👃 Gentle smell',tr:'👃 Hafif kokulu'}, mildTag:{en:'👃 gentle smell',tr:'👃 hafif kokulu'},
@@ -1189,6 +1189,10 @@ function addManualTest(m){const d=todayISO();S.mtests=S.mtests||{};edit('mtests'
 function nextCard(){
   if(viewDate!==todayISO())return '';
   const nm=nowMin(),ev=timeline(viewDate).filter(e=>e.at>=nm-5&&e.k!=='skip');
+  // a test from last night that falls after midnight is still pending
+  const yd=addDays(viewDate,-1);
+  for(const e of timeline(yd))if(e.k==='test'&&e.at>=1440&&e.at-1440>=nm-5)ev.push(Object.assign({},e,{at:e.at-1440}));
+  for(const m of manualTests(yd))if(m>=1440&&m-1440>=nm-5&&!ev.some(e=>e.k==='test'&&Math.abs(e.at-(m-1440))<10))ev.push({k:'test',slot:'t_manual',at:m-1440,title:t('testAfter')+' · '+(S.settings.gap/60)+t('h')+' '+t('after'),sub:''});
   // tests set by hand ("just set an alarm") join the list
   for(const m of manualTests(viewDate))if(m>=nm-5&&!ev.some(e=>e.k==='test'&&Math.abs(e.at-m)<10))ev.push({k:'test',slot:'t_manual',at:m,title:t('testAfter')+' · '+(S.settings.gap/60)+t('h')+' '+t('after'),sub:''});
   ev.sort((a,b)=>a.at-b.at);
@@ -1336,7 +1340,7 @@ function daysBetween(a,b){return Math.round((parse(b)-parse(a))/86400000)}
 function postnatal(){return !!S.settings.birth}
 function pregChip(){
   const st=S.settings,td=todayISO();
-  if(st.birth){const n=daysBetween(st.birth,td);return `<div class="preg">👶 ${n<=0?t('bornToday'):t('babyAge').replace('{n}',n)}</div>`}
+  if(st.birth&&typeof st.birth==='string'){const n=daysBetween(st.birth,td);return `<div class="preg">👶 ${n<=0?t('bornToday'):t('babyAge').replace('{n}',n)}</div>`}
   if(!st.due)return '';
   const left=daysBetween(td,st.due),ga=280-left;if(ga<0||ga>300)return '';
   const w=Math.floor(ga/7),d=ga%7;
@@ -1692,13 +1696,13 @@ function openSettings(){
 function joinUrl(){return location.origin+location.pathname+'?h='+BK.household()}
 function renderSyncBox(){const el=document.getElementById('syncBox');if(!el)return;
   el.innerHTML=`<p class="small" style="font-size:14px;color:var(--ink)">${BK.state==='ok'?t('syncOk'):BK.state==='off'?t('syncOff'):t('syncWait')}</p>
-  <button class="btn sage" style="width:100%" data-act="share">${t('shareLink')}</button><p class="small">${t('shareHelp')}</p>
+  <button class="btn sage" style="width:100%" data-act="share">${t('shareLink')}</button><p class="small">${t('shareHelp')}</p><p class="small" style="opacity:.7">${t('version')}: 2026-12-10 19:14</p>
   <div class="field"><input type="text" id="joinIn" placeholder="${t('joinCode')}" style="flex:1;width:auto"><button class="btn" data-act="join" style="padding:8px 14px">${t('join')}</button></div>`}
 
 // ---------- alarms & calendar ----------
 function alarmList(date){
   const st=S.settings,isToday=date===todayISO(),nm=nowMin();
-  return timeline(date).filter(e=>e.k!=='skip').filter(e=>(e.k==='test'?st.alarmTests:st.alarmMeals)).filter(e=>!isToday||e.at>nm).filter(e=>e.at<1440);
+  return timeline(date).filter(e=>e.k!=='skip').filter(e=>(e.k==='test'?st.alarmTests:st.alarmMeals)).filter(e=>!isToday||e.at>nm).filter(e=>e.at<1440||e.k==='test');
 }
 function ampm(m){m=((m%1440)+1440)%1440;const H=Math.floor(m/60),M=m%60;return ((H%12)||12)+':'+String(M).padStart(2,'0')+' '+(H<12?'AM':'PM')}
 function scName(){try{return localStorage.getItem('bumpKitchen.sc')||'Bump Alarms'}catch(e){return 'Bump Alarms'}}
@@ -1740,9 +1744,10 @@ function calendar(){
   const ev=timeline(viewDate),d=viewDate.replace(/-/g,'');
   const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
   let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Bump Kitchen//EN\r\nCALSCALE:GREGORIAN\r\n';
-  ev.forEach((e,i)=>{if(e.at>=1440||e.k==='skip')return;const st=toHM(e.at).replace(':','')+'00',en=toHM(e.at+15).replace(':','')+'00';
+  const dd=m=>addDays(viewDate,Math.floor(m/1440)).replace(/-/g,'');
+  ev.forEach((e,i)=>{if(e.k==='skip'||(e.at>=1440&&e.k!=='test'))return;const st=toHM(e.at).replace(':','')+'00',en=toHM(e.at+15).replace(':','')+'00',d1=dd(e.at),d2=dd(e.at+15);
     const title=e.k==='test'?'🩸 '+e.title+' — '+(e.sub||''):'🍽️ '+t(e.slot)+': '+L(rec(e.rid).name);
-    s+=`BEGIN:VEVENT\r\nUID:bk-${d}-${i}-${Date.now()}@bumpkitchen\r\nDTSTAMP:${stamp}\r\nDTSTART:${d}T${st}\r\nDTEND:${d}T${en}\r\nSUMMARY:${title.replace(/[,;]/g,' ')}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${title.replace(/[,;]/g,' ')}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
+    s+=`BEGIN:VEVENT\r\nUID:bk-${d}-${i}-${Date.now()}@bumpkitchen\r\nDTSTAMP:${stamp}\r\nDTSTART:${d1}T${st}\r\nDTEND:${d2}T${en}\r\nSUMMARY:${title.replace(/[,;]/g,' ')}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${title.replace(/[,;]/g,' ')}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
   s+='END:VCALENDAR\r\n';
   const blob=new Blob([s],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bump-kitchen-'+viewDate+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast(t('calDone'));
 }
