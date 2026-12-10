@@ -1479,10 +1479,17 @@ function timeline(date){
       const end=m-g,f=mains.filter(x=>x.at<=end+10&&x.testEv.at>end).pop();
       if(f&&!mains.some(x=>x.at>f.at&&x.at<=end)){f.testEv.at=f.testAt=m;f.testEv.manual=true;f.testEv.sub=t(f.slot)+' · '+t('manualTest');continue}
       ev.push({k:'test',slot:'t_manual',at:m,title:t('testAfter')+' · '+(g/60)+t('h')+' '+t('after'),sub:t('manualTest')})}
-    for(const f of ev.filter(e=>e.k==='meal'||e.k==='snack').sort((a,b)=>a.at-b.at)){
-      for(const w of wins)if(w.s!==f.slot&&!(w.snackOnly&&f.k!=='snack')&&f.at>w.from&&f.at<w.to+BUF){f.at=w.to+BUF;f.moved=true}
+    const foods=ev.filter(e=>e.k==='meal'||e.k==='snack').sort((a,b)=>a.at-b.at);
+    for(const f of foods){
+      // a time set for the day (by hand or with the eat button) is what really happened — never move it
+      if(!(S.dayTimes[date]||{})[f.slot])for(const w of wins)if(w.s!==f.slot&&!(w.snackOnly&&f.k!=='snack')&&f.at>w.from&&f.at<w.to+BUF){f.at=w.to+BUF;f.moved=true}
       if(f.testEv){if(f.moved&&!f.testEv.manual){f.testAt=f.at+g+extra;f.testEv.at=f.testAt}wins.push({from:f.at,to:f.testEv.at,s:f.slot})}
-    }}
+    }
+    // second pass: something moved earlier may now sit inside a later meal's window
+    for(let r=0;r<3;r++){let ch=false;for(const f of foods){if((S.dayTimes[date]||{})[f.slot])continue;
+      for(const w of wins)if(w.s!==f.slot&&!(w.snackOnly&&f.k!=='snack')&&f.at>w.from&&f.at<w.to+BUF){f.at=w.to+BUF;f.moved=true;ch=true;if(f.testEv&&!f.testEv.manual){f.testAt=f.at+g+extra;f.testEv.at=f.testAt;const ww=wins.find(x=>x.s===f.slot);if(ww){ww.from=f.at;ww.to=f.testAt}}}}
+      if(!ch)break}
+  }
   return ev.sort((a,b)=>a.at-b.at);
 }
 
